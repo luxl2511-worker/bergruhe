@@ -44,7 +44,7 @@ const WORT={klar:'Klarer Himmel',wechsel:'Sonne und Wolken',grau:'Grau und still
 /* ---------- Vorschlag ---------- */
 function punkte(a,d){
   const w=tagw(a.wx,d); let p={bergalga:3.4,juf:3,tanatz:2.8,wald:2.6,bad:2.4,schlitten:2.1}[a.id]??1;
-  if(a.id=='tanatz'&&typ(d)=='so') p-=.2; if(a.id=='bad'&&d=='2026-12-31') p-=.6;
+  const ruhetag=[1,2].includes(wtag(d)); if(a.id=='schlitten'&&typ(d)=='wk') p-=1.2; if(a.id=='wald'&&ruhetag) p-=1; if(a.id=='bad'&&d=='2026-12-31') p-=.6;
   if(!w) return p; const s=1-w.cloud/100;
   if(a.art=='offen') p+=(a.id=='bergalga'?5:4)*s-Math.max(0,w.gust-28)/(a.id=='bergalga'?4:5)-w.snow*.5-w.rain*.8-Math.max(0,-14-w.feel)*.25;
   if(a.art=='wald') p+=1.2*s+Math.min(w.snow,4)*.5-w.rain*.7-Math.max(0,w.gust-50)/6;
@@ -73,13 +73,14 @@ function warum(a,d){ const w=tagw(a.wx,d); if(!w) return 'Ohne Wetterdaten ist d
 const FOLGE=['and','aus','inn','cro','cre','pue','jup','juf'];
 function bus(v,n,ab,d){ const r=FOLGE.indexOf(n)>FOLGE.indexOf(v)?'up':'down'; return BUS[typ(d)][r].find(t=>!t.r&&t[v]&&t[n]&&t[v]>=ab); }
 function ablauf(id,d){
-  let an='09:00'; const li=(z,t,k='')=>`<li><time>${z}</time><div class="${k}">${t}</div></li>`;
-  return '<ol class="ablauf">'+(PLAN[id]||[]).map(s=>{
+  let an='09:00',erst=1; const n=jetzt(),heut=d==n.tag,li=(z,t,k='')=>`<li${heut&&z&&zuMin(z)<n.min?' class="rum"':''}><time>${z}</time><div class="${k}">${t}</div></li>`;
+  return '<ol class="ablauf">'+(PLAN[id=='wald'&&[1,2].includes(wtag(d))?'waldRuhetag':id]||[]).map(s=>{
     if(s.bus||s.spl){ let ab,ank,von,nach;
       if(s.bus){ [von,nach]=s.bus; const b=bus(von,nach,s.bus[2]>an?s.bus[2]:an,d); if(!b) return li('',`Kein Bus mehr von ${ORT[von]} nach ${ORT[nach]}. Schau im SBB-Fahrplan.`); ab=b[von]; ank=b[nach]; }
       else { const h=s.spl[0]=='hin'; [von,nach]=h?['inn','spl']:['spl','inn']; [ab,ank]=SPL[typ(d)][h?'hin':'rueck'].find(x=>x[0]>=s.spl[1]); }
+      let spaeter=''; if(erst&&heut&&!auto()&&zuMin(ab)<n.min){ const x=s.bus?bus(von,nach,uhr(n.min),d):null, y=s.spl?SPL[typ(d)].hin.find(q=>zuMin(q[0])>=n.min):null, q=x?x[von]:y?.[0]; spaeter=q&&zuMin(q)<840?`</div></li><li><time>${q}</time><div><b>Bus verpasst?</b> Das ist der nächste. Verschieb den Rest und achte auf den letzten Bus zurück.`:'</div></li><li><time></time><div>Heute wird es dafür zu spät. Such dir unter Raus etwas ohne Fahrt.'; } erst=0;
       an=ank; const dau=s.spl?25:zuMin(ank)-zuMin(ab);
-      return auto()?li(ab,`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`,'bus'):li(ab,`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.spl?', einmal umsteigen':''}`,'bus'); }
+      return auto()?li(ab,`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`,'bus'):li(ab,`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.spl?', einmal umsteigen':''}${spaeter}`,'bus'); }
     const z=s[0][0]=='+'?uhr(zuMin(an)+ +s[0].slice(1)):s[0]; if(z>an) an=z; return li(z,s[1]); }).join('')+'</ol>';
 }
 
@@ -102,6 +103,9 @@ function profil(d){
    <rect width="390" height="372" fill="url(#hi)"/>${st}<path d="${pf(GEL.ost)}" fill="${H[2]}"/><path d="${pf(GEL.west,-260)}" fill="${H[3]}"/>${fl}<path d="${pf(GEL.tal)}" fill="${H[4]}"/><rect y="329" width="390" height="43" fill="${H[4]}"/>${sl}${lab('and','start')}${lab('inn','middle')}${lab('jup','end')}${b}</svg>
    <div class="wort"><h1>${nacht&&l=='klar'?'Klare Nacht':WORT[l]}</h1><p>${satz}</p></div></header>`;
 }
+function abend(d){ const id=vorschlag(d);
+  if(d=='2026-12-30'&&(id=='bad'||id=='tanatz')) return ['Warm essen unterwegs','Die Alpenrose schliesst heute um 18 Uhr, kurz nach deiner Rückkehr. '+(id=='bad'?'Darum isst du schon in Andeer.':'Iss darum in Splügen, bevor du fährst.')];
+  return ABEND[d]; }
 const vorschlag=d=>d==TAGE[0]?'anreise':d==TAGE[6]?'abreise':verteile()[d];
 
 /* ---------- Ansichten ---------- */
@@ -110,12 +114,12 @@ const tel=(k,t)=>`<a class="knopf" href="tel:${TEL[k]}">${t}</a>`;
 const schild=(a,d,cls='')=>`<button class="schild ${cls}" data-weg="${a.id}"><b>${a.name}</b><span>${a.zeit}</span></button>`;
 function mond(d){const t=(Date.parse(d+'T20:00Z')-Date.parse('2000-01-06T18:14Z'))/864e5/29.530588%1;return {p:R((1-Math.cos(2*Math.PI*t))*50),ab:t>.5}}
 function heute(){
-  const d=S.tag,id=vorschlag(d),a=weg(id),n=jetzt(),ab=ABEND[d],u=UEBUNG[ABENDUEBUNG[d]],sun=W?.o?.inn?.d,i=sun?sun.time.indexOf(d):-1;
+  const d=S.tag,id=vorschlag(d),a=weg(id),n=jetzt(),ab=abend(d),u=UEBUNG[ABENDUEBUNG[d]],sun=W?.o?.inn?.d,i=sun?sun.time.indexOf(d):-1;
   const off=LS.get('vorher',{}),rest=VORHER.filter(v=>!off[v[0]]).length, bis=Math.round((Date.parse(TAGE[0])-Date.parse(n.tag))/864e5);
   let o=profil(d)+tage()+'<div class="rand">';
   if(kommt()) o+=`<h2>Noch ${bis==1?'einmal':bis+' Mal'} schlafen</h2><p>${rest?`${rest} Dinge lohnen sich vor der Abreise. Am wichtigsten ist der Anruf wegen der Abendessen.`:'Alles erledigt. Du kannst loslassen.'}</p><button class="knopf voll" data-vorher>Vorbereitung ansehen</button>`;
   if(L?.stufe>=4) o+=`<div class="hinweis"><b>Lawinenstufe ${L.stufe} im Avers</b><p>Bleib im Dorf oder in Andeer. Frag die Alpenrose, ob die Strasse offen ist.</p></div>`;
-  if(a){ o+=`<h2>${lang(d)}</h2>${schild(a)}<p>${a.kurz}</p><p class="leise">${warum(a,d)}</p>${ablauf(id,d)}<div><button class="knopf" data-anders>Etwas anderes vorschlagen</button><button class="knopf" data-weg="${id}">Weg und Hinweise</button></div>`; }
+  if(a){ o+=`<h2>${lang(d)}</h2>${schild(a)}<p>${a.kurz}</p><p class="leise">${warum(a,d)}</p>${a.achtung?`<p><b>${a.achtung}</b></p>`:''}${ablauf(id,d)}<div><button class="knopf" data-anders>Etwas anderes vorschlagen</button><button class="knopf" data-weg="${id}">Weg und Hinweise</button></div>`; }
   else o+=`<h2>${lang(d)}</h2><h3>${id=='anreise'?'Ankommen, sonst nichts':'Langsam wieder hinunter'}</h3>${ablauf(id,d)}${id=='anreise'&&!auto()?`<p class="leise">Von Chur fährst du über Thusis nach Innerferrera, zum Beispiel 12:08 ab, 13:15 an. Der letzte normale Kurs kommt um 19:33 Uhr an.</p>`:''}`;
   o+=`</div><section class="abend"><h3>${ab[0]}</h3><p>${ab[1]}</p>${d!=TAGE[6]?tel('alp','Alpenrose anrufen'):''}<h3 style="margin-top:22px">${u[0]}</h3><p>${d==TAGE[1]||d==TAGE[3]?himmel(d):''}${u[2]}</p><button class="knopf" data-ueb="${ABENDUEBUNG[d]}">${u[1]} Minuten starten</button></section><div class="rand">`;
   o+=`<h2>Gerade in Juppa</h2>${cam(CAMS[2])}<p class="klein leise">${i>=0?`Sonnenaufgang ${sun.sunrise[i].slice(11)}, Untergang ${sun.sunset[i].slice(11)} Uhr. Hinter den Bergen wird es früher dunkel. `:''}${W?`Wetter von Open-Meteo, Stand ${stand(W.stand)}.`:'Noch kein Wetter geladen.'}${fehler.w?' Gerade keine Verbindung.':''}</p>`;
@@ -133,7 +137,7 @@ function raus(){
 }
 function offen(e,d){ if(e.extra?.[d]) return ['offen','ab 19 Uhr']; if(e.auf=='tag') return ['offen','offen']; if(e.auf=='?') return ['','erfragen']; const x=e.auf[wtag(d)]; if(!x) return ['zu','Ruhetag']; if(x=='?') return ['','erfragen']; const z=v=>String(v).replace('.5','.30'); return ['offen',`${z(x[0])} bis ${z(x[1])} Uhr`]; }
 function essen(){
-  const d=S.tag,ab=ABEND[d];
+  const d=S.tag,ab=abend(d);
   return `<div class="seite"><h1>Gut essen</h1><p>Das letzte Postauto aus dem Avers fährt kurz nach 18 Uhr. Darum isst du oben mittags warm und unten abends.</p></div>${tage()}
   <section class="abend" style="margin:0"><h3>${ab[0]}</h3><p>${ab[1]}</p>${tel('alp','Alpenrose anrufen')}</section><div class="rand"><h2>Am ${WTL[wtag(d)]}</h2>
   ${ESSEN.map(e=>{const [c,t]=offen(e,d);return `<article class="ess"><header><h3>${e.name}</h3><span class="${c}">${t}</span></header><p class="leise">${e.ort}${e.zeit?', '+e.zeit:''}</p><p>${e.extra?.[d]||e.iss}</p><p class="leise">${e.gut} ${e.satz||''}</p>${e.tel?tel(e.tel,'Anrufen'):''}<a class="knopf" href="${e.url}" target="_blank" rel="noopener">Website</a></article>`}).join('')}
@@ -143,7 +147,7 @@ function essen(){
 const KL={bach:'Bergbach',wind:'Wind am Grat',feuer:'Ofenfeuer'};
 function ruhe(){
   const d=S.tag,t=LS.get('buch',{});
-  return `<div class="seite"><h1>Ruhe</h1><p>Der Nebel steigt beim Einatmen und sinkt beim Ausatmen. Handy hinlegen geht auch: Am Ende klingt ein Ton.</p>
+  return `<div class="seite"><h1>Ruhe</h1><p>Der Nebel steigt beim Einatmen und sinkt beim Ausatmen. Handy hinlegen geht auch: Am Ende klingt ein Ton. Stell dafür den Stummschalter aus.</p>
   <div class="wahl" style="margin-bottom:0">${[3,5,10,20].map(m=>`<button data-atem="${m}">${m} Minuten atmen</button>`).join('')}</div>
   <h2>Klang</h2><div class="wahl" style="margin:0">${Object.entries(KL).map(([k,v])=>`<button data-klang="${k}" aria-pressed="${K.art==k}">${v}</button>`).join('')}</div>
   <h2>Übungen für draussen</h2>${Object.entries(UEBUNG).map(([k,u])=>`<button class="uebung" data-ueb="${k}"><b>${u[0]}</b><span class="leise">${u[1]} min</span><p>${u[3]}</p></button>`).join('')}

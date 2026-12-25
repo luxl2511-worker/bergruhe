@@ -19,11 +19,11 @@ const WEGE = [
    text:'Start in Pürt. Du gehst an dunklen Walserhäusern vorbei über Am Bach und Juppa nach Juf auf 2126 m. Zurück fährt das Postauto. Kürzer wird es, wenn du erst in Juppa aussteigst: dann sind es 2,7 km und 45 Minuten.',
    wissen:['Signalisierter Winterwanderweg. MySwitzerland nennt 10 km, das ist Hin- und Rückweg.','Das Gasthaus Alpenrose in Juf ist bis 31.12. zu. Einkehren kannst du in Juppa.'], ruhe:'gehen',
    link:['Weg 375 bei SchweizMobil','https://www.schweizmobil.ch/de/winterwandern/wege/route-00375.html'] },
- { id:'tanatz', name:'Gondel zur Tanatzhöhi', art:'offen', haupt:1, wx:'tan', ort:'spl', zeit:'2 bis 4 h', sonne:null,
+ { id:'tanatz', achtung:'Ruf vorher an, ob die Gondel fährt.', name:'Gondel zur Tanatzhöhi', art:'offen', haupt:1, wx:'tan', ort:'spl', zeit:'2 bis 4 h', sonne:null,
    kurz:'Mit der Gondel auf über 2000 m, oben spazieren und in der Sonne sitzen. Ganz ohne Ski.',
    text:'Die Bergbahnen Splügen fahren dich hinauf. Oben gibt es gepfadete Winterwanderwege, eine Terrasse und heisse Schoggi. Danach lohnt sich das Dorf Splügen mit seinen Säumerhäusern und dem Museum Rheinwald, das ohne Personal täglich offen ist.',
    wissen:['Retourfahrt und Museum sind im Via Mia Pass je einmal inklusive.','Ruf vorher an, ob Bahn und Wege offen sind. Bei starkem Wind steht die Gondel.'], ruhe:'weite', tel:['Bergbahnen Splügen','bahn'] },
- { id:'wald', name:'Schneespaziergang ab Haustür', art:'wald', haupt:1, wx:'inn', ort:'inn', gpx:'wald', zeit:'45 min', km:2, hm:126, sonne:'inn',
+ { id:'wald', achtung:'Sommerweg: Frag beim Frühstück, ob er gespurt ist.', name:'Schneespaziergang ab Haustür', art:'wald', haupt:1, wx:'inn', ort:'inn', gpx:'wald', zeit:'45 min', km:2, hm:126, sonne:'inn',
    kurz:'Durch den Wald zur 70 m langen Hängebrücke über den Ragn da Ferrera.',
    text:'Der Rundweg beginnt am südlichen Dorfausgang beim alten Zollamt. Er führt über Wiesen und durch moosigen Wald zur Hängebrücke und auf der alten Averserstrasse zurück.',
    wissen:['Das ist ein Sommerweg. Ob er gespurt ist, weiss die Alpenrose. Frag beim Frühstück.','Bei Eis, viel Neuschnee oder Lawinenstufe 4 bleibst du im Dorf und auf geräumten Wegen.','Schuh-Spikes helfen. Es gibt sie bei Dettli-Sport.'], ruhe:'wasser' },
@@ -31,7 +31,7 @@ const WEGE = [
    kurz:'Mineralbad Andeer: draussen im warmen Quellwasser liegen, während es schneit.',
    text:'Das Wasser kommt aus der eigenen Quelle. Innen- und Aussenbecken, Sprudelliegen, auf Wunsch Sauna und Dampfbad. Bis 11 Uhr ist das Bad nur für Erwachsene offen und am ruhigsten.',
    wissen:['Zwei Stunden sind im Via Mia Pass einmal inklusive. Sonst CHF 23, mit Sauna CHF 32 für drei Stunden.','Täglich 8 bis 21 Uhr, am 31.12. nur bis 18 Uhr. Sauna unter der Woche ab 11 Uhr, montags ab 18 Uhr nur für Frauen.','Badetuch und Badehose kannst du für CHF 6 mieten.'], ruhe:'schweben', tel:['Mineralbad','bad'] },
- { id:'schlitten', name:'Schlitteln in Cröt', art:'schnee', haupt:1, wx:'juf', ort:'cro', gpx:'croet', zeit:'1 bis 2 h', km:1, hm:133, sonne:'cro',
+ { id:'schlitten', achtung:'Ruf vorher bei Dettli-Sport an: Bahn offen, Schlitten reserviert?', name:'Schlitteln in Cröt', art:'schnee', haupt:1, wx:'juf', ort:'cro', gpx:'croet', zeit:'1 bis 2 h', km:1, hm:133, sonne:'cro',
    kurz:'Hochlaufen, runtersausen, nochmal. Kurze, steile Bahn der Hornschlittler.',
    text:'Von Cröt gehst du zum Start bei «uf da Cheirli» und fährst einen Kilometer ins Dorf zurück. Bei frischem Schnee ist es gemütlich, bei Eis schnell.',
    wissen:['Die Bahn wird für die Wochenenden präpariert. Frag bei Dettli-Sport, ob sie gerade geht.','Schlitten gibt es bei Dettli-Sport oben in Juppa, nur mit Reservation. Täglich 9 bis 11.30 und 13 bis 17 Uhr. Klär dabei gleich die Rückgabe, denn die Bahn liegt weiter unten in Cröt.','Mit Helm und festen Schuhen zum Bremsen.'], ruhe:'gehen', tel:['Dettli-Sport','dettli'] },
@@ -90,7 +90,7 @@ const VORHER = [
  ['guide','Schneeschuhtour anfragen','Nur wenn du Lust auf unberührten Schnee hast.','guide'],
  ['schuhe','Wasserfeste Schuhe und Spikes','Spikes zum Überziehen reichen. Dettli-Sport in Avers verkauft sie auch.',null],
  ['pack','Einpacken','Thermosflasche, Mütze, Handschuhe, Sonnenbrille, Sonnencreme, Stirnlampe, Badesachen.',null],
- ['homescreen','App auf den Startbildschirm legen','Im Browser: Teilen, dann «Zum Home-Bildschirm». Einmal alle Bereiche öffnen, dann geht vieles auch ohne Netz.',null]
+ ['homescreen','App auf den Startbildschirm legen','Im Browser: Teilen, dann «Zum Home-Bildschirm». Öffne sie danach dort einmal mit Netz, dann geht vieles auch ohne.',null]
 ];
 const ZU = ['Viamala-Schlucht: bis Ende März','Rofflaschlucht mit Gasthaus: bis Ende März','Bergbau-Museum Innerferrera: bis Ende März','Ausstellung in Zillis: bis Ende März (die Kirche ist offen)','Gasthaus Alpenrose in Juf: bis 31. Dezember'];
 const CAMS = [['Juf, Dorf','https://webcam.jufferien.ch/current_links.jpg'],['Juf, zweite Kamera','https://webcam.jufferien.ch/current_rechts.jpg'],['Juppa, Blick ins Bergalga','https://www.avers.ch/webcam/skilift-avers-links.jpg'],['Juppa, zweite Kamera','https://www.avers.ch/webcam/skilift-avers-rechts.jpg']];
@@ -101,8 +101,9 @@ const PLAN = {
  juf:[{bus:['inn','pue','09:50']},['+5','Von Pürt langsam bergauf, am Averser Rhein entlang'],['11:30','Warm essen in Juppa, die Hälfte ist geschafft'],['12:40','Weiter nach Juf, 45 Minuten'],{bus:['juf','inn','13:45']}],
  tanatz:[{spl:['hin','10:00']},['+15','Mit der Gondel hinauf und oben spazieren'],['13:00','Mittag auf der Terrasse'],['15:00','Durchs alte Splügen, dann ins Museum Rheinwald'],{spl:['rueck','16:30']}],
  wald:[['09:40','Losgehen. Bei klarem Himmel kommt jetzt die Sonne über den Grat'],['11:30','Suppe und Brot, oder Brot und Bergkäse im Zimmer'],['14:00','Lesen, schlafen, aus dem Fenster schauen'],['16:15','Noch einmal hinaus in die blaue Stunde']],
+ waldRuhetag:[['09:40','Losgehen. Bei klarem Himmel kommt jetzt die Sonne über den Grat'],['11:30','Brot und Bergkäse im Zimmer, lesen, schlafen'],{bus:['inn','and','14:00']},['+5','Durchs Dorf schlendern, dann früh warm essen in der Beiz der Post Andeer'],{bus:['and','inn','17:00']}],
  bad:[['09:40','Eine Runde durchs Dorf, bei klarem Himmel in der Sonne'],{bus:['inn','and','12:30']},['+10','Ins Wasser, zuerst nach draussen'],['15:45','Früh warm essen in der Beiz der Post Andeer'],{bus:['and','inn','17:00']}],
- schlitten:[{bus:['inn','jup','09:50']},['+5','Reservierten Schlitten bei Dettli-Sport holen'],{bus:['jup','cro','10:45']},['11:45','Warm essen in der Walserstuba. Montag und Dienstag vorher anrufen'],['12:45','Hoch und runter, solange die Sonne da ist'],{bus:['cro','jup','14:15']},['+5','Schlitten zurückgeben, Kuchen im Bergalga'],{bus:['jup','inn','15:30']}],
+ schlitten:[{bus:['inn','jup','09:50']},['+5','Reservierten Schlitten bei Dettli-Sport holen'],['11:15','Warm essen im Hotel Avers in Juppa'],{bus:['jup','cro','12:15']},['+10','Hoch und runter, solange die Sonne da ist'],{bus:['cro','jup','14:15']},['+5','Schlitten zurückgeben, Kuchen im Bergalga'],{bus:['jup','inn','15:30']}],
  anreise:[['14:30','Zimmer beziehen, Fenster auf'],['15:30','Warm essen im Haus, die Alpenrose schliesst um 17 Uhr'],['16:40','Zehn Minuten in die Dämmerung gehen']],
  abreise:[['08:30','Langes Frühstück'],['09:40','Letzte Runde durchs Dorf'],['11:00','Brot aus der Mini-Bäckerei holen'],['11:15','Auf dem Heimweg lohnt sich die Bilderdecke in Zillis oder das Bad in Andeer']]
 };
