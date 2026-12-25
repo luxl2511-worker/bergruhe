@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<gpx version="1.1" creator="discover.swiss" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Schlittelweg Avers-Cröt</name>
+  </metadata>
+  <trk>
+    <trkseg>
+      <trkpt lat="46.477475" lon="9.494011">
+        <ele>1843</ele>
+      </trkpt>
+      <trkpt lat="46.477472" lon="9.494043">
+        <ele>1843</ele>
+      </trkpt>
+      <trkpt lat="46.477445" lon="9.49415">
+        <ele>1844</ele>
+      </trkpt>
+      <trkpt lat="46.477421" lon="9.494209">
+        <ele>1845</ele>
+      </trkpt>
+      <trkpt lat="46.477401" lon="9.494236">
+        <ele>1845</ele>
+      </trkpt>
+      <trkpt lat="46.477378" lon="9.494249">
+        <ele>1845</ele>
+      </trkpt>
+      <trkpt lat="46.477359" lon="9.494251">
+        <ele>1845</ele>
+      </trkpt>
+      <trkpt lat="46.477346" lon="9.494226">
+        <ele>1845</ele>
+      </trkpt>
+      <trkpt lat="46.477336" lon="9.49419">
+        <ele>1846</ele>
+      </trkpt>
+      <trkpt lat="46.477333" lon="9.49414">
+        <ele>1846</ele>
+      </trkpt>
+      <trkpt lat="46.477344" lon="9.49406">
+        <ele>1846</ele>
+      </trkpt>
+      <trkpt lat="46.477347" lon="9.493972">
+        <ele>1847</ele>
+      </trkpt>
+      <trkpt lat="46.477348" lon="9.493903">
+        <ele>1847</ele>
+      </trkpt>
+      <trkpt lat="46.477335" lon="9.493815">
+        <ele>1848</ele>
+      </trkpt>
+      <trkpt lat="46.477309" lon="9.493742">
+        <ele>1849</ele>
+      </trkpt>
+      <trkpt lat="46.477271" lon="9.493658">
+        <ele>1849</ele>
+      </trkpt>
+      <trkpt lat="46.477221" lon="9.493568">
+        <ele>1850</ele>
+      </trkpt>
+      <trkpt lat="46.477177" lon="9.49347">
+        <ele>1851</ele>
+      </trkpt>
+      <trkpt lat="46.477128" lon="9.493349">
+        <ele>1852</ele>
+      </trkpt>
+      <trkpt lat="46.477109" lon="9.493263">
+        <ele>1852</ele>
+      </trkpt>
+      <trkpt lat="46.477099" lon="9.493152">
+        <ele>1854</ele>
+      </trkpt>
+      <trkpt lat="46.477092" lon="9.493042">
+        <ele>1854</ele>
+      </trkpt>
+      <trkpt lat="46.477087" lon="9.492986">
+        <ele>1855</ele>
+      </trkpt>
+      <trkpt lat="46.477072" lon="9.492929">
+        <ele>1855</ele>
+      </trkpt>
+      <trkpt lat="46.477052" lon="9.492897">
+        <ele>1855</ele>
+      </trkpt>
+      <trkpt lat="46.477084" lon="9.492784">
+        <ele>1854</ele>
+      </trkpt>
+      <trkpt lat="46.477158" lon="9.492587">
+        <ele>1852</ele>
+      </trkpt>
+      <trkpt lat="46.47718" lon="9.492554">
+        <ele>1851</ele>
+      </trkpt>
+      <trkpt lat="46.477191" lon="9.492534">
+        <ele>1851</ele>
+      </trkpt>
+      <trkpt lat="46.477206" lon="9.492504">
+        <ele>1850</ele>
+      </trkpt>
+      <trkpt lat="46.477214" lon="9.492478">
+        <ele>1849</ele>
+      </trkpt>
+      <trkpt lat="46.477196" lon="9.492445">
+        <ele>1849</ele>
+      </trkpt>
+      <trkpt lat="46.477176" lon="9.492383">
+        <ele>1848</ele>
+      </trkpt>
+      <trkpt lat="46.477155" lon="9.492328">
+        <ele>1848</ele>
+      </trkpt>
+      <trkpt lat="46.477144" lon="9.492299">
+        <ele>1847</ele>
+      </trkpt>
+      <trkpt lat="46.477115" lon="9.492268">
+        <ele>1848</ele>
+      </trkpt>
+      <trkpt lat="46.477073" lon="9.492231">
+        <ele>1848</ele>
+      </trkpt>
+      <trkpt lat="46.477058" lon="9.492222">
+        <ele>1848</ele>
+      </trkpt>
+      <trkpt lat="46.477014" lon="9.492222">
+        <ele>1847</ele>
+      </trkpt>
+      <trkpt lat="46.476994" lon="9.492221">
+        <ele>1846</ele>
+      </trkpt>
+      <trkpt lat="46.476962" lon="9.492204">
+        <ele>1845</ele>
+      </trkpt>
+      <trkpt lat="46.476934" lon="9.49219">
+        <ele>1844</ele>
+      </trkpt>
+      <trkpt lat="46.476907" lon="9.492169">
+        <ele>1843</ele>
+      </trkpt>
+      <trkpt lat="46.476877" lon="9.492168">
+        <ele>1842</ele>
+      </trkpt>
+      <trkpt lat="46.47685" lon="9.492146">
+        <ele>1841</ele>
+      </trkpt>
+      <trkpt lat="46.476833" lon="9.492135">
+        <ele>1841</ele>
+      </trkpt>
+      <trkpt lat="46.47681" lon="9.492118">
+        <ele>1840</ele>
+      </trkpt>
+      <trkpt lat="46.476795" lon="9.492095">
+        <ele>1839</ele>
+      </trkpt>
+      <trkpt lat="46.476774" lon="9.492079">
+        <ele>1839</ele>
+      </trkpt>
+      <trkpt lat="46.476736" lon="9.492017">
+        <ele>1837</ele>
+      </trkpt>
+      <trkpt lat="46.476706" lon="9.491985">
+        <ele>1836</ele>
+      </trkpt>
+      <trkpt lat="46.476676" lon="9.491936">
+        <ele>1835</ele>
+      </trkpt>
+      <trkpt lat="46.476645" lon="9.491899">
+        <ele>1834</ele>
+      </trkpt>
+      <trkpt lat="46.476596" lon="9.491849">
+        <ele>1833</ele>
+      </trkpt>
+      <trkpt lat="46.476562" lon="9.491811">
+        <ele>1832</ele>
+      </trkpt>
+      <trkpt lat="46.47653" lon="9.491765">
+        <ele>1831</ele>
+      </trkpt>
+      <trkpt lat="46.476471" lon="9.491677">
+        <ele>1830</ele>
+      </trkpt>
+      <trkpt lat="46.476448" lon="9.49164">
+        <ele>1829</ele>
+      </trkpt>
+      <trkpt lat="46.476421" lon="9.4916">
+        <ele>1828</ele>
+      </trkpt>
+      <trkpt lat="46.476372" lon="9.491557">
+        <ele>1827</ele>
+      </trkpt>
+      <trkpt lat="46.476327" lon="9.491496">
+        <ele>1826</ele>
+      </trkpt>
+      <trkpt lat="46.476277" lon="9.491462">
+        <ele>1825</ele>
+      </trkpt>
+      <trkpt lat="46.476219" lon="9.491426">
+        <ele>1824</ele>
+      </trkpt>
+      <trkpt lat="46.476183" lon="9.4914">
+        <ele>1823</ele>
+      </trkpt>
+      <trkpt lat="46.476148" lon="9.491376">
+        <ele>1823</ele>
+      </trkpt>
+      <trkpt lat="46.476126" lon="9.491361">
+        <ele>1823</ele>
+      </trkpt>
+      <trkpt lat="46.476094" lon="9.491328">
+        <ele>1822</ele>
+      </trkpt>
+      <trkpt lat="46.476061" lon="9.491287">
+        <ele>1822</ele>
+      </trkpt>
+      <trkpt lat="46.476035" lon="9.491248">
+        <ele>1822</ele>
+      </trkpt>
+      <trkpt lat="46.476009" lon="9.491214">
+        <ele>1822</ele>
+      </trkpt>
+      <trkpt lat="46.475974" lon="9.491179">
+        <ele>1822</ele>
+      </trkpt>
+      <trkpt lat="46.475943" lon="9.491153">
+        <ele>1822</ele>
+      </trkpt>
+      <trkpt lat="46.475911" lon="9.491127">
+        <ele>1821</ele>
+      </trkpt>
+      <trkpt lat="46.47588" lon="9.491094">
+        <ele>1820</ele>
+      </trkpt>
+      <trkpt lat="46.475842" lon="9.491052">
+        <ele>1819</ele>
+      </trkpt>
+      <trkpt lat="46.475809" lon="9.491011">
+        <ele>1819</ele>
+      </trkpt>
+      <trkpt lat="46.475774" lon="9.49097">
+        <ele>1819</ele>
+      </trkpt>
+      <trkpt lat="46.475746" lon="9.49094">
+        <ele>1819</ele>
+      </trkpt>
+      <trkpt lat="46.475725" lon="9.490923">
+        <ele>1819</ele>
+      </trkpt>
+      <trkpt lat="46.475681" lon="9.490896">
+        <ele>1819</ele>
+      </trkpt>
+      <trkpt lat="46.475665" lon="9.490875">
+        <ele>1818</ele>
+      </trkpt>
+      <trkpt lat="46.47565" lon="9.49084">
+        <ele>1818</ele>
+      </trkpt>
+      <trkpt lat="46.475627" lon="9.4908">
+        <ele>1817</ele>
+      </trkpt>
+      <trkpt lat="46.475598" lon="9.49076">
+        <ele>1817</ele>
+      </trkpt>
+      <trkpt lat="46.475564" lon="9.490728">
+        <ele>1817</ele>
+      </trkpt>
+      <trkpt lat="46.475495" lon="9.490669">
+        <ele>1817</ele>
+      </trkpt>
+      <trkpt lat="46.475437" lon="9.490632">
+        <ele>1816</ele>
+      </trkpt>
+      <trkpt lat="46.475258" lon="9.490345">
+        <ele>1811</ele>
+      </trkpt>
+      <trkpt lat="46.475343" lon="9.49027">
+        <ele>1809</ele>
+      </trkpt>
+      <trkpt lat="46.475234" lon="9.490082">
+        <ele>1805</ele>
+      </trkpt>
+      <trkpt lat="46.475302" lon="9.490039">
+        <ele>1804</ele>
+      </trkpt>
+      <trkpt lat="46.475271" lon="9.489983">
+        <ele>1803</ele>
+      </trkpt>
+      <trkpt lat="46.475376" lon="9.4899">
+        <ele>1798</ele>
+      </trkpt>
+      <trkpt lat="46.475344" lon="9.489854">
+        <ele>1798</ele>
+      </trkpt>
+      <trkpt lat="46.475346" lon="9.489857">
+        <ele>1798</ele>
+      </trkpt>
+      <trkpt lat="46.475237" lon="9.489693">
+        <ele>1796</ele>
+      </trkpt>
+      <trkpt lat="46.475185" lon="9.48958">
+        <ele>1794</ele>
+      </trkpt>
+      <trkpt lat="46.475151" lon="9.489474">
+        <ele>1792</ele>
+      </trkpt>
+      <trkpt lat="46.475088" lon="9.489333">
+        <ele>1791</ele>
+      </trkpt>
+      <trkpt lat="46.474975" lon="9.489081">
+        <ele>1788</ele>
+      </trkpt>
+      <trkpt lat="46.475023" lon="9.489033">
+        <ele>1788</ele>
+      </trkpt>
+      <trkpt lat="46.475086" lon="9.489052">
+        <ele>1787</ele>
+      </trkpt>
+      <trkpt lat="46.475147" lon="9.489129">
+        <ele>1786</ele>
+      </trkpt>
+      <trkpt lat="46.475216" lon="9.489174">
+        <ele>1784</ele>
+      </trkpt>
+      <trkpt lat="46.475283" lon="9.489177">
+        <ele>1783</ele>
+      </trkpt>
+      <trkpt lat="46.47533" lon="9.489176">
+        <ele>1782</ele>
+      </trkpt>
+      <trkpt lat="46.475315" lon="9.489055">
+        <ele>1781</ele>
+      </trkpt>
+      <trkpt lat="46.475312" lon="9.488867">
+        <ele>1778</ele>
+      </trkpt>
+      <trkpt lat="46.475337" lon="9.488738">
+        <ele>1778</ele>
+      </trkpt>
+      <trkpt lat="46.475404" lon="9.488588">
+        <ele>1777</ele>
+      </trkpt>
+      <trkpt lat="46.475456" lon="9.488491">
+        <ele>1774</ele>
+      </trkpt>
+      <trkpt lat="46.475541" lon="9.488432">
+        <ele>1772</ele>
+      </trkpt>
+      <trkpt lat="46.475633" lon="9.488416">
+        <ele>1768</ele>
+      </trkpt>
+      <trkpt lat="46.475722" lon="9.488416">
+        <ele>1765</ele>
+      </trkpt>
+      <trkpt lat="46.475803" lon="9.48847">
+        <ele>1762</ele>
+      </trkpt>
+      <trkpt lat="46.475866" lon="9.48847">
+        <ele>1760</ele>
+      </trkpt>
+      <trkpt lat="46.475914" lon="9.488363">
+        <ele>1756</ele>
+      </trkpt>
+      <trkpt lat="46.475903" lon="9.488266">
+        <ele>1755</ele>
+      </trkpt>
+      <trkpt lat="46.475906" lon="9.488186">
+        <ele>1754</ele>
+      </trkpt>
+      <trkpt lat="46.475951" lon="9.488159">
+        <ele>1752</ele>
+      </trkpt>
+      <trkpt lat="46.476021" lon="9.488143">
+        <ele>1750</ele>
+      </trkpt>
+      <trkpt lat="46.476109" lon="9.488111">
+        <ele>1746</ele>
+      </trkpt>
+      <trkpt lat="46.476183" lon="9.488154">
+        <ele>1746</ele>
+      </trkpt>
+      <trkpt lat="46.476279" lon="9.488148">
+        <ele>1745</ele>
+      </trkpt>
+      <trkpt lat="46.476353" lon="9.488084">
+        <ele>1741</ele>
+      </trkpt>
+      <trkpt lat="46.476401" lon="9.487939">
+        <ele>1739</ele>
+      </trkpt>
+      <trkpt lat="46.476387" lon="9.487837">
+        <ele>1735</ele>
+      </trkpt>
+      <trkpt lat="46.476313" lon="9.487703">
+        <ele>1733</ele>
+      </trkpt>
+      <trkpt lat="46.476313" lon="9.487601">
+        <ele>1732</ele>
+      </trkpt>
+      <trkpt lat="46.476309" lon="9.487413">
+        <ele>1728</ele>
+      </trkpt>
+      <trkpt lat="46.476387" lon="9.487322">
+        <ele>1726</ele>
+      </trkpt>
+      <trkpt lat="46.476472" lon="9.487263">
+        <ele>1724</ele>
+      </trkpt>
+      <trkpt lat="46.476562" lon="9.487212">
+        <ele>1724</ele>
+      </trkpt>
+      <trkpt lat="46.476665" lon="9.487188">
+        <ele>1724</ele>
+      </trkpt>
+      <trkpt lat="46.476754" lon="9.48714">
+        <ele>1725</ele>
+      </trkpt>
+      <trkpt lat="46.476834" lon="9.487011">
+        <ele>1724</ele>
+      </trkpt>
+      <trkpt lat="46.476921" lon="9.486765">
+        <ele>1722</ele>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

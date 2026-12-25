@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<gpx version="1.1" creator="discover.swiss" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Avers-Juppa - Avers-Juf</name>
+  </metadata>
+  <trk>
+    <trkseg>
+      <trkpt lat="46.453477" lon="9.548189">
+        <ele>2021</ele>
+      </trkpt>
+      <trkpt lat="46.453426" lon="9.548213">
+        <ele>2021</ele>
+      </trkpt>
+      <trkpt lat="46.453383" lon="9.548246">
+        <ele>2021</ele>
+      </trkpt>
+      <trkpt lat="46.453327" lon="9.54831">
+        <ele>2022</ele>
+      </trkpt>
+      <trkpt lat="46.453287" lon="9.548389">
+        <ele>2022</ele>
+      </trkpt>
+      <trkpt lat="46.453221" lon="9.548495">
+        <ele>2023</ele>
+      </trkpt>
+      <trkpt lat="46.453172" lon="9.548558">
+        <ele>2023</ele>
+      </trkpt>
+      <trkpt lat="46.453101" lon="9.548648">
+        <ele>2023</ele>
+      </trkpt>
+      <trkpt lat="46.453033" lon="9.548719">
+        <ele>2024</ele>
+      </trkpt>
+      <trkpt lat="46.452953" lon="9.548793">
+        <ele>2024</ele>
+      </trkpt>
+      <trkpt lat="46.452882" lon="9.548868">
+        <ele>2024</ele>
+      </trkpt>
+      <trkpt lat="46.45284" lon="9.54892">
+        <ele>2024</ele>
+      </trkpt>
+      <trkpt lat="46.452792" lon="9.549002">
+        <ele>2024</ele>
+      </trkpt>
+      <trkpt lat="46.452733" lon="9.549111">
+        <ele>2024</ele>
+      </trkpt>
+      <trkpt lat="46.452674" lon="9.549191">
+        <ele>2024</ele>
+      </trkpt>
+      <trkpt lat="46.452605" lon="9.549277">
+        <ele>2024</ele>
+      </trkpt>
+      <trkpt lat="46.452559" lon="9.549322">
+        <ele>2024</ele>
+      </trkpt>
+      <trkpt lat="46.452527" lon="9.549342">
+        <ele>2023</ele>
+      </trkpt>
+      <trkpt lat="46.452478" lon="9.549379">
+        <ele>2022</ele>
+      </trkpt>
+      <trkpt lat="46.452435" lon="9.549414">
+        <ele>2023</ele>
+      </trkpt>
+      <trkpt lat="46.452401" lon="9.549429">
+        <ele>2023</ele>
+      </trkpt>
+      <trkpt lat="46.452358" lon="9.549429">
+        <ele>2023</ele>
+      </trkpt>
+      <trkpt lat="46.452301" lon="9.549426">
+        <ele>2022</ele>
+      </trkpt>
+      <trkpt lat="46.452224" lon="9.549423">
+        <ele>2021</ele>
+      </trkpt>
+      <trkpt lat="46.452119" lon="9.549425">
+        <ele>2018</ele>
+      </trkpt>
+      <trkpt lat="46.451955" lon="9.549443">
+        <ele>2017</ele>
+      </trkpt>
+      <trkpt lat="46.451924" lon="9.549454">
+        <ele>2017</ele>
+      </trkpt>
+      <trkpt lat="46.451889" lon="9.549477">
+        <ele>2017</ele>
+      </trkpt>
+      <trkpt lat="46.451814" lon="9.549544">
+        <ele>2015</ele>
+      </trkpt>
+      <trkpt lat="46.451678" lon="9.549682">
+        <ele>2012</ele>
+      </trkpt>
+      <trkpt lat="46.451633" lon="9.549746">
+        <ele>2011</ele>
+      </trkpt>
+      <trkpt lat="46.451601" lon="9.549786">
+        <ele>2012</ele>
+      </trkpt>
+      <trkpt lat="46.451566" lon="9.549812">
+        <ele>2011</ele>
+      </trkpt>
+      <trkpt lat="46.451524" lon="9.549829">
+        <ele>2011</ele>
+      </trkpt>
+      <trkpt lat="46.451494" lon="9.549831">
+        <ele>2010</ele>
+      </trkpt>
+      <trkpt lat="46.451463" lon="9.549826">
+        <ele>2009</ele>
+      </trkpt>
+      <trkpt lat="46.451442" lon="9.549939">
+        <ele>2010</ele>
+      </trkpt>
+      <trkpt lat="46.451423" lon="9.550103">
+        <ele>2010</ele>
+      </trkpt>
+      <trkpt lat="46.451394" lon="9.550585">
+        <ele>2011</ele>
+      </trkpt>
+      <trkpt lat="46.451383" lon="9.550706">
+        <ele>2011</ele>
+      </trkpt>
+      <trkpt lat="46.451374" lon="9.550807">
+        <ele>2012</ele>
+      </trkpt>
+      <trkpt lat="46.451348" lon="9.550979">
+        <ele>2012</ele>
+      </trkpt>
+      <trkpt lat="46.451295" lon="9.551152">
+        <ele>2012</ele>
+      </trkpt>
+      <trkpt lat="46.451216" lon="9.551322">
+        <ele>2012</ele>
+      </trkpt>
+      <trkpt lat="46.451126" lon="9.551461">
+        <ele>2013</ele>
+      </trkpt>
+      <trkpt lat="46.450947" lon="9.551689">
+        <ele>2013</ele>
+      </trkpt>
+      <trkpt lat="46.450877" lon="9.551787">
+        <ele>2014</ele>
+      </trkpt>
+      <trkpt lat="46.450796" lon="9.551931">
+        <ele>2014</ele>
+      </trkpt>
+      <trkpt lat="46.45064" lon="9.552256">
+        <ele>2015</ele>
+      </trkpt>
+      <trkpt lat="46.450555" lon="9.552402">
+        <ele>2016</ele>
+      </trkpt>
+      <trkpt lat="46.450484" lon="9.552489">
+        <ele>2016</ele>
+      </trkpt>
+      <trkpt lat="46.450404" lon="9.552574">
+        <ele>2017</ele>
+      </trkpt>
+      <trkpt lat="46.450164" lon="9.552789">
+        <ele>2019</ele>
+      </trkpt>
+      <trkpt lat="46.450047" lon="9.552922">
+        <ele>2020</ele>
+      </trkpt>
+      <trkpt lat="46.449963" lon="9.553053">
+        <ele>2021</ele>
+      </trkpt>
+      <trkpt lat="46.449884" lon="9.553231">
+        <ele>2022</ele>
+      </trkpt>
+      <trkpt lat="46.449817" lon="9.553426">
+        <ele>2023</ele>
+      </trkpt>
+      <trkpt lat="46.449682" lon="9.553872">
+        <ele>2026</ele>
+      </trkpt>
+      <trkpt lat="46.44963" lon="9.554064">
+        <ele>2027</ele>
+      </trkpt>
+      <trkpt lat="46.449604" lon="9.554258">
+        <ele>2028</ele>
+      </trkpt>
+      <trkpt lat="46.449587" lon="9.554494">
+        <ele>2030</ele>
+      </trkpt>
+      <trkpt lat="46.44957" lon="9.554753">
+        <ele>2031</ele>
+      </trkpt>
+      <trkpt lat="46.449551" lon="9.554941">
+        <ele>2032</ele>
+      </trkpt>
+      <trkpt lat="46.449504" lon="9.555151">
+        <ele>2033</ele>
+      </trkpt>
+      <trkpt lat="46.449445" lon="9.555368">
+        <ele>2034</ele>
+      </trkpt>
+      <trkpt lat="46.449367" lon="9.555579">
+        <ele>2035</ele>
+      </trkpt>
+      <trkpt lat="46.449283" lon="9.55579">
+        <ele>2036</ele>
+      </trkpt>
+      <trkpt lat="46.449178" lon="9.556021">
+        <ele>2037</ele>
+      </trkpt>
+      <trkpt lat="46.449084" lon="9.556212">
+        <ele>2038</ele>
+      </trkpt>
+      <trkpt lat="46.449037" lon="9.556335">
+        <ele>2038</ele>
+      </trkpt>
+      <trkpt lat="46.449002" lon="9.556461">
+        <ele>2039</ele>
+      </trkpt>
+      <trkpt lat="46.448885" lon="9.556994">
+        <ele>2039</ele>
+      </trkpt>
+      <trkpt lat="46.448784" lon="9.557454">
+        <ele>2041</ele>
+      </trkpt>
+      <trkpt lat="46.44867" lon="9.557973">
+        <ele>2044</ele>
+      </trkpt>
+      <trkpt lat="46.448564" lon="9.558465">
+        <ele>2046</ele>
+      </trkpt>
+      <trkpt lat="46.448497" lon="9.558798">
+        <ele>2048</ele>
+      </trkpt>
+      <trkpt lat="46.448364" lon="9.559409">
+        <ele>2051</ele>
+      </trkpt>
+      <trkpt lat="46.448321" lon="9.559594">
+        <ele>2052</ele>
+      </trkpt>
+      <trkpt lat="46.448288" lon="9.559792">
+        <ele>2053</ele>
+      </trkpt>
+      <trkpt lat="46.448271" lon="9.559982">
+        <ele>2054</ele>
+      </trkpt>
+      <trkpt lat="46.448251" lon="9.56038">
+        <ele>2056</ele>
+      </trkpt>
+      <trkpt lat="46.448232" lon="9.560721">
+        <ele>2057</ele>
+      </trkpt>
+      <trkpt lat="46.448213" lon="9.561061">
+        <ele>2059</ele>
+      </trkpt>
+      <trkpt lat="46.44819" lon="9.56144">
+        <ele>2060</ele>
+      </trkpt>
+      <trkpt lat="46.448167" lon="9.561819">
+        <ele>2062</ele>
+      </trkpt>
+      <trkpt lat="46.448142" lon="9.562198">
+        <ele>2064</ele>
+      </trkpt>
+      <trkpt lat="46.448117" lon="9.562576">
+        <ele>2066</ele>
+      </trkpt>
+      <trkpt lat="46.448086" lon="9.563192">
+        <ele>2070</ele>
+      </trkpt>
+      <trkpt lat="46.448066" lon="9.563358">
+        <ele>2070</ele>
+      </trkpt>
+      <trkpt lat="46.448039" lon="9.563505">
+        <ele>2071</ele>
+      </trkpt>
+      <trkpt lat="46.44798" lon="9.563693">
+        <ele>2072</ele>
+      </trkpt>
+      <trkpt lat="46.4479" lon="9.563923">
+        <ele>2073</ele>
+      </trkpt>
+      <trkpt lat="46.447878" lon="9.564001">
+        <ele>2074</ele>
+      </trkpt>
+      <trkpt lat="46.447855" lon="9.564117">
+        <ele>2074</ele>
+      </trkpt>
+      <trkpt lat="46.447798" lon="9.564552">
+        <ele>2075</ele>
+      </trkpt>
+      <trkpt lat="46.447741" lon="9.564987">
+        <ele>2076</ele>
+      </trkpt>
+      <trkpt lat="46.447687" lon="9.565414">
+        <ele>2078</ele>
+      </trkpt>
+      <trkpt lat="46.447634" lon="9.565841">
+        <ele>2080</ele>
+      </trkpt>
+      <trkpt lat="46.4476" lon="9.566085">
+        <ele>2082</ele>
+      </trkpt>
+      <trkpt lat="46.447548" lon="9.566326">
+        <ele>2083</ele>
+      </trkpt>
+      <trkpt lat="46.447472" lon="9.566666">
+        <ele>2085</ele>
+      </trkpt>
+      <trkpt lat="46.447409" lon="9.566926">
+        <ele>2087</ele>
+      </trkpt>
+      <trkpt lat="46.447371" lon="9.567113">
+        <ele>2088</ele>
+      </trkpt>
+      <trkpt lat="46.447338" lon="9.567323">
+        <ele>2089</ele>
+      </trkpt>
+      <trkpt lat="46.447321" lon="9.56747">
+        <ele>2090</ele>
+      </trkpt>
+      <trkpt lat="46.447309" lon="9.567596">
+        <ele>2091</ele>
+      </trkpt>
+      <trkpt lat="46.447298" lon="9.567746">
+        <ele>2093</ele>
+      </trkpt>
+      <trkpt lat="46.447267" lon="9.568117">
+        <ele>2095</ele>
+      </trkpt>
+      <trkpt lat="46.447237" lon="9.568489">
+        <ele>2098</ele>
+      </trkpt>
+      <trkpt lat="46.447223" lon="9.568766">
+        <ele>2099</ele>
+      </trkpt>
+      <trkpt lat="46.447229" lon="9.568954">
+        <ele>2101</ele>
+      </trkpt>
+      <trkpt lat="46.447247" lon="9.569113">
+        <ele>2102</ele>
+      </trkpt>
+      <trkpt lat="46.447277" lon="9.569242">
+        <ele>2103</ele>
+      </trkpt>
+      <trkpt lat="46.447356" lon="9.569516">
+        <ele>2104</ele>
+      </trkpt>
+      <trkpt lat="46.447387" lon="9.569655">
+        <ele>2105</ele>
+      </trkpt>
+      <trkpt lat="46.447396" lon="9.569783">
+        <ele>2105</ele>
+      </trkpt>
+      <trkpt lat="46.447379" lon="9.569893">
+        <ele>2105</ele>
+      </trkpt>
+      <trkpt lat="46.447332" lon="9.570005">
+        <ele>2105</ele>
+      </trkpt>
+      <trkpt lat="46.447272" lon="9.570106">
+        <ele>2105</ele>
+      </trkpt>
+      <trkpt lat="46.447202" lon="9.570191">
+        <ele>2106</ele>
+      </trkpt>
+      <trkpt lat="46.447137" lon="9.570281">
+        <ele>2107</ele>
+      </trkpt>
+      <trkpt lat="46.447092" lon="9.570356">
+        <ele>2107</ele>
+      </trkpt>
+      <trkpt lat="46.447052" lon="9.570482">
+        <ele>2107</ele>
+      </trkpt>
+      <trkpt lat="46.447029" lon="9.570617">
+        <ele>2107</ele>
+      </trkpt>
+      <trkpt lat="46.447017" lon="9.570798">
+        <ele>2107</ele>
+      </trkpt>
+      <trkpt lat="46.447024" lon="9.570991">
+        <ele>2108</ele>
+      </trkpt>
+      <trkpt lat="46.447056" lon="9.571246">
+        <ele>2108</ele>
+      </trkpt>
+      <trkpt lat="46.44711" lon="9.571636">
+        <ele>2108</ele>
+      </trkpt>
+      <trkpt lat="46.447157" lon="9.572031">
+        <ele>2109</ele>
+      </trkpt>
+      <trkpt lat="46.447178" lon="9.572252">
+        <ele>2109</ele>
+      </trkpt>
+      <trkpt lat="46.447178" lon="9.572442">
+        <ele>2108</ele>
+      </trkpt>
+      <trkpt lat="46.44716" lon="9.572616">
+        <ele>2108</ele>
+      </trkpt>
+      <trkpt lat="46.44711" lon="9.57285">
+        <ele>2110</ele>
+      </trkpt>
+      <trkpt lat="46.446992" lon="9.573266">
+        <ele>2111</ele>
+      </trkpt>
+      <trkpt lat="46.4469" lon="9.573572">
+        <ele>2112</ele>
+      </trkpt>
+      <trkpt lat="46.446808" lon="9.573878">
+        <ele>2114</ele>
+      </trkpt>
+      <trkpt lat="46.446771" lon="9.574016">
+        <ele>2114</ele>
+      </trkpt>
+      <trkpt lat="46.446752" lon="9.574147">
+        <ele>2115</ele>
+      </trkpt>
+      <trkpt lat="46.446744" lon="9.574322">
+        <ele>2116</ele>
+      </trkpt>
+      <trkpt lat="46.446746" lon="9.574665">
+        <ele>2117</ele>
+      </trkpt>
+      <trkpt lat="46.446749" lon="9.575007">
+        <ele>2118</ele>
+      </trkpt>
+      <trkpt lat="46.44675" lon="9.575178">
+        <ele>2118</ele>
+      </trkpt>
+      <trkpt lat="46.446749" lon="9.575498">
+        <ele>2119</ele>
+      </trkpt>
+      <trkpt lat="46.446733" lon="9.575761">
+        <ele>2119</ele>
+      </trkpt>
+      <trkpt lat="46.446709" lon="9.575957">
+        <ele>2119</ele>
+      </trkpt>
+      <trkpt lat="46.446667" lon="9.57616">
+        <ele>2119</ele>
+      </trkpt>
+      <trkpt lat="46.446626" lon="9.57632">
+        <ele>2120</ele>
+      </trkpt>
+      <trkpt lat="46.446586" lon="9.576448">
+        <ele>2120</ele>
+      </trkpt>
+      <trkpt lat="46.446352" lon="9.577">
+        <ele>2121</ele>
+      </trkpt>
+      <trkpt lat="46.446256" lon="9.577228">
+        <ele>2124</ele>
+      </trkpt>
+      <trkpt lat="46.446208" lon="9.577333">
+        <ele>2124</ele>
+      </trkpt>
+      <trkpt lat="46.446181" lon="9.577413">
+        <ele>2124</ele>
+      </trkpt>
+      <trkpt lat="46.44607" lon="9.577781">
+        <ele>2125</ele>
+      </trkpt>
+      <trkpt lat="46.446034" lon="9.577931">
+        <ele>2125</ele>
+      </trkpt>
+      <trkpt lat="46.446019" lon="9.578027">
+        <ele>2126</ele>
+      </trkpt>
+      <trkpt lat="46.445991" lon="9.57828">
+        <ele>2126</ele>
+      </trkpt>
+      <trkpt lat="46.445959" lon="9.578542">
+        <ele>2127</ele>
+      </trkpt>
+      <trkpt lat="46.445923" lon="9.578831">
+        <ele>2126</ele>
+      </trkpt>
+      <trkpt lat="46.445916" lon="9.578889">
+        <ele>2126</ele>
+      </trkpt>
+      <trkpt lat="46.445888" lon="9.579021">
+        <ele>2126</ele>
+      </trkpt>
+      <trkpt lat="46.445872" lon="9.579093">
+        <ele>2125</ele>
+      </trkpt>
+      <trkpt lat="46.445852" lon="9.579174">
+        <ele>2125</ele>
+      </trkpt>
+      <trkpt lat="46.445839" lon="9.579225">
+        <ele>2125</ele>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
