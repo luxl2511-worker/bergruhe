@@ -23,8 +23,8 @@ const stil = () => ({version:8, sources:{
     weit:{type:'raster',tiles:[new URL('weit/{z}/{x}/{y}.jpg',import.meta.url).href.replace(/%7B/g,'{').replace(/%7D/g,'}')],tileSize:256,minzoom:10,maxzoom:11,bounds:[9.05,46.15,10.0,46.90]},
     luft:{type:'raster',tiles:[G+'ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg'],tileSize:256,maxzoom:17,attribution:'© swisstopo, BAFU'},
     karte:{type:'raster',tiles:[G+'ch.swisstopo.pixelkarte-farbe-winter/default/current/3857/{z}/{x}/{y}.jpeg'],tileSize:256,maxzoom:16},
-    hang:{type:'raster',tiles:[G+'ch.swisstopo.hangneigung-ueber_30/default/current/3857/{z}/{x}/{y}.png'],tileSize:256,maxzoom:16},
-    wild:{type:'raster',tiles:[G+'ch.bafu.wrz-wildruhezonen_portal/default/current/3857/{z}/{x}/{y}.png'],tileSize:256,maxzoom:16},
+    hang:{type:'raster',tiles:[G+'ch.swisstopo.hangneigung-ueber_30/default/current/3857/{z}/{x}/{y}.png'],tileSize:256,maxzoom:14},
+    wild:{type:'raster',tiles:[G+'ch.bafu.wrz-wildruhezonen_portal/default/current/3857/{z}/{x}/{y}.png'],tileSize:256,maxzoom:14},
     wege:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
   layers:[{id:'grund',type:'background',paint:{'background-color':'#e6edee'}},
     {id:'weit',type:'raster',source:'weit',paint:{'raster-fade-duration':0}}, {id:'schnee',type:'raster',source:'schnee',paint:{'raster-fade-duration':150,'raster-brightness-min':.1,'raster-contrast':.1}},
@@ -37,8 +37,9 @@ const stil = () => ({version:8, sources:{
   terrain:{source:'dem',exaggeration:1.15},
   sky:{'sky-color':'#6fa6c9','horizon-color':'#e9f1f4','fog-color':'#e3ecef','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75}});
 
-const GRUND={schnee:['weit','schnee','nah','relief'],karte:['karte'],luft:['luft']};
-function grund(g){ for(const [k,v] of Object.entries(GRUND)) v.forEach(l=>m.setLayoutProperty(l,'visibility',k==g?'visible':'none')); D.querySelectorAll('[data-grund]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.grund==g)); }
+// Das Schneebild bleibt immer darunter, dann ist ohne Netz nie eine leere Karte zu sehen
+const GRUND={schnee:['weit','schnee','nah','relief'],karte:['weit','schnee','karte'],luft:['weit','schnee','luft']}; let gewaehlt=null;
+function grund(g){ for(const l of new Set(Object.values(GRUND).flat())) m.setLayoutProperty(l,'visibility',GRUND[g].includes(l)?'visible':'none'); D.querySelectorAll('[data-grund]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.grund==g)); }
 function ebene(e,an){ m.setLayoutProperty(e,'visibility',an?'visible':'none'); q(`[data-ebene=${e}]`).setAttribute('aria-pressed',an); }
 function marke(p,html,cls,fn,a='bottom'){ const e=document.createElement(fn?'button':'div'); e.className='mk '+cls; e.innerHTML=html; if(fn) e.addEventListener('click',x=>{x.stopPropagation();fn()}); const k=new M.Marker({element:e,anchor:a,opacityWhenCovered:'0'}).setLngLat(ll(p)).addTo(m); marken.push(k); return k; }
 
@@ -125,9 +126,9 @@ export function oeffne(was){ const [art,id]=was.split(':'); D._x=0;
   m.on('moveend',()=>{if(!flug)entwirren()}); m.on('idle',()=>{ if(passt&&nochmal>0&&!flug&&!m.isMoving()){ nochmal--; passt(); } entwirren(); }); // mit geladenem Gelände noch einmal genau ausrichten
   m.once('load',()=>{los(art,id,true); D.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')});
   m.on('click','spur',e=>{ if(tour) return; const i=[...D.querySelectorAll('.leiste [data-berg]')].findIndex(b=>b.dataset.berg=='tour:'+e.features[0].properties.id); if(i>=0){zuKarte(i);rahmen(e.features[0].properties.id,i)} }); }
-function los(art,id,sofort){ grund(art=='essen'?'luft':'schnee'); art=='tour'?zeigTour(id,sofort):zeigAlle(art=='essen'?(id||'alle'):null,sofort); }
-export function zu(){ halt(); passt=null; if(wache!=null) navigator.geolocation.clearWatch(wache); wache=null; ich=null; kopf=null; marken=[]; m?.remove(); m=null; window.bergKarte=null; D.innerHTML=''; }
+function los(art,id,sofort){ grund(gewaehlt||(art=='essen'?'luft':'schnee')); art=='tour'?zeigTour(id,sofort):zeigAlle(art=='essen'?(id||'alle'):null,sofort); }
+export function zu(){ halt(); passt=null; gewaehlt=null; if(wache!=null) navigator.geolocation.clearWatch(wache); wache=null; ich=null; kopf=null; marken=[]; m?.remove(); m=null; window.bergKarte=null; D.innerHTML=''; }
 D.addEventListener('close',zu);
-D.addEventListener('click',e=>{ const f=e.target.closest('.leiste figure'); if(f&&!e.target.closest('a')){ const a=f.closest('article'); a.classList.toggle('gross'); return } const b=e.target.closest('button'); if(!b||!m) return; const x=b.dataset; if('bergzu' in x) D.close(); else if(x.grund) grund(x.grund); else if(x.ebene) ebene(x.ebene,b.getAttribute('aria-pressed')!='true'); else if(b.classList.contains('flug')) flug?halt():start(); else if('hier' in x) standort(b); else if('alle' in x) zeigAlle();
+D.addEventListener('click',e=>{ const f=e.target.closest('.leiste figure'); if(f&&!e.target.closest('a')){ const a=f.closest('article'); a.classList.toggle('gross'); return } const b=e.target.closest('button'); if(!b||!m) return; const x=b.dataset; if('bergzu' in x) D.close(); else if(x.grund) grund(gewaehlt=x.grund); else if(x.ebene) ebene(x.ebene,b.getAttribute('aria-pressed')!='true'); else if(b.classList.contains('flug')) flug?halt():start(); else if('hier' in x) standort(b); else if('alle' in x) zeigAlle();
   else if(x.cam){ const f=document.createElement('div'); f.innerHTML=cam(CAMS[x.cam]); const a=b.closest('article'); a.querySelector('figure')?.remove(); a.prepend(f.firstElementChild); b.remove(); }
   else if(x.tourblatt){ D.close(); wegblatt(x.tourblatt); } });
