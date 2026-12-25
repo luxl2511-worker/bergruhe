@@ -240,7 +240,9 @@ function kacheln(){ const u=new Set(['karte/berg.js','karte/maplibre-gl.mjs','ka
   Object.keys(FOTO).forEach(k=>u.add(`karte/fotos/${k}.jpg`)); WEGE.filter(a=>hat3d(a.id)).forEach(a=>u.add(`karte/vorschau/${a.id}.jpg`));
   const D='https://tiles.mapterhorn.com/',G='https://wmts.geo.admin.ch/1.0.0/'; for(let z=5;z<=12;z++){const [a,b]=xy(z<12?47.05:46.74,z<12?8.8:9.1,z),[c,d]=xy(z<12?46.05:46.32,z<12?10.2:9.74,z);for(let i=a;i<=c;i++)for(let j=b;j<=d;j++)u.add(`${D}${z}/${i}/${j}.webp`)}
   WEGE.filter(a=>a.gpx).forEach(a=>(TOUR[a.gpx]?.w||GPX[a.gpx]).forEach(([p,q])=>{ for(const e of [-.028,-.014,0,.014,.028]) for(const f of [-.04,-.02,0,.02,.04]) u.add(`${D}13/${xy(p+e,q+f,13).join('/')}.webp`);
-    for(const z of [13,14,15]) for(const [e,f] of [[0,0],[.004,0],[-.004,0],[0,.006],[0,-.006]]){const k=xy(p+e,q+f,z).join('/');u.add(`${G}ch.swisstopo.pixelkarte-farbe-winter/default/current/3857/${z}/${k}.jpeg`);if(a.frei&&z<15)u.add(`${G}ch.swisstopo.hangneigung-ueber_30/default/current/3857/${z}/${k}.png`);if(a.wild&&z<15)u.add(`${G}ch.bafu.wrz-wildruhezonen_portal/default/current/3857/${z}/${k}.png`)} }));
+    if(a.frei||a.wild) for(const z of [11,12,13,14]) for(const e of [-.03,-.015,0,.015,.03]) for(const f of [-.045,-.03,-.015,0,.015,.03,.045]){const k=xy(p+e,q+f,z).join('/'); // breit, damit neben der Route kein Hang harmlos aussieht
+      if(a.frei)u.add(`${G}ch.swisstopo.hangneigung-ueber_30/default/current/3857/${z}/${k}.png`); if(a.wild)u.add(`${G}ch.bafu.wrz-wildruhezonen_portal/default/current/3857/${z}/${k}.png`)}
+    for(const z of [13,14,15]) for(const [e,f] of [[0,0],[.004,0],[-.004,0],[0,.006],[0,-.006]]){const k=xy(p+e,q+f,z).join('/');u.add(`${G}ch.swisstopo.pixelkarte-farbe-winter/default/current/3857/${z}/${k}.jpeg`);} }));
   return [...u]; }
 let laedt=0;
 async function speichern(b){ if(laedt||!('caches' in window)) return; laedt=1; b.disabled=true; const m=$('#ladmsg'), sag=t=>{const x=$('#ladmsg');if(x)x.textContent=t}; navigator.storage?.persist?.(); const c=await caches.open(KSP), l=kacheln(), n=l.length; let f=0,weg=0,by=0;

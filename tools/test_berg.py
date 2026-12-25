@@ -51,6 +51,6 @@ async def main():
             await c.set_offline(True); await pg.reload(); await pg.wait_for_timeout(1500); pg.on('requestfailed', lambda r: weg.append(r.url)); 
             for i in ('tour:avers','tour:flue','essen:boden'):
                 await pg.evaluate(f"berg('{i}')"); await still(pg, 'b_offline_'+i[-5:].strip(':'))
-            pflicht = [u for u in weg if 'mapterhorn' in u or '/karte/' in u]; print('offline Titel', await pg.text_content('#berg h2'), 'Pflichtkacheln fehlen:', len(pflicht), pflicht[:5], 'ohne Luftbild:', sum('swissimage' in u for u in weg), 'sonst:', [u[-70:] for u in weg if u not in pflicht and 'swissimage' not in u][:6], 'Fehler', er)
+            pflicht = [u for u in weg if 'mapterhorn' in u or '/karte/' in u]; print('offline Titel', await pg.text_content('#berg h2'), 'Pflichtkacheln fehlen:', len(pflicht), pflicht[:5], 'Hänge fehlen:', sum('hangneigung' in u for u in weg), 'ohne Luftbild:', sum('swissimage' in u for u in weg), 'sonst:', [u[-70:] for u in weg if u not in pflicht and 'swissimage' not in u][:6], 'Fehler', er)
         await b.close()
 asyncio.run(main())
