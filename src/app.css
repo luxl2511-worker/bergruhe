@@ -91,3 +91,30 @@ ul.punkte{padding-left:1.1em;margin:.6rem 0}ul.punkte li{margin:.35rem 0}
 .prof{display:block;width:100%;height:auto}.prof path{fill:none}.prof path:first-child{fill:var(--stein)}.prof text{font:13px Hind,sans-serif;fill:var(--leise)}
 .schieb{display:block;font-weight:600;margin-top:6px}.schieb input{display:block;width:100%;height:44px;accent-color:var(--rose)}
 .lage{position:absolute;inset:0;opacity:.55}
+
+/* Bilder und 3D-Karte */
+.poster{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:var(--stein)}.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster span{position:absolute;left:0;bottom:0;background:#142a2d;color:#fff;font-weight:600;padding:9px 16px 7px}.poster.gross{aspect-ratio:4/3}
+#blatt .poster{width:calc(100% + 40px);margin:14px -20px}
+.esb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--stein);margin-bottom:12px}
+.reihe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:0 20px 8px;scroll-padding:20px}.reihe figure{flex:0 0 76%;margin:0;scroll-snap-align:start}.reihe img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--stein)}.reihe b{color:var(--tinte)}
+#berg{width:100vw;height:100dvh;max-width:none;max-height:none;background:#cfdde2;overflow:hidden;overscroll-behavior:none}
+#berg .bild{position:absolute;inset:0;font:inherit}
+#berg .oben{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 6px;pointer-events:none}
+#berg .oben>*{pointer-events:auto}#berg h2{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.3rem;background:var(--blatt);padding:9px 14px 7px;border-radius:6px}
+.rund{flex:none;width:46px;height:46px;border-radius:50%;background:var(--blatt);font-size:1.7rem;line-height:46px;text-align:center}
+#berg .ebenen{position:absolute;top:calc(66px + env(safe-area-inset-top));left:0;right:0;display:flex;gap:6px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.ebenen button{flex:none;background:var(--blatt);min-height:44px;padding:7px 13px 5px;border-radius:6px;font-size:.95rem}.ebenen [aria-pressed=true]{background:var(--fichte);color:var(--blatt)}.ebenen [data-ebene]:first-of-type,.ebenen [data-ebene=hang]{margin-left:8px}
+#berg .unten{position:absolute;left:0;right:0;bottom:0;pointer-events:none}#berg .unten>*{pointer-events:auto}
+.tun{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 14px 10px}.tun .knopf{margin:0;background:var(--blatt);min-height:44px;padding:8px 13px 6px}.tun .knopf.voll{background:var(--rose);border-color:var(--rose);color:#fff}.tun [hidden]{display:none}.tun [data-hier][aria-pressed=true]{background:#1f6fd0;border-color:#1f6fd0;color:#fff}
+.stand{flex:1 0 100%;order:-1;margin:0;align-self:start;color:#fff;font-weight:600;text-shadow:0 0 5px #0b1d1d,0 0 2px #0b1d1d,0 1px 8px #0b1d1d;font-variant-numeric:tabular-nums}.stand:empty{display:none}
+.leiste{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none}
+.leiste article{flex:0 0 min(88vw,430px);display:flex;scroll-snap-align:center;background:var(--blatt);border-radius:8px;overflow:hidden}.leiste .tx{flex:1;min-width:0;padding:12px 14px 13px;max-height:31dvh;overflow-y:auto}.leiste p{margin:.15rem 0;line-height:1.34;font-size:.98rem}.leiste h3{font-size:1.25rem}.leiste .knopf{min-height:44px;padding:7px 12px 5px;margin:7px 6px 0 0;font-size:.96rem}
+.leiste figure{flex:0 0 36%;margin:0;position:relative;cursor:zoom-in;background:var(--stein)}.leiste img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}.leiste figcaption{display:none}.leiste .hinweis{margin:6px 0;padding:6px 10px;font-size:.92rem;line-height:1.3}
+.leiste .gross{flex-direction:column}.leiste .gross figure{flex:none;cursor:zoom-out}.leiste .gross img{position:static;height:auto;aspect-ratio:3/2}.leiste .gross figcaption{display:block;font-size:.8rem;line-height:1.3;padding:6px 14px 4px;background:var(--blatt)}.leiste .gross .tx{max-height:20dvh}
+.mk{font:600 14px/1.1 Hind,sans-serif;color:#142a2d;white-space:nowrap}
+.mk.ha{background:#fff;padding:7px 9px 5px;border-radius:5px;border-bottom:4px solid #c4165f;min-height:32px}.mk.ha.es{border-color:#1d4a45}.mk.ha.fr{border-color:#7a2fb0}.mk.ha.hm,.mk.ha.an{background:#142a2d;color:#fff}.mk.an{z-index:3}
+.mk.gi{color:#fff;text-align:center;font-size:13px;text-shadow:0 0 3px #0b1d1d,0 0 6px #0b1d1d,0 1px 2px #0b1d1d;pointer-events:none;padding-bottom:4px}.mk.gi small{display:block;font-weight:400;font-size:11.5px}
+.mk.kopf3,.mk.ich{width:22px;height:22px;border-radius:50%;background:#c4165f;border:4px solid #fff;box-shadow:0 1px 6px #0b1d1d99}.mk.ich{background:#1f6fd0}
+#berg .maplibregl-ctrl-bottom-right{bottom:auto;top:calc(114px + env(safe-area-inset-top))}#berg .maplibregl-ctrl-attrib{font-size:.75rem;color:#142a2d}
+.ess .knopf{padding:9px 12px 7px;margin-right:6px}

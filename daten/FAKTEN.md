@@ -64,3 +64,14 @@
 - daten/ziele.json: Verbindungen für jeden Reisetag einzeln abgefragt. Bus 07:03 (tal) und 07:20 (berg) nur 28. bis 31.12.
 - Lawinenregionen: CH-5222 Schams, CH-5223 Rheinwald, CH-5233 Avers. 25.12. überall Stufe 3.
 - Wildruhezone Schiahorn (Zutrittsverbot): Spur Cröt-Macsur berührt sie bei 46.48175, 9.48015 und folgt sonst dem Rand. Alp Bles läuft bei Cröt 20 m daneben. Uf da Flüe und Capettawold: keine Zone.
+
+# Nachtrag 3D-Karte und Essen, 25.12.2026 nachts
+- Gelände: Mapterhorn (tiles.mapterhorn.com, Schweiz aus swissALTI3D), Terrarium-WebP, Zoom bis 13 genutzt. Schneebild: Copernicus Sentinel-2, Szene S2C_32TNS_20261216_0_L2A vom 16.12.2026 (tools/schnee.py). Karte und Luftbild: swisstopo.
+- Orte, Gasthäuser, Gipfel (daten/gipfel.json): OpenStreetMap über Overpass, 25.12.2026. Adresse Alpenrose und Mineralbad: Suche von geo.admin.ch. Kino: Nominatim.
+- Das Tipi heisst in OpenStreetMap noch "Schlittelbar am Schamserberg", 46 m neben der Libi-Spur. graubuenden.ch nennt das Tipi dort.
+- Pension Edelweiss Juf (avers-juf.ch): Weihnachten bis Ende April täglich 9-22, 081 667 11 34.
+- Hotel Suretta Splügen (suretta.ch): Mo-Sa 8-22, So 9-21; warm Mo-Fr 11.30-14 und 17.30-20.30, Sa/So 11.30-20.30; 081 650 95 50.
+- Bodenhaus Splügen (graubuenden.ch): täglich, Hauptkarte 12-14 und 18-21, kleine Karte 14-18. Zeiten für die Hauptsaison genannt, Betriebsferien bis 6.12.2026.
+- Bergrestaurant Tanatzhöhi (graubuenden.ch): offen nach Betrieb der Bergbahnen, 081 650 90 10. Skihütte Cawetta: nach Betrieb der Skilifte Avers.
+- Konditorei Iselin Andeer: 7-18 täglich laut OpenStreetMap, nicht beim Haus geprüft.
+- Fotos: Wikimedia Commons, Autor und Lizenz in daten/fotos.json (tools/fotos.py). Bilder der Gasthäuser lädt die App direkt von deren Seiten, sie liegen nicht im Repo.

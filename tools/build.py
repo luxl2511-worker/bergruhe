@@ -28,6 +28,6 @@ face = lambda fam, w, n: f"@font-face{{font-family:{fam};font-weight:{w};font-di
 h = (R/'src/app.html').read_text()
 h = h.replace('/*FONTS*/', face('Grenze','500 600','Grenze.woff2')+face('Hind',400,'Hind-400.woff2')+face('Hind',600,'Hind-600.woff2'))
 h = h.replace('/*CSS*/', (R/'src/app.css').read_text())
-h = h.replace('/*DATA*/', 'const GPX=%s,BUS=%s,GEL=%s,TOUR=%s,ZIELE=%s;' % tuple(json.dumps(x, separators=(',',':')) for x in (gpx, *(json.load(open(R/f'daten/{n}.json')) for n in ('bus','gelaende','touren','ziele')))))
-h = h.replace('/*JS*/', (R/'src/inhalt.js').read_text() + '\n' + (R/'src/app.js').read_text())
+h = h.replace('/*DATA*/', 'const GPX=%s,BUS=%s,GEL=%s,TOUR=%s,ZIELE=%s,FOTO=%s,GIPFEL=%s;' % tuple(json.dumps(x, separators=(',',':'), ensure_ascii=False) for x in (gpx, *(json.load(open(R/f'daten/{n}.json')) for n in ('bus','gelaende','touren','ziele','fotos','gipfel')))))
+h = h.replace('/*JS*/', (R/'src/inhalt.js').read_text() + '\n' + (R/'src/orte.js').read_text() + '\n' + (R/'src/app.js').read_text())
 (R/'index.html').write_text(h); print(len(h)//1024, 'kB')

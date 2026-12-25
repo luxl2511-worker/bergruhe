@@ -1,0 +1,56 @@
+"""3D-Karte im Handyformat: test_berg.py <chromium> <url> <bildordner> [teil]. Teile: tour, alle, essen, seiten, flach."""
+import asyncio, sys
+from playwright.async_api import async_playwright
+CH, URL, OUT = sys.argv[1:4]; TEIL = sys.argv[4:] or ['tour','flug','alle','wahl','essen','seiten','flach']
+RUHE = '!!document.querySelector("#berg h2")?.textContent&&!!window.bergKarte?.isStyleLoaded()&&!bergKarte.isMoving()&&bergKarte.areTilesLoaded()'
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+        async def seite(q='?date=2026-12-28&time=08:00#raus'):
+            c = await b.new_context(viewport={'width':390,'height':844}, reduced_motion='reduce', locale='de-CH', timezone_id='Europe/Zurich', service_workers='block'); pg = await c.new_page(); pg.set_default_timeout(30000); pg.er = []
+            pg.on('pageerror', lambda e: pg.er.append(str(e)[:300])); pg.on('console', lambda m: pg.er.append(m.text[:200]) if m.type in ('error','warning') and 'GPU stall' not in m.text and 'swiftshader' not in m.text.lower() else None)
+            await pg.goto(URL+q); await pg.wait_for_function("LS.get('lawine',null)?.reg&&LS.get('wetter',null)?.o.mat", timeout=25000); return pg
+        async def still(pg, name):
+            n = 0
+            for _ in range(50):
+                n = n+1 if await pg.evaluate(RUHE) else 0
+                if n == 4: break
+                await pg.wait_for_timeout(300)
+            else: print(name, 'Karte nicht ruhig')
+            await pg.wait_for_timeout(500); await pg.screenshot(path=f'{OUT}/{name}.png')
+        if 'tour' in TEIL:
+            pg = await seite(); await pg.evaluate("wegblatt('avers')"); await pg.click('#blatt .poster'); await still(pg, 'b_tour')
+            print('Punkte', await pg.locator('.mk.ha').all_text_contents(), 'Gipfel', await pg.locator('.mk.gi').count())
+            await pg.evaluate("document.querySelector('.leiste').scrollTo({left:document.querySelectorAll('.leiste article')[3].offsetLeft-30})"); await pg.wait_for_timeout(600); await still(pg, 'b_halt'); print('Halt', await pg.evaluate("[bergKarte.getZoom().toFixed(1),document.querySelector('.mk.an')?.textContent]"), 'Fehler', pg.er)
+        if 'flug' in TEIL:
+            pg = await seite(); await pg.evaluate("berg('tour:libi')"); await still(pg, 'b_libi')
+            await pg.click('.flug'); await pg.wait_for_timeout(9000); await pg.evaluate("document.querySelector('.flug').click()"); s = await pg.text_content('.stand'); await pg.wait_for_timeout(500); print('Flug', s, '| Pause hält', s == await pg.text_content('.stand')); await still(pg, 'b_flug')
+            await pg.click('[data-grund=karte]'); await pg.click('[data-ebene=hang]'); await still(pg, 'b_karte'); await pg.click('[data-bergzu]'); print('zu', await pg.evaluate("[window.bergKarte,document.querySelector('#blatt').open]"), 'Fehler', pg.er)
+        if 'alle' in TEIL:
+            pg = await seite(); await pg.click('.poster.gross'); await still(pg, 'b_alle'); print('Fehler', pg.er)
+        if 'wahl' in TEIL:
+            pg = await seite(); await pg.click('.poster.gross'); await still(pg, 'b_alle2'); await pg.locator('.mk.ha', has_text='Val Madris').click(force=True); await pg.wait_for_timeout(900); await still(pg, 'b_wahl'); await pg.click('#berg [data-berg="tour:bles"]'); await still(pg, 'b_frei')
+            print('Ebenen bei freier Route', await pg.evaluate("[...document.querySelectorAll('[data-ebene]')].map(x=>x.getAttribute('aria-pressed'))")); await pg.click('#berg [data-tourblatt]'); print('Blatt', await pg.text_content('#blatt h1'), 'Fehler', pg.er)
+        if 'essen' in TEIL:
+            pg = await seite('?date=2026-12-29&time=11:00#essen'); await pg.wait_for_timeout(500); await pg.evaluate("(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,250))}scrollTo(0,0)})()"); await pg.wait_for_timeout(2500)
+            print('Bilder', await pg.evaluate("[...document.querySelectorAll('.esb')].map(i=>i.alt+' '+i.naturalWidth)"), 'von', await pg.evaluate('ESSEN.length')); await pg.screenshot(path=f'{OUT}/b_essen.png', full_page=True)
+            await pg.click('[data-berg="essen:boden"]'); await pg.wait_for_timeout(2500); await still(pg, 'b_essen3d'); print('Karte bei', await pg.evaluate("document.querySelector('.mk.an')?.textContent"), 'Fehler', pg.er)
+        if 'seiten' in TEIL:
+            pg = await seite(); await pg.evaluate("(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)})()"); await pg.wait_for_timeout(900); await pg.screenshot(path=f'{OUT}/b_raus.png', full_page=True)
+            print('Vorschau fehlt', await pg.evaluate("(async()=>(await Promise.all(WEGE.filter(a=>hat3d(a.id)).map(async a=>{const i=document.querySelector(`[data-berg='tour:${a.id}'] img`);if(!i)return a.id+' ohne Bild';i.loading='eager';await i.decode().catch(()=>{});return i.naturalWidth?0:a.id}))).filter(Boolean))()"), 'Breite', await pg.evaluate("document.documentElement.scrollWidth-innerWidth"))
+            print('Halte unvollständig', await pg.evaluate("Object.entries(HALTE).flatMap(([k,v])=>v.filter(o=>!ORTE[o]||ORTE[o].e&&!ESSEN.some(e=>e.id==ORTE[o].e)||ORTE[o].f&&!FOTO[ORTE[o].f]).map(o=>k+':'+o))"))
+            await pg.evaluate("wegblatt('libi')"); await pg.wait_for_timeout(1200); await pg.screenshot(path=f'{OUT}/b_blatt.png'); await pg.evaluate("document.querySelector('.reihe').scrollIntoView()"); await pg.wait_for_timeout(700); await pg.screenshot(path=f'{OUT}/b_reihe.png'); print('Fehler', pg.er)
+        if 'flach' in TEIL:
+            pg = await seite('?date=2026-12-28&flach=1#raus'); await pg.evaluate("wegblatt('flue')"); print('flach', await pg.locator('#blatt .karte img').count(), 'Kacheln', await pg.locator('[data-berg]').count(), '3D-Knöpfe')
+            pg2 = await seite(); await pg2.route('**/karte/maplibre*', lambda r: r.abort()); await pg2.evaluate("wegblatt('flue')"); await pg2.click('#blatt .poster'); await pg2.wait_for_selector('#blatt .karte img'); print('Modul fehlt: 2D-Karte da, Hänge', await pg2.get_attribute('[data-lage=hang]', 'aria-pressed'))
+        if 'offline' in TEIL:
+            c = await b.new_context(viewport={'width':390,'height':844}, reduced_motion='reduce', timezone_id='Europe/Zurich'); pg = await c.new_page(); pg.set_default_timeout(30000); er = []; weg = []; pg.on('pageerror', lambda e: er.append(str(e)[:200]))
+            await pg.goto(URL+'?date=2026-12-28&time=08:00#raus'); await pg.wait_for_function("LS.get('lawine',null)?.reg&&LS.get('wetter',null)?.o.mat", timeout=25000); await pg.evaluate('navigator.serviceWorker.ready.then(()=>1)')
+            print('Teile', await pg.evaluate('kacheln().length')); await pg.click('[data-speichern]'); await pg.wait_for_function("/Fertig|fehlen/.test($('#ladmsg').textContent)", timeout=100000); print(await pg.text_content('#ladmsg'))
+            print('MB', await pg.evaluate("(async()=>{const c=await caches.open(KSP);let s=0;for(const k of await c.keys())s+=(await(await c.match(k)).arrayBuffer()).byteLength;return (s/1e6).toFixed(1)})()"))
+            await c.set_offline(True); await pg.reload(); await pg.wait_for_timeout(1500); pg.on('requestfailed', lambda r: weg.append(r.url)); 
+            for i in ('avers','flue'):
+                await pg.evaluate(f"berg('tour:{i}')"); await still(pg, 'b_offline_'+i)
+            print('offline Titel', await pg.text_content('#berg h2'), 'nicht da:', len(weg), [u[-60:] for u in weg if 'weather' not in u][:12], 'Fehler', er)
+        await b.close()
+asyncio.run(main())

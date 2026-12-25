@@ -13,7 +13,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox']); c = await b.new_context(viewport={'width':390,'height':844}, locale='de-CH', timezone_id='Europe/Zurich', service_workers='block'); pg = await c.new_page(); er = []; pg.set_default_timeout(8000)
         pg.on('pageerror', lambda e: er.append(str(e)[:300]))
-        await pg.goto(URL+'?date=2026-12-26&time=18:00#raus')
+        await pg.goto(URL+'?date=2026-12-26&time=18:00&flach=1#raus')
         await pg.wait_for_function("LS.get('lawine',null)?.reg&&LS.get('wetter',null)?.o.mat", timeout=30000)
         f = await pg.evaluate(PRUEF); print('Abläufe mit Fehler:', len(f)); print('\n'.join(f[:30]))
         print('Lawinen', await pg.evaluate("JSON.stringify(L.reg)"))
