@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<gpx version="1.1" creator="discover.swiss" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Schneeschuhtour Cröt-Macsur</name>
+  </metadata>
+  <trk>
+    <trkseg>
+      <trkpt lat="46.477851" lon="9.485573">
+        <ele>1717</ele>
+      </trkpt>
+      <trkpt lat="46.477563" lon="9.485983">
+        <ele>1717</ele>
+      </trkpt>
+      <trkpt lat="46.47744" lon="9.486334">
+        <ele>1718</ele>
+      </trkpt>
+      <trkpt lat="46.47706" lon="9.486639">
+        <ele>1721</ele>
+      </trkpt>
+      <trkpt lat="46.476651" lon="9.486846">
+        <ele>1722</ele>
+      </trkpt>
+      <trkpt lat="46.476074" lon="9.486859">
+        <ele>1721</ele>
+      </trkpt>
+      <trkpt lat="46.475713" lon="9.486819">
+        <ele>1719</ele>
+      </trkpt>
+      <trkpt lat="46.475441" lon="9.486578">
+        <ele>1718</ele>
+      </trkpt>
+      <trkpt lat="46.475088" lon="9.486396">
+        <ele>1716</ele>
+      </trkpt>
+      <trkpt lat="46.474704" lon="9.486301">
+        <ele>1715</ele>
+      </trkpt>
+      <trkpt lat="46.474601" lon="9.486226">
+        <ele>1714</ele>
+      </trkpt>
+      <trkpt lat="46.474284" lon="9.485397">
+        <ele>1718</ele>
+      </trkpt>
+      <trkpt lat="46.474803" lon="9.485231">
+        <ele>1720</ele>
+      </trkpt>
+      <trkpt lat="46.475277" lon="9.485115">
+        <ele>1722</ele>
+      </trkpt>
+      <trkpt lat="46.475921" lon="9.484776">
+        <ele>1724</ele>
+      </trkpt>
+      <trkpt lat="46.476226" lon="9.484201">
+        <ele>1723</ele>
+      </trkpt>
+      <trkpt lat="46.476934" lon="9.483721">
+        <ele>1721</ele>
+      </trkpt>
+      <trkpt lat="46.477738" lon="9.483059">
+        <ele>1720</ele>
+      </trkpt>
+      <trkpt lat="46.478469" lon="9.482305">
+        <ele>1722</ele>
+      </trkpt>
+      <trkpt lat="46.479214" lon="9.481516">
+        <ele>1726</ele>
+      </trkpt>
+      <trkpt lat="46.479634" lon="9.481345">
+        <ele>1727</ele>
+      </trkpt>
+      <trkpt lat="46.48038" lon="9.481134">
+        <ele>1719</ele>
+      </trkpt>
+      <trkpt lat="46.480919" lon="9.480879">
+        <ele>1714</ele>
+      </trkpt>
+      <trkpt lat="46.481264" lon="9.480759">
+        <ele>1710</ele>
+      </trkpt>
+      <trkpt lat="46.481748" lon="9.480146">
+        <ele>1705</ele>
+      </trkpt>
+      <trkpt lat="46.481945" lon="9.480091">
+        <ele>1704</ele>
+      </trkpt>
+      <trkpt lat="46.482176" lon="9.480216">
+        <ele>1705</ele>
+      </trkpt>
+      <trkpt lat="46.482327" lon="9.480381">
+        <ele>1706</ele>
+      </trkpt>
+      <trkpt lat="46.482399" lon="9.480446">
+        <ele>1707</ele>
+      </trkpt>
+      <trkpt lat="46.482677" lon="9.480368">
+        <ele>1712</ele>
+      </trkpt>
+      <trkpt lat="46.482956" lon="9.480174">
+        <ele>1716</ele>
+      </trkpt>
+      <trkpt lat="46.483135" lon="9.480127">
+        <ele>1717</ele>
+      </trkpt>
+      <trkpt lat="46.483326" lon="9.480081">
+        <ele>1717</ele>
+      </trkpt>
+      <trkpt lat="46.483678" lon="9.480272">
+        <ele>1723</ele>
+      </trkpt>
+      <trkpt lat="46.483437" lon="9.480743">
+        <ele>1737</ele>
+      </trkpt>
+      <trkpt lat="46.483286" lon="9.48127">
+        <ele>1751</ele>
+      </trkpt>
+      <trkpt lat="46.483218" lon="9.481632">
+        <ele>1759</ele>
+      </trkpt>
+      <trkpt lat="46.483169" lon="9.481985">
+        <ele>1769</ele>
+      </trkpt>
+      <trkpt lat="46.483599" lon="9.481966">
+        <ele>1783</ele>
+      </trkpt>
+      <trkpt lat="46.484022" lon="9.481999">
+        <ele>1801</ele>
+      </trkpt>
+      <trkpt lat="46.48507" lon="9.481719">
+        <ele>1810</ele>
+      </trkpt>
+      <trkpt lat="46.485654" lon="9.481635">
+        <ele>1808</ele>
+      </trkpt>
+      <trkpt lat="46.487" lon="9.481446">
+        <ele>1793</ele>
+      </trkpt>
+      <trkpt lat="46.486763" lon="9.482061">
+        <ele>1795</ele>
+      </trkpt>
+      <trkpt lat="46.486443" lon="9.482383">
+        <ele>1801</ele>
+      </trkpt>
+      <trkpt lat="46.48628" lon="9.482783">
+        <ele>1808</ele>
+      </trkpt>
+      <trkpt lat="46.486236" lon="9.482937">
+        <ele>1810</ele>
+      </trkpt>
+      <trkpt lat="46.486093" lon="9.483075">
+        <ele>1811</ele>
+      </trkpt>
+      <trkpt lat="46.485871" lon="9.483215">
+        <ele>1809</ele>
+      </trkpt>
+      <trkpt lat="46.48556" lon="9.482795">
+        <ele>1803</ele>
+      </trkpt>
+      <trkpt lat="46.48513" lon="9.482432">
+        <ele>1809</ele>
+      </trkpt>
+      <trkpt lat="46.484502" lon="9.482595">
+        <ele>1810</ele>
+      </trkpt>
+      <trkpt lat="46.484099" lon="9.482749">
+        <ele>1810</ele>
+      </trkpt>
+      <trkpt lat="46.483841" lon="9.482645">
+        <ele>1808</ele>
+      </trkpt>
+      <trkpt lat="46.483374" lon="9.482517">
+        <ele>1796</ele>
+      </trkpt>
+      <trkpt lat="46.482948" lon="9.482652">
+        <ele>1787</ele>
+      </trkpt>
+      <trkpt lat="46.482402" lon="9.482693">
+        <ele>1781</ele>
+      </trkpt>
+      <trkpt lat="46.481934" lon="9.482738">
+        <ele>1774</ele>
+      </trkpt>
+      <trkpt lat="46.481579" lon="9.482733">
+        <ele>1771</ele>
+      </trkpt>
+      <trkpt lat="46.481269" lon="9.482881">
+        <ele>1768</ele>
+      </trkpt>
+      <trkpt lat="46.481045" lon="9.483388">
+        <ele>1762</ele>
+      </trkpt>
+      <trkpt lat="46.480582" lon="9.483921">
+        <ele>1755</ele>
+      </trkpt>
+      <trkpt lat="46.480211" lon="9.484414">
+        <ele>1752</ele>
+      </trkpt>
+      <trkpt lat="46.479876" lon="9.484623">
+        <ele>1754</ele>
+      </trkpt>
+      <trkpt lat="46.479663" lon="9.484828">
+        <ele>1751</ele>
+      </trkpt>
+      <trkpt lat="46.479562" lon="9.485028">
+        <ele>1752</ele>
+      </trkpt>
+      <trkpt lat="46.479024" lon="9.485257">
+        <ele>1742</ele>
+      </trkpt>
+      <trkpt lat="46.478815" lon="9.485622">
+        <ele>1735</ele>
+      </trkpt>
+      <trkpt lat="46.478595" lon="9.485907">
+        <ele>1736</ele>
+      </trkpt>
+      <trkpt lat="46.478498" lon="9.485841">
+        <ele>1731</ele>
+      </trkpt>
+      <trkpt lat="46.478789" lon="9.485008">
+        <ele>1725</ele>
+      </trkpt>
+      <trkpt lat="46.478675" lon="9.484835">
+        <ele>1724</ele>
+      </trkpt>
+      <trkpt lat="46.478324" lon="9.485266">
+        <ele>1719</ele>
+      </trkpt>
+      <trkpt lat="46.478117" lon="9.485525">
+        <ele>1717</ele>
+      </trkpt>
+      <trkpt lat="46.47799" lon="9.485413">
+        <ele>1716</ele>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

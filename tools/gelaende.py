@@ -58,7 +58,8 @@ if __name__ == '__main__':
     for k,p in ORTE.items():
         x, y = lv95(*p)
         def hor(az):
-            r = math.radians(az); q = profile([(x,y),(x+14000*math.sin(r), y+14000*math.cos(r))], 280)
+            r = math.radians(az-(p[1]-7.4386)*math.sin(math.radians(p[0])))  # Meridiankonvergenz: LV95-Nord ist nicht Geografisch-Nord
+            q = profile([(x,y),(x+14000*math.sin(r), y+14000*math.cos(r))], 280)
             h0 = q[0][1]+2
             return max(math.degrees(math.atan2(a-h0-(d*d)/(2*7.4e6), d)) for d,a in q if d > 60)
         H = list(ex.map(hor, AZ)); vis = []

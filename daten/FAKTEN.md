@@ -35,3 +35,31 @@
 - api.open-meteo.com; aws.slf.ch/api/bulletin/caaml/de/json (CH-5233 Avers, CH-5222 Schams, 92 kB gezippt); transport.opendata.ch; wmts.geo.admin.ch (Winterkarte)
 - Webcams: webcam.jufferien.ch/current_links.jpg, current_rechts.jpg; www.avers.ch/webcam/skilift-avers-links.jpg, -rechts.jpg
 - 25.12.: Lawinenstufe 3 (erheblich) im Avers
+
+# Nachtrag Tagestouren, 25.12.2026 abends
+
+## Signalisierte Winterwege (geo.admin.ch, ch.astra.winterwanderwege und ch.astra.schneeschuhwanderwege; Zeit, Länge, Aufstieg von dort)
+- 370 Libi, Mathon-Mathon 9.0 km 200 min 475 Hm. Quert Wildruhezone Ambanida-Closiras (20.12.-30.4.): nur auf dem Weg.
+- 375 Pürt-Juf 5.1 km 110 min 270 Hm; GR-W_730 Pürt-Obergada 2.1 km 50 min 120 Hm; GR-W_732 Juf-Jufer Alp 6.0 km 120 min 170 Hm
+- 376 Splügen-Sufers 4.7 km 90 min; 377 Splügen-Hinterrhein 10.3 km 205 min 335 Hm
+- GR-W_727 Tanatzhöhi-Splügen 8.1 km 150 min, 695 Hm hinunter; GR-W_728 Panoramaweg oben 1.3 km 30 min
+- GR-W_719 Andeer-Donat-Zillis 6.1 km 115 min 145 Hm; GR-W_718 Andeer-Rheinufer-Zillis 3.9 km 70 min
+- 591 Panell, Schneeschuh, 9.2 km 230 min 390 Hm. Quert Wildruhezone Strahlentobel-Leimtobel (15.12.-15.4.): nur auf dem Trail.
+- Zustand 25.12. (spluegen.ch/bergbahnen/status): im Rheinwald alle 10 Wege begehbar, auch Panell. Gondel 8.30-16.00 offen.
+
+## Nicht signalisiert
+- Alp Bles, Val Madris: SAC-Route WT2, 3 h hin, 3 h zurück, 300 Hm. Uf da Flüe 2775 m ab Juf: SAC WT3-, 3 h + 2.30 h, 650 Hm (ch.swisstopo-karto.schneeschuhrouten). Text im SAC-Portal nur für Mitglieder.
+- Capettawold-Lezibrücke 5.5 km 2:10 289 Hm, Stelle mit Ketten; Cröt-Macsur 3.6 km 1:20 118 Hm (graubuenden.ch). Neben Macsur liegt die Wildruhezone Schiahorn mit Zutrittsverbot.
+
+## Verleih, Guide, Essen
+- Splügen Sport, Talstation, 081 664 19 19: Verleih. "Schneeschuhe können in Splügen gemietet werden" (Seite Panell). Preise und Öffnungszeit unbekannt.
+- Dettli-Sport Juppa: verkauft Schuh-Spikes, vermietet Ausrüstung. Ob Schneeschuhe, ist unbekannt.
+- Bergsportschule Grischa 079 102 33 65, über die Festtage täglich erreichbar. Eiskletter-Schnuppertag 3.1. Cresta 9.40, CHF 195, Material dabei. Lawinenkurs 2.1. Splügen 9.00, CHF 220.
+- Tipi am Schamserberg 079 459 50 59: 23.12.-3.1. täglich 12-16, Käseschnitten, Suppe, Wurst. Muntsulej Mathon 076 548 01 26: Di+Mi zu.
+- Schlittelbahn Splügen 2 km 280 Hm, Gondel 9-16, Schlitten an der Talstation. 25.12. befahrbar.
+
+## Sonne und Bus
+- tools/sonne.py (Copernicus 30 m) und swisstopo-Profil stimmen auf 5 min überein: Obergada 08:50/08:54 (nur oberster Punkt), Tanatzhöhi 09:04/09:04, Libi-See 08:40/08:38, Libi-Weg 1700 m 08:57. Werte für 29.12.
+- Fehler behoben: gelaende.py liess die Meridiankonvergenz (1.5 Grad) weg, Zeiten waren 5 bis 10 min verschoben.
+- daten/ziele.json: Verbindungen für jeden Reisetag einzeln abgefragt. Bus 07:03 (tal) und 07:20 (berg) nur 28. bis 31.12.
+- Lawinenregionen: CH-5222 Schams, CH-5223 Rheinwald, CH-5233 Avers. 25.12. überall Stufe 3.
