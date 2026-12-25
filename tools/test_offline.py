@@ -19,7 +19,7 @@ async def main():
         await pg.click('[data-tab=live]'); await pg.wait_for_timeout(700); print('tafel:', (await pg.inner_text('#tafel'))[:130].replace('\n',' '))
         await pg.click('[data-auto="1"]'); await pg.click('[data-tab=heute]'); print('auto:', (await pg.inner_text('.ablauf'))[:160].replace('\n',' '))
         c2 = await b.new_context(viewport={'width':390,'height':844}); p2 = await c2.new_page(); p2.on('pageerror', lambda e: er.append('leer '+str(e)))
-        await p2.route('**/*', lambda r: r.continue_() if '127.0.0.1' in r.request.url else r.abort()); 
+        await p2.route('**/*', lambda r: r.continue_() if r.request.url.startswith(URL) else r.abort()); 
         for t in ('heute','raus','essen','ruhe','live'):
             await p2.goto(f'{URL}?date=2026-12-30#{t}'); await p2.reload(); await p2.wait_for_timeout(400); print('ohne Daten', t, await p2.text_content('h1'))
         await p2.goto(URL+'?date=2027-01-05'); print('nach Reise:', await p2.text_content('h2')); print('Fehler:', er); await b.close()

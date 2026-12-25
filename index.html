@@ -297,7 +297,7 @@ function ablauf(id,d){
     if(s.bus||s.spl){ let ab,ank,von,nach;
       if(s.bus){ [von,nach]=s.bus; const b=bus(von,nach,s.bus[2]>an?s.bus[2]:an,d); if(!b) return li('',`Kein Bus mehr von ${ORT[von]} nach ${ORT[nach]}. Schau im SBB-Fahrplan.`); ab=b[von]; ank=b[nach]; }
       else { const h=s.spl[0]=='hin'; [von,nach]=h?['inn','spl']:['spl','inn']; [ab,ank]=SPL[typ(d)][h?'hin':'rueck'].find(x=>x[0]>=s.spl[1]); }
-      let spaeter=''; if(erst&&heut&&!auto()&&zuMin(ab)<n.min){ const x=s.bus?bus(von,nach,uhr(n.min),d):null, y=s.spl?SPL[typ(d)].hin.find(q=>zuMin(q[0])>=n.min):null, q=x?x[von]:y?.[0]; spaeter=q&&zuMin(q)<840?`</div></li><li><time>${q}</time><div><b>Bus verpasst?</b> Das ist der nächste. Verschieb den Rest und achte auf den letzten Bus zurück.`:'</div></li><li><time></time><div>Heute wird es dafür zu spät. Such dir unter Raus etwas ohne Fahrt.'; } erst=0;
+      let spaeter=''; if(erst&&heut&&!auto()&&zuMin(ab)<n.min&&n.min<zuMin(ab)+90){ const x=s.bus?bus(von,nach,uhr(n.min),d):null, y=s.spl?SPL[typ(d)].hin.find(q=>zuMin(q[0])>=n.min):null, q=x?x[von]:y?.[0]; spaeter=q&&zuMin(q)<840?`</div></li><li><time>${q}</time><div><b>Bus verpasst?</b> Das ist der nächste. Verschieb den Rest und achte auf den letzten Bus zurück.`:'</div></li><li><time></time><div>Heute wird es dafür zu spät. Such dir unter Raus etwas ohne Fahrt.'; } erst=0;
       an=ank; const dau=s.spl?25:zuMin(ank)-zuMin(ab);
       return auto()?li(ab,`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`,'bus'):li(ab,`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.spl?', einmal umsteigen':''}${spaeter}`,'bus'); }
     const z=s[0][0]=='+'?uhr(zuMin(an)+ +s[0].slice(1)):s[0]; if(z>an) an=z; return li(z,s[1]); }).join('')+'</ol>';
@@ -305,7 +305,7 @@ function ablauf(id,d){
 
 /* ---------- Talprofil ---------- */
 function profil(d){
-  const w={and:tagw('and',d),inn:tagw('inn',d),juf:tagw('juf',d)}; w.jup=w.juf; const l=lage(w.inn&&(w.juf||w.inn)), n=jetzt(), nacht=d==n.tag&&(n.min<440||n.min>1025);
+  const w={and:tagw('and',d),inn:tagw('inn',d),juf:tagw('juf',d)}; w.jup=w.juf; const nw=tagw('inn',d,...(jetzt().min<440?[0,7]:[18,23])), l=lage(w.inn&&(w.juf||w.inn)), n=jetzt(), nacht=d==n.tag&&(n.min<440||n.min>1025);
   const H=nacht?['#15273a','#39556a','#2b4257','#1f3348','#122331','#fff']:{klar:['#6fa6c9','#dcebf0','#9db9c9','#6f93a6','#23505a','#0f2a30'],wechsel:['#93b4c6','#e3eaea','#a3b8c2','#76929f','#28505a','#0f2a30'],schnee:['#a9bac2','#dfe6e8','#b4c2c8','#8a9fa8','#38565e','#142a2d'],regen:['#8d9fa8','#c8d1d3','#94a5ab','#6d8289','#2c4950','#10252a']}[l]||['#a4b7bd','#dde5e6','#a9bac0','#7c949c','#2f5057','#142a2d'];
   const X=i=>i/43*390, Y=a=>330-(a-800)/2650*215, pf=(a,z=0)=>'M0 330 '+a.map((v,i)=>`L${X(i).toFixed(1)} ${Y(v+z).toFixed(1)}`).join(' ')+' L390 330Z';
   const pt=o=>{const x=GEL.ort[o]*43,i=Math.min(42,x|0),f=x-i;return [X(x),Y(GEL.tal[i]*(1-f)+GEL.tal[i+1]*f)]};
@@ -320,7 +320,7 @@ function profil(d){
   return `<header class="kopf" style="--kt:${kt}"><svg class="tal" viewBox="0 0 390 372" role="img" aria-label="Höhenprofil des Tals von Andeer über Innerferrera bis Juppa mit den Temperaturen des Tages">
    <defs><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H[0]}"/><stop offset=".62" stop-color="${H[1]}"/></linearGradient></defs>
    <rect width="390" height="372" fill="url(#hi)"/>${st}<path d="${pf(GEL.ost)}" fill="${H[2]}"/><path d="${pf(GEL.west,-260)}" fill="${H[3]}"/>${fl}<path d="${pf(GEL.tal)}" fill="${H[4]}"/><rect y="329" width="390" height="43" fill="${H[4]}"/>${sl}${lab('and','start')}${lab('inn','middle')}${lab('jup','end')}${b}</svg>
-   <div class="wort"><h1>${nacht&&l=='klar'?'Klare Nacht':WORT[l]}</h1><p>${satz}</p></div></header>`;
+   <div class="wort"><h1>${nacht?(nw?nw.snow>=.5?'Es schneit in der Nacht':nw.cloud<40?'Klare Nacht':'Stille Nacht im Tal':'Nacht im Tal'):WORT[l]}</h1><p>${nacht?(nw&&nw.cloud<40?'Geh kurz vor die Tür und schau nach oben.':'Für heute ist alles getan.'):satz}</p></div></header>`;
 }
 function abend(d){ const id=vorschlag(d);
   if(d=='2026-12-30'&&(id=='bad'||id=='tanatz')) return ['Warm essen unterwegs','Die Alpenrose schliesst heute um 18 Uhr, kurz nach deiner Rückkehr. '+(id=='bad'?'Darum isst du schon in Andeer.':'Iss darum in Splügen, bevor du fährst.')];
