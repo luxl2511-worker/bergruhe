@@ -2,6 +2,7 @@
 import * as M from './maplibre-gl.mjs';
 const G = 'https://wmts.geo.admin.ch/1.0.0/', D = document.getElementById('berg'), q = s => D.querySelector(s);
 const FARBE = {gipfel:'#d1461f', tag:'#c4165f', schnee:'#7a2fb0', halb:'#0b6b73', morgen:'#c4165f'};
+window.spurFarbe=g=>FARBE[g]||FARBE.tag; // für die Tests
 const km = (a,b) => Math.hypot((a[0]-b[0])*111.2, (a[1]-b[1])*111.2*Math.cos(a[0]*Math.PI/180));
 const ll = p => [p[1],p[0]], dez = (x,n=1) => x.toFixed(n).replace('.',',');
 let m, tour, spur, len, marken = [], flug = null, halte = [], leise = 0, ich, wache;
@@ -16,11 +17,20 @@ function halteVon(id){ const w=spurVon(id), s=w&&strecke(w), p=TOUR[id]?.p; let 
     else if(w){ let best=9; w.forEach((v,i)=>{ const d=km(v,pos); if(s[i]>=ab-.05&&d<best-.03){best=d;x=s[i]} }); }
     if(x!=null) ab=x; return {k,...o,pos,x}; }); }
 
+// Fehlt ohne Netz eine Geländekachel, wird sie aus der nächstgröberen hochgerechnet. Eine Lücke lässt MapLibre sonst nach dem nächsten Sprung alles leer zeichnen.
+const DEM=(z,x,y,signal)=>fetch(`https://tiles.mapterhorn.com/${z}/${x}/${y}.webp`,{signal}).then(r=>{ if(!r.ok) throw Error('Gelände '+r.status); return r.arrayBuffer(); });
+M.addProtocol('gelaende',async({url},ab)=>{ const [z,x,y]=url.split('://')[1].split('/').map(Number);
+  try{ return {data:await DEM(z,x,y,ab.signal)} }catch(e){ if(ab.signal.aborted) throw e;
+    for(let k=1;k<=5&&z-k>=5;k++){ let roh; try{ roh=await DEM(z-k,x>>k,y>>k,ab.signal) }catch{ continue }
+      const b=await createImageBitmap(new Blob([roh]),{colorSpaceConversion:'none',premultiplyAlpha:'none'}), N=b.width, c=document.createElement('canvas'); c.width=c.height=N; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(b,0,0); const s=g.getImageData(0,0,N,N).data, I=g.createImageData(N,N), d=I.data, T=N/2**k, ox=(x&(1<<k)-1)*T, oy=(y&(1<<k)-1)*T, h=(i,j)=>{ const q=(Math.min(N-1,Math.max(0,j))*N+Math.min(N-1,Math.max(0,i)))*4; return s[q]*256+s[q+1]+s[q+2]/256; };
+      for(let j=0,q=0;j<N;j++) for(let i=0;i<N;i++,q+=4){ const u=ox+(i+.5)/2**k-.5, v=oy+(j+.5)/2**k-.5, a=Math.floor(u), o=Math.floor(v), f=u-a, w=v-o, H=(h(a,o)*(1-f)+h(a+1,o)*f)*(1-w)+(h(a,o+1)*(1-f)+h(a+1,o+1)*f)*w; d[q]=H>>8; d[q+1]=H&255; d[q+2]=(H%1)*256; d[q+3]=255; }
+      g.putImageData(I,0,0); return {data:await (await new Promise(r=>c.toBlob(r,'image/png'))).arrayBuffer()}; }
+    throw e; } });
 const SC=document.createElement('canvas'); SC.width=SC.height=2;
 const HIMMEL={'sky-color':'#6fa6c9','horizon-color':'#e9f1f4','fog-color':'#e3ecef','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75};
 const stil = () => ({version:8, sources:{
-    dem:{type:'raster-dem',tiles:['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'],encoding:'terrarium',tileSize:512,maxzoom:13,attribution:'Gelände © Mapterhorn, swisstopo'},
-    dem2:{type:'raster-dem',tiles:['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'],encoding:'terrarium',tileSize:512,maxzoom:13},
+    dem:{type:'raster-dem',tiles:['gelaende://{z}/{x}/{y}'],encoding:'terrarium',tileSize:512,maxzoom:13,attribution:'Gelände © Mapterhorn, swisstopo'},
+    dem2:{type:'raster-dem',tiles:['gelaende://{z}/{x}/{y}'],encoding:'terrarium',tileSize:512,maxzoom:13},
     schnee:{type:'raster',tiles:[new URL('schnee/{z}/{x}/{y}.jpg',import.meta.url).href.replace(/%7B/g,'{').replace(/%7D/g,'}')],tileSize:256,minzoom:10,maxzoom:13,bounds:[9.16,46.38,9.66,46.84],attribution:'Schnee vom 16.12.2026: Copernicus Sentinel-2'},
     weit:{type:'raster',tiles:[new URL('weit/{z}/{x}/{y}.jpg',import.meta.url).href.replace(/%7B/g,'{').replace(/%7D/g,'}')],tileSize:256,minzoom:10,maxzoom:11,bounds:[9.05,46.15,10.0,46.90]},
     luft:{type:'raster',tiles:[G+'ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg'],tileSize:256,maxzoom:17,attribution:'© swisstopo, BAFU'},

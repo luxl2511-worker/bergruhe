@@ -1,5 +1,6 @@
 """3D-Karte im Handyformat: test_berg.py <chromium> <url> <bildordner> [teil]. Teile: tour, alle, essen, seiten, flach."""
-import asyncio, os, sys
+import asyncio, io, os, sys
+from PIL import Image
 from playwright.async_api import async_playwright
 CH, URL, OUT = sys.argv[1:4]; TEIL = sys.argv[4:] or ['tour','flug','alle','wahl','essen','seiten','flach']
 RUHE = '!!document.querySelector("#berg h2")?.textContent&&!!window.bergKarte?.isStyleLoaded()&&!bergKarte.isMoving()&&bergKarte.areTilesLoaded()'
@@ -18,6 +19,14 @@ async def main():
                 await pg.wait_for_timeout(300)
             else: print(name, 'Karte nicht ruhig')
             await pg.wait_for_timeout(500); await pg.screenshot(path=f'{OUT}/{name}.png', timeout=70000)
+        async def gezeichnet(pg, was):  # wartet bis 12 s auf ein Bild mit sichtbarer Spur
+            farbe = await pg.evaluate("w=>{const a=weg(w.split(':')[1]);return a&&spurFarbe(a.g)}", was); n = f = 0
+            for s in range(13):
+                im = Image.open(io.BytesIO(await pg.screenshot(path=f"{OUT}/b_offline_{was.split(':')[1]}.png", timeout=70000))).convert('RGB').crop((0,120,390,520)); n = len(im.getcolors(10**6))
+                if farbe: r = [int(farbe[k:k+2],16) for k in (1,3,5)]; f = sum(max(abs(q[k]-r[k]) for k in range(3)) < 28 for q in im.getdata())
+                if n > 50 and (not farbe or f > 150): return 'gut nach', s, 's, Spurpixel', f
+                await pg.wait_for_timeout(1000)
+            return 'FEHLT: Farben', n, 'Spurpixel', f
         if 'tour' in TEIL:
             pg = await seite(); await pg.evaluate("wegblatt('avers')"); await pg.click('#blatt .poster'); await still(pg, 'b_tour')
             await pg.screenshot(path=f'{OUT}/b_tour.png'); print('Punkte', await pg.locator('.mk.ha').all_text_contents(), 'Gipfel', await pg.locator('.mk.gi').count())
@@ -49,8 +58,8 @@ async def main():
             print('Teile', await pg.evaluate('kacheln().length')); await pg.click('[data-speichern]'); await pg.wait_for_function("/Fertig|fehlen/.test($('#ladmsg').textContent)", timeout=200000); print(await pg.text_content('#ladmsg'))
             print('MB', await pg.evaluate("(async()=>{const c=await caches.open(KSP);let s=0;for(const k of await c.keys())s+=(await(await c.match(k)).arrayBuffer()).byteLength;return (s/1e6).toFixed(1)})()"))
             await c.set_offline(True); await pg.reload(); await pg.wait_for_timeout(1500); pg.on('requestfailed', lambda r: weg.append(r.url)); 
-            for i in ('tour:avers','tour:flue','essen:boden'):
-                await pg.evaluate(f"berg('{i}')"); await still(pg, 'b_offline_'+i[-5:].strip(':'))
+            for i in os.environ.get('OFFLINE','tour:avers tour:flue tour:dreib tour:sanb essen:boden').split():
+                await pg.evaluate(f"berg('{i}')"); await still(pg, 'b_offline_'+i.split(':')[1]); print(i, *await gezeichnet(pg, i))
             pflicht = [u for u in weg if 'mapterhorn' in u or '/karte/' in u]; print('offline Titel', await pg.text_content('#berg h2'), 'Pflichtkacheln fehlen:', len(pflicht), pflicht[:5], 'Hänge fehlen:', sum('hangneigung' in u for u in weg), 'ohne Luftbild:', sum('swissimage' in u for u in weg), 'sonst:', [u[-70:] for u in weg if u not in pflicht and 'swissimage' not in u][:6], 'Fehler', er)
         await b.close()
 asyncio.run(main())

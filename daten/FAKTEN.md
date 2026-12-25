@@ -79,8 +79,8 @@
 # Nachtrag Bergtouren und Reiselücken, 25.12.2026 spät
 - Spuren: ch.swisstopo-karto.schneeschuhrouten (SAC) und ch.astra.schneeschuhwanderwege (signalisiert), in daten/wege.json als SAC-rappa, SAC-suretta, SAC-surettasee, SAC-faller, 556, GR-S_101. Fallerfurgga nur bis zum Pass, die SAC-Route geht nach Mulegns.
 - Anteil der Spur in Hängen über 30 Grad (ch.swisstopo.hangneigung-ueber_30, alle 10 m gemessen): Dreibündenstein 0.4 %, Rappakopf 0.5 %, San Bernardino 1.2 %, Uf da Flüe 3.3 %, Fallerfurgga 5.0 %, Aufstieg Surettasee 21.7 %. Weggelassen: Lai da Vons 28 %, Cufercalhütte 36 %.
-- Wildruhezonen (BAFU): Tgom Aulta (Dreibündenstein) und Ambanida-Closiras (Rappakopf) nur auf eingezeichnetem Weg, Sass de la Golp (San Bernardino) Zutrittsverbot 20.12.-15.4., liegt neben dem Trail.
-- Lawinenregionen: Dreibündenstein CH-5122, San Bernardino CH-6211, Rappakopf CH-5222, Surettasee CH-5223. 25.12. überall Stufe 3.
+- Wildruhezonen (BAFU, jeder Zonenpunkt der Spur abgefragt): Tgom Aulta (Dreibündenstein) hat einen erlaubten Weg entlang des Trails. Ambanida-Closiras (Rappakopf, 46.6539/9.4039 bis 46.6564/9.4079): nur auf eingezeichnetem Weg, dort ist aber keiner eingetragen. Sass de la Golp (Trail 556, bei 46.4771/9.1769): Zutrittsverbot 20.12.-15.4., kein erlaubter Weg eingetragen, obwohl der Trail signalisiert ist.
+- Lawinenregionen (ganze Spur geprüft): Dreibündenstein CH-5122 und CH-5221, die höhere gilt; San Bernardino CH-6211, Rappakopf CH-5222, Surettasee CH-5223, Fallerfurgga und Uf da Flüe CH-5233.
 - Feldis (viamala.ch, Betriebszeiten SSF): täglich 18.12.2026-14.3.2027, Mo-Sa 9.30-16, So 9-16, Einzelfahrt 10, retour 19 CHF, 081 655 10 00. Mutta Sport vermietet Schneeschuhe und Schlitten (bergbahnen-feldis.ch). Trail 250 min, 500 Hm.
 - Trail 556: graubuenden.ch am 25.12. "Aperto". Fullski San Bernardino 076 834 16 69 vermietet Schneeschuhe, Öffnungszeit unbekannt.
 - Nicht aufgenommen: Glaserrunde Tschappina (drei Umstiege, höchstens 1946 m).
