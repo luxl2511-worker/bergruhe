@@ -25,6 +25,15 @@ async def main():
             await pg.evaluate(f"S.tag=TAGE.find(d=>d.endsWith('-{n}'));$('#blatt').open&&$('#blatt').close();wegblatt('{i}')"); await pg.wait_for_timeout(1300)
             await pg.evaluate("$('#blatt').style.maxHeight='none';$('#blatt').style.position='absolute'"); h = await pg.evaluate("$('#blatt').scrollHeight")
             await pg.set_viewport_size({'width':390,'height':min(h,3200)}); await pg.wait_for_timeout(900); await pg.screenshot(path=f'{OUT}/tour_{i}.png'); await pg.set_viewport_size({'width':390,'height':844}); await pg.evaluate("$('#blatt').removeAttribute('style')")
+        for i in ('obergada','macsur','cap','bles'):
+            await pg.evaluate(f"$('#blatt').close();wegblatt('{i}')")
+            for e in ('hang','wild'):
+                if await pg.get_attribute(f'[data-lage={e}]','aria-pressed') == 'false': await pg.click(f'[data-lage={e}]')
+            try: await pg.wait_for_function("[...document.querySelectorAll('.karte img')].every(i=>i.complete)", timeout=8000)
+            except Exception: print(i, 'Kacheln laden noch')
+            print('Kacheln', i, await pg.evaluate("(()=>{const x=[...document.querySelectorAll('.karte img')],k=x.filter(i=>!i.naturalWidth);return x.length+', kaputt '+k.length+' '+(k[0]?.src||'')})()"))
+            await pg.locator('.karte').screenshot(path=f'{OUT}/karte_{i}.png')
+        await pg.evaluate("$('#blatt').close();wegblatt('panell')")
         await pg.click('[data-lage=wild]'); await pg.wait_for_timeout(500); print('Ebene', await pg.evaluate("$('#lage').children.length"))
         await pg.fill('#profz','720'); print('Profil', await pg.text_content('#proft'))
         async with pg.expect_download() as dl: await pg.click('[data-gpx]')

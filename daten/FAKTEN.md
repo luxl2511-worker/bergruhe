@@ -63,3 +63,4 @@
 - Fehler behoben: gelaende.py liess die Meridiankonvergenz (1.5 Grad) weg, Zeiten waren 5 bis 10 min verschoben.
 - daten/ziele.json: Verbindungen für jeden Reisetag einzeln abgefragt. Bus 07:03 (tal) und 07:20 (berg) nur 28. bis 31.12.
 - Lawinenregionen: CH-5222 Schams, CH-5223 Rheinwald, CH-5233 Avers. 25.12. überall Stufe 3.
+- Wildruhezone Schiahorn (Zutrittsverbot): Spur Cröt-Macsur berührt sie bei 46.48175, 9.48015 und folgt sonst dem Rand. Alp Bles läuft bei Cröt 20 m daneben. Uf da Flüe und Capettawold: keine Zone.

@@ -16,6 +16,7 @@ async def main():
         await pg.click('[data-anders]'); print('anders:', await pg.text_content('.schild b'))
         await pg.click('[data-tab=raus]'); await pg.click('[data-fi=drin]'); print('drin:', await pg.eval_on_selector_all('.schild b','x=>x.map(y=>y.textContent)'))
         await pg.click('.schild'); await pg.click('[data-pin]'); print('eingeplant:', await pg.text_content('.schild b'))
+        await pg.evaluate("wegblatt('libi')"); print('tour offline:', (await pg.inner_text('#blatt .hinweis'))[:60].replace('\n',' '), '|', await pg.locator('#blatt .ablauf li').count(), 'Schritte |', await pg.text_content('#proft')); await pg.click('[data-zu]')
         await pg.click('[data-tab=live]'); await pg.wait_for_timeout(700); print('tafel:', (await pg.inner_text('#tafel'))[:130].replace('\n',' '))
         await pg.click('[data-auto="1"]'); await pg.click('[data-tab=heute]'); print('auto:', (await pg.inner_text('.ablauf'))[:160].replace('\n',' '))
         c2 = await b.new_context(viewport={'width':390,'height':844}); p2 = await c2.new_page(); p2.on('pageerror', lambda e: er.append('leer '+str(e)))
