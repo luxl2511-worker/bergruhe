@@ -41,12 +41,20 @@ const ORTE = {
  gondel:{n:'Talstation Splügen',p:[46.54883,9.32116],f:'spluegen',t:'Gondel, Schlitten und Schneeschuhe an einem Ort.',u:['Lifte heute','https://www.spluegen.ch/bergbahnen/status/']},
  blachta:{n:'Mittelstation Blachtaboda',p:[46.5403,9.32213],t:'Start der Schlittelbahn auf 1759 m.'},
  panell:{n:'Panell',p:'hoch',t:'Der höchste Punkt des Trails, mitten im stillen Wald.'},
+ mutta:{n:'Mutta',p:[46.7966,9.4561],t:'Bergstation über Feldis auf 1970 m. Hier beginnt der Trail.',u:['Bahn heute','https://viamala.ch/informieren/destination/domleschg/bergbahnen-feldis/ssf/betriebszeiten.html']},
+ dreib:{n:'Dreibündenstein',p:'hoch',t:'2160 m. Hier stiessen der Graue Bund, der Gotteshausbund und der Zehngerichtenbund aneinander.'},
+ sbdorf:{n:'San Bernardino',p:[46.4631,9.1913],t:'Dorf auf der Südseite. Hier bekommst du Cappuccino und Schneeschuhe.'},
+ sbpass:{n:'Passhöhe, Laghetto Moesola',p:'hoch',t:'Der höchste Punkt liegt kurz über dem Pass. Im Osten steht der Pizzo Uccello.'},
+ rappa:{n:'Rappakopf',p:'hoch',f:'schams2',t:'Der Gipfel. Schau hinüber zum Piz Beverin, bevor du nach Lohn absteigst.'},
+ lohn:{n:'Lohn',p:[46.6506,9.4252],f:'lohn',t:'Ziel der Überschreitung. Der Bus fährt über Andeer heim.'},
+ faller:{n:'Fallerfurgga',p:'hoch',f:'flue',t:'2837 m. Links der Mazzaspitz, rechts der Piz Surparé.'},
+ surettasee:{n:'Surettaseen',p:[46.5385,9.3501],t:'Zwei Seen im Kessel. Bleib am Ufer, das Eis ist nicht geprüft.'},
  kino:{n:'Kino Rätia',p:[46.69559,9.43902],t:'Obere Stallstrasse 14 in Thusis.'}
 };
 // Reihenfolge entlang der Tour
 const HALTE = {
  obergada:['puert','obergada'], avers:['puert','juppa','juf','jufalp'], rhein:['sufers','sufnersee','burg','spluegen','medels','nufenen','hinter'],
  libi:['mathon','licht','libi','dros','tipi'], tanatzfrueh:['tan','bodma','gondel','spluegen'], schams:['andeer','clugin','donat','zillis','bad'], panell:['gondel','panell'],
- flue:['juf','flue'], bles:['croet','ramsa','merla','bles'], cap:['cresta','lezi'], macsur:['croet','macsur'], bergalga:['juppa','cawetta','vberg','nuewa'], juf:['puert','juppa','juf'],
+ flue:['juf','flue'], dreib:['mutta','dreib'], sanb:['sbdorf','sbpass'], rappa:['mathon','rappa','lohn'], faller:['juf','faller'], suretta:['spluegen','surettasee'], bles:['croet','ramsa','merla','bles'], cap:['cresta','lezi'], macsur:['croet','macsur'], bergalga:['juppa','cawetta','vberg','nuewa'], juf:['puert','juppa','juf'],
  puertjuppa:['puert','juppa'], wald:['inn','bruecke'], schlitten:['croet'], tanatz:['tan','gondel','spluegen'], rodel:['gondel','blachta'], bad:['bad'], zillis:['zillis'], kino:['kino']
 };

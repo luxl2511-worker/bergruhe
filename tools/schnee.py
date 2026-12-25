@@ -12,7 +12,7 @@ WEIT = 'weit' in sys.argv  # grober Rand um das Gebiet, nur bis Zoom 11
 if WEIT: sys.argv.remove('weit')
 S = sys.argv[1] if len(sys.argv) > 1 else 'S2C_32TNS_20261216_0_L2A'; D = S.split('_')[2]
 BASIS = f'https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/NS/{D[:4]}/{int(D[4:6])}/{S}/'
-W, SU, O, N, ZMAX = (9.05, 46.15, 10.0, 46.90, 11) if WEIT else (9.16, 46.38, 9.66, 46.70, 13)
+W, SU, O, N, ZMAX = (9.05, 46.15, 10.0, 46.90, 11) if WEIT else (9.16, 46.38, 9.66, 46.84, 13)
 def xy(lon, lat, z): n = 2**z; return int((lon+180)/360*n), int((1-math.log(math.tan(math.radians(lat))+1/math.cos(math.radians(lat)))/math.pi)/2*n)
 x0, y0 = xy(W, N, 10); x1, y1 = xy(O, SU, 10); f = 2**(ZMAX-10); K = 40075016.68557849/2**10
 b, h = (x1-x0+1)*f*256, (y1-y0+1)*f*256; T = from_origin(x0*K-20037508.342789244, 20037508.342789244-y0*K, K/f/256, K/f/256)

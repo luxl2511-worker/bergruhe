@@ -1,7 +1,10 @@
-"""Verbindungen Innerferrera <-> Ausgangsorte der Tagestouren, je Reisetag. Aufruf: ziele.py ziel.json"""
+"""Verbindungen Innerferrera <-> Ausgangsorte der Tagestouren, je Reisetag. Aufruf: ziele.py ziel.json [kürzel ...]
+Mit Kürzeln werden nur diese Orte neu geholt und in die Datei gemischt."""
 import concurrent.futures as cf, json, sys, time, urllib.parse, urllib.request
 TAGE = ['2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02']
-HEIM = 'Ferrera, Innerferrera'; ORT = {'mat':'Mathon, Dorf','suf':'Sufers, Dorf','hin':'Hinterrhein, Dorf','spl':'Splügen, Dorf'}
+HEIM = 'Ferrera, Innerferrera'; ORT = {'mat':'Mathon, Dorf','suf':'Sufers, Dorf','hin':'Hinterrhein, Dorf','spl':'Splügen, Dorf',
+  'sbe':'S. Bernardino, Villaggio','fed':'Feldis/Veulden, Sesselb. Mutta','loh':'Lohn GR, Dorf'}
+UM = {'fed':5}  # so viele Fahrten sind erlaubt, sonst zwei
 def hol(a, b, d, t):
     q = urllib.parse.urlencode({'from':a,'to':b,'date':d,'time':t,'limit':6})
     for k in range(4):
@@ -13,12 +16,12 @@ def lauf(j):
     for t in ('06:30','10:00','13:00','16:00'):
         for c in hol(a, b, d, t):
             s = [x['journey'] for x in c['sections'] if x.get('journey')]
-            if c['from']['departure'][:10] != d or len(s) > 2 or any(x['category'].startswith('RUB') for x in s): continue
+            if c['from']['departure'][:10] != d or len(s) > UM.get(k[:3], 2) or any((x['category'] or '').startswith('RUB') for x in s): continue
             ab, an = c['from']['departure'][11:16], c['to']['arrival'][11:16]
             if '06:30' <= ab < an and (ab not in R or an < R[ab]): R[ab] = an
     return k, d, sorted(R.items())
-J = [(z+r, *( (HEIM,n) if r == '_hin' else (n,HEIM) ), d) for d in TAGE for z, n in ORT.items() for r in ('_hin','_rueck')]
-out = {d: {} for d in TAGE}
+J = [(z+r, *( (HEIM,n) if r == '_hin' else (n,HEIM) ), d) for d in TAGE for z, n in ORT.items() if not sys.argv[2:] or z in sys.argv[2:] for r in ('_hin','_rueck')]
+out = json.load(open(sys.argv[1])) if sys.argv[2:] else {d: {} for d in TAGE}
 with cf.ThreadPoolExecutor(6) as ex:
     for k, d, v in ex.map(lauf, J): out[d][k] = v
 json.dump(out, open(sys.argv[1],'w'), separators=(',',':'))

@@ -75,3 +75,15 @@
 - Bergrestaurant Tanatzhöhi (graubuenden.ch): offen nach Betrieb der Bergbahnen, 081 650 90 10. Skihütte Cawetta: nach Betrieb der Skilifte Avers.
 - Konditorei Iselin Andeer: 7-18 täglich laut OpenStreetMap, nicht beim Haus geprüft.
 - Fotos: Wikimedia Commons, Autor und Lizenz in daten/fotos.json (tools/fotos.py). Bilder der Gasthäuser lädt die App direkt von deren Seiten, sie liegen nicht im Repo.
+
+# Nachtrag Bergtouren und Reiselücken, 25.12.2026 spät
+- Spuren: ch.swisstopo-karto.schneeschuhrouten (SAC) und ch.astra.schneeschuhwanderwege (signalisiert), in daten/wege.json als SAC-rappa, SAC-suretta, SAC-surettasee, SAC-faller, 556, GR-S_101. Fallerfurgga nur bis zum Pass, die SAC-Route geht nach Mulegns.
+- Anteil der Spur in Hängen über 30 Grad (ch.swisstopo.hangneigung-ueber_30, alle 10 m gemessen): Dreibündenstein 0.4 %, Rappakopf 0.5 %, San Bernardino 1.2 %, Uf da Flüe 3.3 %, Fallerfurgga 5.0 %, Aufstieg Surettasee 21.7 %. Weggelassen: Lai da Vons 28 %, Cufercalhütte 36 %.
+- Wildruhezonen (BAFU): Tgom Aulta (Dreibündenstein) und Ambanida-Closiras (Rappakopf) nur auf eingezeichnetem Weg, Sass de la Golp (San Bernardino) Zutrittsverbot 20.12.-15.4., liegt neben dem Trail.
+- Lawinenregionen: Dreibündenstein CH-5122, San Bernardino CH-6211, Rappakopf CH-5222, Surettasee CH-5223. 25.12. überall Stufe 3.
+- Feldis (viamala.ch, Betriebszeiten SSF): täglich 18.12.2026-14.3.2027, Mo-Sa 9.30-16, So 9-16, Einzelfahrt 10, retour 19 CHF, 081 655 10 00. Mutta Sport vermietet Schneeschuhe und Schlitten (bergbahnen-feldis.ch). Trail 250 min, 500 Hm.
+- Trail 556: graubuenden.ch am 25.12. "Aperto". Fullski San Bernardino 076 834 16 69 vermietet Schneeschuhe, Öffnungszeit unbekannt.
+- Nicht aufgenommen: Glaserrunde Tschappina (drei Umstiege, höchstens 1946 m).
+- Läden, Bancomaten: OpenStreetMap über Overpass. Volg Andeer Mo-Fr 6-20, Sa 6-18; Volg Cresta; Jufer Lädeli auch So und Feiertage; Sennereien Andeer und Splügen. Bancomat Andeer, Raiffeisen Splügen 24/7.
+- Rückreise 2.1.: transport.opendata.ch. SLF-Messstation HTR3 Unter Surettasee: measurement-api.slf.ch, ohne CORS, darum nicht live in der App.
+- Sonnenlauf: Schatten aus Mapterhorn Zoom 11 (rund 50 m), test_sonne.py vergleicht mit daten/touren.json.

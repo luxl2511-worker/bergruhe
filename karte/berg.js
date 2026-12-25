@@ -1,7 +1,7 @@
 // 3D-Karte. Wird erst geladen, wenn jemand sie öffnet. Nutzt WEGE, TOUR, GPX, ORTE, HALTE, ESSEN, GIPFEL und Hilfen aus app.js.
 import * as M from './maplibre-gl.mjs';
 const G = 'https://wmts.geo.admin.ch/1.0.0/', D = document.getElementById('berg'), q = s => D.querySelector(s);
-const FARBE = {tag:'#c4165f', schnee:'#7a2fb0', halb:'#0b6b73', morgen:'#c4165f'};
+const FARBE = {gipfel:'#d1461f', tag:'#c4165f', schnee:'#7a2fb0', halb:'#0b6b73', morgen:'#c4165f'};
 const km = (a,b) => Math.hypot((a[0]-b[0])*111.2, (a[1]-b[1])*111.2*Math.cos(a[0]*Math.PI/180));
 const ll = p => [p[1],p[0]], dez = (x,n=1) => x.toFixed(n).replace('.',',');
 let m, tour, spur, len, marken = [], flug = null, halte = [], leise = 0, ich, wache;
@@ -16,15 +16,18 @@ function halteVon(id){ const w=spurVon(id), s=w&&strecke(w), p=TOUR[id]?.p; let 
     else if(w){ let best=9; w.forEach((v,i)=>{ const d=km(v,pos); if(s[i]>=ab-.05&&d<best-.03){best=d;x=s[i]} }); }
     if(x!=null) ab=x; return {k,...o,pos,x}; }); }
 
+const SC=document.createElement('canvas'); SC.width=SC.height=2;
+const HIMMEL={'sky-color':'#6fa6c9','horizon-color':'#e9f1f4','fog-color':'#e3ecef','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75};
 const stil = () => ({version:8, sources:{
     dem:{type:'raster-dem',tiles:['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'],encoding:'terrarium',tileSize:512,maxzoom:13,attribution:'Gelände © Mapterhorn, swisstopo'},
     dem2:{type:'raster-dem',tiles:['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'],encoding:'terrarium',tileSize:512,maxzoom:13},
-    schnee:{type:'raster',tiles:[new URL('schnee/{z}/{x}/{y}.jpg',import.meta.url).href.replace(/%7B/g,'{').replace(/%7D/g,'}')],tileSize:256,minzoom:10,maxzoom:13,bounds:[9.16,46.38,9.66,46.70],attribution:'Schnee vom 16.12.2026: Copernicus Sentinel-2'},
+    schnee:{type:'raster',tiles:[new URL('schnee/{z}/{x}/{y}.jpg',import.meta.url).href.replace(/%7B/g,'{').replace(/%7D/g,'}')],tileSize:256,minzoom:10,maxzoom:13,bounds:[9.16,46.38,9.66,46.84],attribution:'Schnee vom 16.12.2026: Copernicus Sentinel-2'},
     weit:{type:'raster',tiles:[new URL('weit/{z}/{x}/{y}.jpg',import.meta.url).href.replace(/%7B/g,'{').replace(/%7D/g,'}')],tileSize:256,minzoom:10,maxzoom:11,bounds:[9.05,46.15,10.0,46.90]},
     luft:{type:'raster',tiles:[G+'ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg'],tileSize:256,maxzoom:17,attribution:'© swisstopo, BAFU'},
     karte:{type:'raster',tiles:[G+'ch.swisstopo.pixelkarte-farbe-winter/default/current/3857/{z}/{x}/{y}.jpeg'],tileSize:256,maxzoom:16},
     hang:{type:'raster',tiles:[G+'ch.swisstopo.hangneigung-ueber_30/default/current/3857/{z}/{x}/{y}.png'],tileSize:256,maxzoom:14},
     wild:{type:'raster',tiles:[G+'ch.bafu.wrz-wildruhezonen_portal/default/current/3857/{z}/{x}/{y}.png'],tileSize:256,maxzoom:14},
+    schatten:{type:'canvas',canvas:SC,animate:false,coordinates:[[9.4,46.6],[9.5,46.6],[9.5,46.5],[9.4,46.5]]},
     wege:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
   layers:[{id:'grund',type:'background',paint:{'background-color':'#e6edee'}},
     {id:'weit',type:'raster',source:'weit',paint:{'raster-fade-duration':0}}, {id:'schnee',type:'raster',source:'schnee',paint:{'raster-fade-duration':150,'raster-brightness-min':.1,'raster-contrast':.1}},
@@ -32,10 +35,11 @@ const stil = () => ({version:8, sources:{
     {id:'relief',type:'hillshade',source:'dem2',paint:{'hillshade-exaggeration':.2,'hillshade-illumination-direction':165,'hillshade-shadow-color':'#2c4a66','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#5b7890'}},
     {id:'karte',type:'raster',source:'karte',layout:{visibility:'none'}}, {id:'luft',type:'raster',source:'luft',layout:{visibility:'none'}},
     {id:'hang',type:'raster',source:'hang',layout:{visibility:'none'},paint:{'raster-opacity':.6}}, {id:'wild',type:'raster',source:'wild',layout:{visibility:'none'},paint:{'raster-opacity':.6}},
+    {id:'schatten',type:'raster',source:'schatten',layout:{visibility:'none'},paint:{'raster-opacity':.62,'raster-fade-duration':0}},
     {id:'rand',type:'line',source:'wege',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],10,4,15,9]}},
     {id:'spur',type:'line',source:'wege',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','f'],'line-width':['interpolate',['linear'],['zoom'],10,2.4,15,5.5]}}],
   terrain:{source:'dem',exaggeration:1.15},
-  sky:{'sky-color':'#6fa6c9','horizon-color':'#e9f1f4','fog-color':'#e3ecef','sky-horizon-blend':.7,'horizon-fog-blend':.7,'fog-ground-blend':.75}});
+  sky:HIMMEL});
 
 // Das Schneebild bleibt immer darunter, dann ist ohne Netz nie eine leere Karte zu sehen
 const GRUND={schnee:['weit','schnee','nah','relief'],karte:['weit','schnee','karte'],luft:['weit','schnee','luft']}; let gewaehlt=null;
@@ -76,9 +80,9 @@ function rechne(pts,bearing,pitch,sofort){ const K=m.getContainer(), R=rand(), W
 function entwirren(){ if(!m) return; const da=[], E=marken.map(k=>k.getElement()), P=e=>e.classList.contains('an')?0:e.classList.contains('ha')?1:2;
   E.slice().sort((a,b)=>P(a)-P(b)).forEach(e=>{ const r=e.getBoundingClientRect(), zu=da.some(d=>r.left<d.right+3&&r.right>d.left-3&&r.top<d.bottom+2&&r.bottom>d.top-2); e.style.visibility=zu?'hidden':''; if(!zu) da.push(r); }); }
 // Blickrichtung je Tour: talaufwärts oder zum schönsten Berg
-const KAM={avers:{b:125},obergada:{b:60},rhein:{b:250},libi:{b:300},tanatzfrueh:{b:195},schams:{b:5},panell:{b:30},flue:{b:110},bles:{b:170},cap:{b:150},macsur:{b:200},bergalga:{b:165},juf:{b:125},puertjuppa:{b:125},wald:{b:190},schlitten:{b:150},ausser:{b:20}};
+const KAM={dreib:{b:20},sanb:{b:10},rappa:{b:330},faller:{b:25},suretta:{b:150},avers:{b:125},obergada:{b:60},rhein:{b:250},libi:{b:300},tanatzfrueh:{b:195},schams:{b:5},panell:{b:30},flue:{b:110},bles:{b:170},cap:{b:150},macsur:{b:200},bergalga:{b:165},juf:{b:125},puertjuppa:{b:125},wald:{b:190},schlitten:{b:150},ausser:{b:20}};
 
-function leer(){ halt(); marken.forEach(k=>k.remove()); marken=[]; }
+function leer(){ halt(); sonneAus(); marken.forEach(k=>k.remove()); marken=[]; }
 function linien(ids){ m.getSource('wege').setData({type:'FeatureCollection',features:ids.filter(spurVon).map(id=>({type:'Feature',properties:{id,f:FARBE[weg(id).g]||FARBE.tag},geometry:{type:'LineString',coordinates:spurVon(id).map(ll)}}))}); }
 function gipfel(pts,r){ const da=[]; GIPFEL.forEach(g=>{const p=[g[2],g[3]]; if(da.length<(tour?9:12)&&pts.some(v=>km(v,p)<r)&&!halte.some(h=>km(h.pos,p)<.4)&&!da.some(d=>km([d[2],d[3]],p)<2)) da.push(g)}); da.forEach(g=>marke([g[2],g[3]],`${g[1]}<small>${g[0]} m</small>`,'gi')); }
 
@@ -92,16 +96,16 @@ function nah(i){ const h=halte[i]; if(!h) return; passt=null; const b=h.x!=null?
 const richtung = x => { const L=len.at(-1), a=ort(spur,len,x>L-.3?x-.6:x), b=ort(spur,len,x>L-.3?x:x+.6); return Math.atan2((b[1]-a[1])*Math.cos(a[0]*Math.PI/180),b[0]-a[0])*180/Math.PI; };
 function zeigAlle(essId,sofort){ leer(); tour=null; spur=null; const ess=!!essId; q('h2').textContent=ess?'Essen im Tal':'Alle Touren'; q('.flug').hidden=true; q('[data-alle]').hidden=true; ebene('hang',false); ebene('wild',false); q('.stand').textContent='';
   if(ess){ linien([]); const E=ESSEN.filter(e=>e.p); E.forEach((e,i)=>marke(e.p,`<b>${e.name}</b>`,'ha es',()=>{zuKarte(i);hin(E[i].p,i)})); setzLeiste(E.map(essKarte).join(''),i=>hin(E[i].p,i)); const i=E.findIndex(e=>e.id==essId); if(i>=0){ alles(E.map(e=>e.p),true,128); setTimeout(()=>{if(!m)return;const l=q('.leiste');l.scrollLeft=l.children[i].offsetLeft-20;l._i=i;hin(E[i].p,i)},60); } else alles(E.map(e=>e.p),sofort,128); }
-  else { const T=WEGE.filter(a=>spurVon(a.id)&&!['puertjuppa','juf','obergada'].includes(a.id)); linien(T.map(a=>a.id)); const mi=a=>{const w=spurVon(a.id),s=strecke(w);return ort(w,s,s.at(-1)*(a.id=='flue'||a.id=='bles'||a.id=='libi'?.5:a.id=='avers'?.75:.4))};
+  else { const T=WEGE.filter(a=>spurVon(a.id)&&!['puertjuppa','juf','obergada'].includes(a.id)); linien(T.map(a=>a.id)); const mi=a=>{const w=spurVon(a.id),s=strecke(w);return ort(w,s,s.at(-1)*(a.id=='flue'||a.id=='faller'||a.id=='rappa'||a.id=='suretta'||a.id=='bles'||a.id=='libi'?.5:a.id=='avers'?.75:.4))};
     T.forEach((a,i)=>marke(mi(a),`<b>${KURZ[a.id]||a.name}</b>`,'ha'+(a.frei?' fr':''),()=>{zuKarte(i);rahmen(a.id,i)})); marke(ORTE.inn.p,'<b>Alpenrose</b>','ha hm',()=>{}); setzLeiste(T.map(tourKarte).join(''),i=>rahmen(T[i].id,i)); alles(T.flatMap(a=>spurVon(a.id)),sofort,m.getContainer().clientWidth<m.getContainer().clientHeight?128:0); } }
-const KURZ={avers:'Avers',rhein:'Rheinwald',libi:'Libi-See',tanatzfrueh:'Tanatzhöhi',schams:'Schams',panell:'Panell',flue:'Uf da Flüe',bles:'Val Madris',cap:'Capettawold',macsur:'Macsur',bergalga:'Bergalga',wald:'Hängebrücke',schlitten:'Schlitteln Cröt',ausser:'Ausserferrera'};
+const KURZ={dreib:'Dreibündenstein',sanb:'San Bernardino',rappa:'Rappakopf',faller:'Fallerfurgga',suretta:'Surettaseen',avers:'Avers',rhein:'Rheinwald',libi:'Libi-See',tanatzfrueh:'Tanatzhöhi',schams:'Schams',panell:'Panell',flue:'Uf da Flüe',bles:'Val Madris',cap:'Capettawold',macsur:'Macsur',bergalga:'Bergalga',wald:'Hängebrücke',schlitten:'Schlitteln Cröt',ausser:'Ausserferrera'};
 function an(i){ setTimeout(entwirren,50); marken.forEach((k,j)=>k.getElement().classList.toggle('an',j==i)); }
 function hin(p,i){ passt=null; an(i); flieg({center:ll(p),zoom:14.1,pitch:60,bearing:m.getBearing(),padding:{top:60,bottom:rand().bottom,left:0,right:0}}); }
 function rahmen(id,i){ an(i); alles(spurVon(id),false,KAM[id]?.b??0,55); }
 
 /* Flug die Spur entlang: Position und Blick werden geglättet, damit die Kamera nicht ruckt. */
 let kopf;
-function start(){ if(!spur) return; passt=null; const L=len.at(-1), dauer=Math.max(24,Math.min(75,L*5.5))*1000; let x=flug?.x??(D._x&&D._x<L-.05?D._x:0), vor=null, b=m.getBearing(), c=ort(spur,len,x), z=m.getZoom(), p=m.getPitch(), hi=-1;
+function start(){ if(!spur) return; laufAus(); passt=null; const L=len.at(-1), dauer=Math.max(24,Math.min(75,L*5.5))*1000; let x=flug?.x??(D._x&&D._x<L-.05?D._x:0), vor=null, b=m.getBearing(), c=ort(spur,len,x), z=m.getZoom(), p=m.getPitch(), hi=-1;
   q('.flug').textContent='Pause'; q('.flug').setAttribute('aria-pressed','true'); D.classList.add('fliegt'); m.setPadding({top:0,bottom:0,left:0,right:0});
   if(!kopf){ const e=document.createElement('div'); e.className='mk kopf3'; kopf=new M.Marker({element:e}); } kopf.setLngLat(ll(c)).addTo(m);
   flug={x}; const tick=t=>{ if(!flug||!m) return; const dt=vor?Math.min(250,t-vor):16; vor=t; x=flug.x=D._x=Math.min(L,x+dt/dauer*L); const g=1-Math.exp(-dt/650), o=ort(spur,len,x), r=richtung(Math.min(x,L-.35)); let d=((r-b+540)%360)-180; b+=d*g*.55; c=[c[0]+(o[0]-c[0])*g*1.6,c[1]+(o[1]-c[1])*g*1.6]; z+=(14.1-z)*g*.5; p+=(66-p)*g*.5;
@@ -110,15 +114,43 @@ function start(){ if(!spur) return; passt=null; const L=len.at(-1), dauer=Math.m
     if(x>=L){ halt(); D._x=0; return } flug.r=requestAnimationFrame(tick); }; flug.r=requestAnimationFrame(tick); }
 function halt(){ if(flug){cancelAnimationFrame(flug.r);flug=null} D.classList.remove('fliegt'); const f=q('.flug'); if(f){f.textContent='Abfliegen';f.setAttribute('aria-pressed','false')} }
 
+/* Sonnenlauf: Schatten der Berge aus dem Höhenmodell, für jede Uhrzeit auf dem Gerät gerechnet */
+let an_sonne=false, lauf=null, H=null, nr=0;
+const mx = o => (o+180)/360, my = a => { const s=Math.sin(a*Math.PI/180); return .5-Math.log((1+s)/(1-s))/(4*Math.PI); }, zuLat = y => Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
+export function sonnenstand(tag,min,la,lo){ const G=Math.PI/180, d=(Date.parse(tag)-Date.UTC(2000,0,1))/864e5-.5+(min-60)/1440, g=(357.529+.98560028*d)*G, l=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*G, e=23.439*G, ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)), de=Math.asin(Math.sin(e)*Math.sin(l)), h=(280.46062+360.98564737*d+lo)*G-ra;
+  return {hoch:Math.asin(Math.sin(la*G)*Math.sin(de)+Math.cos(la*G)*Math.cos(de)*Math.cos(h))/G, az:(Math.atan2(-Math.sin(h),Math.tan(de)*Math.cos(la*G)-Math.sin(la*G)*Math.cos(h))/G+360)%360}; }
+async function hoehen(pts){ const Z=11, n=2**Z, a=pts.map(p=>p[0]), o=pts.map(p=>p[1]), r=.07; // rund 7 km Rand, damit auch die Berge im Süden Schatten werfen
+  const x0=Math.floor(mx(Math.min(...o)-r)*n), x1=Math.floor(mx(Math.max(...o)+r)*n), y0=Math.floor(my(Math.max(...a)+.02)*n), y1=Math.floor(my(Math.min(...a)-r)*n), K=256, B=(x1-x0+1)*K, T=(y1-y0+1)*K, h=new Float32Array(B*T); let fehlt=0;
+  await Promise.all(Array.from({length:(x1-x0+1)*(y1-y0+1)},async(_,i)=>{ const x=i%(x1-x0+1), y=i/(x1-x0+1)|0; try{ const b=await createImageBitmap(await (await fetch(`https://tiles.mapterhorn.com/${Z}/${x0+x}/${y0+y}.webp`)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}), c=document.createElement('canvas'); c.width=c.height=512; const k=c.getContext('2d',{willReadFrequently:true}); k.drawImage(b,0,0); const d=k.getImageData(0,0,512,512).data;
+    for(let j=0;j<K;j++) for(let l=0;l<K;l++){ const q=((j*2)*512+l*2)*4; h[(y*K+j)*B+x*K+l]=d[q]*256+d[q+1]+d[q+2]/256-32768; } }catch{ fehlt++ } }));
+  const la=(Math.min(...a)+Math.max(...a))/2; return {h,B,T,fehlt,la,lo:(Math.min(...o)+Math.max(...o))/2,m:40075016.7*Math.cos(la*Math.PI/180)/n/K,x0:x0/n,y0:y0/n,x1:(x1+1)/n,y1:(y1+1)/n,S:new Float32Array(B*T)}; }
+// Zeile für Zeile von der Sonne weg: Schattenhöhe = höchster Punkt davor minus Gefälle des Lichtstrahls
+function werfen(min){ const {h,B,T,S,m:M}=H, s=sonnenstand(S0,min,H.la,H.lo), G=Math.PI/180, ex=Math.sin(s.az*G), ey=-Math.cos(s.az*G), t=Math.tan(Math.max(s.hoch,-1)*G), quer=Math.abs(ex)>Math.abs(ey), N=quer?B:T, Q=quer?T:B, dir=(quer?ex:ey)>0?1:-1, f=(quer?ey:ex)/Math.abs(quer?ex:ey), fall=M*Math.hypot(1,f)*t, id=quer?(a,b)=>b*B+a:(a,b)=>a*B+b;
+  for(let k=0;k<N;k++){ const a=dir>0?N-1-k:k, v=a+dir; for(let b=0;b<Q;b++){ const i=id(a,b); if(!k){S[i]=-1e4;continue} const c=b+f, b0=Math.floor(c), g=c-b0; if(b0<0||b0+1>=Q){S[i]=-1e4;continue} const p=id(v,b0), q=id(v,b0+1); S[i]=Math.max(h[p],S[p])*(1-g)+Math.max(h[q],S[q])*g-fall; } } return s; }
+let S0;
+function maleSonne(){ if(!m||!H) return; const r=q('.sonne input'), min=+r.value, s=werfen(min), {h,S,B,T}=H, c=SC.getContext('2d'), I=c.createImageData(B,T), d=I.data; for(let i=0,j=0;i<B*T;i++,j+=4){ d[j]=20; d[j+1]=38; d[j+2]=78; d[j+3]=s.hoch<-.8?255:Math.max(0,Math.min(255,(S[i]-h[i])*8)); } c.putImageData(I,0,0);
+  const src=m.getSource('schatten'); src.play(); src.pause(); const tief=Math.max(0,Math.min(1,(s.hoch+6)/12)), mi=(a,b)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*tief))})`;
+  m.setPaintProperty('schatten','raster-opacity',.8-.24*tief); m.setPaintProperty('relief','hillshade-illumination-direction',Math.round(s.az)); m.setPaintProperty('relief','hillshade-exaggeration',.25+.15*tief);
+  m.setSky({...HIMMEL,'sky-color':mi([44,62,104],[111,166,201]),'horizon-color':mi([238,170,120],[233,241,244]),'fog-color':mi([176,170,186],[227,236,239])});
+  let t=`${uhr(min)} Uhr`; if(spur){ const P=TOUR[tour]?.p; if(P){ let n=0; P.slice(1).forEach((v,i)=>{ if(inSonne(v,min)&&inSonne(P[i],min)) n+=v[0]-P[i][0]; }); t+=`: ${Math.round(n/P.at(-1)[0]*100)} % des Wegs in der Sonne`; } } q('.stand').textContent=t; }
+// Für die Tests: liegt der Punkt nach der Schattenkarte in der Sonne?
+window.bergSonne=(la,lo)=>{ const x=Math.floor((mx(lo)-H.x0)/(H.x1-H.x0)*H.B), y=Math.floor((my(la)-H.y0)/(H.y1-H.y0)*H.T), i=y*H.B+x; return H.S[i]<H.h[i]+8; };
+async function sonneAn(){ halt(); const k=++nr, b=q('[data-sonne]'); an_sonne=true; b.setAttribute('aria-pressed','true'); q('.stand').textContent='Rechne die Schatten.'; const p=spur||(halte.length?halte.map(x=>x.pos):tour?[[46.5,9.45]]:WEGE.filter(a=>spurVon(a.id)).flatMap(a=>spurVon(a.id))), x=await hoehen(p); if(k!=nr||!m) return;
+  if(x.fehlt){ sonneAus(); q('.stand').textContent='Dafür fehlt gerade das Netz.'; return } H=x; S0=S.tag; SC.width=x.B; SC.height=x.T; m.getSource('schatten').setCoordinates([[x.x0*360-180,zuLat(x.y0)],[x.x1*360-180,zuLat(x.y0)],[x.x1*360-180,zuLat(x.y1)],[x.x0*360-180,zuLat(x.y1)]]); m.setLayoutProperty('schatten','visibility','visible');
+  const e=q('.sonne'), i=e.querySelector('input'); e.hidden=false; i.value=Math.min(...(TOUR[tour]?.p||[]).map(v=>v[2]||600),600); i.oninput=()=>{laufAus();maleSonne()}; maleSonne(); if(passt) passt(); if(!ruhig) laufAn(); }
+function sonneAus(){ nr++; laufAus(); if(!an_sonne) return; an_sonne=false; H=null; const e=q('.sonne'); if(e) e.hidden=true; q('[data-sonne]')?.setAttribute('aria-pressed','false'); const s=q('.stand'); if(s) s.textContent=''; if(m?.getLayer('schatten')){ m.setLayoutProperty('schatten','visibility','none'); m.setPaintProperty('relief','hillshade-illumination-direction',165); m.setPaintProperty('relief','hillshade-exaggeration',.2); m.setSky(HIMMEL); } }
+function laufAn(){ const i=q('.sonne input'), b=q('[data-tagab]'); if(+i.value>=+i.max-4) i.value=i.min; b.textContent='Pause'; b.setAttribute('aria-pressed','true'); let vor=null, w=+i.value, z=0; const tick=t=>{ if(!lauf||!m) return; if(vor!=null) w+=Math.min(120,t-vor)*.028; vor=t; if(t-z>45){ z=t; i.value=w; maleSonne(); } if(w>=+i.max){ laufAus(); return } lauf=requestAnimationFrame(tick); }; lauf=requestAnimationFrame(tick); }
+function laufAus(){ if(lauf){cancelAnimationFrame(lauf);lauf=null} const b=q('[data-tagab]'); if(b){b.textContent='Tag abspielen';b.setAttribute('aria-pressed','false')} }
+
 function standort(b){ const s=q('.stand'); if(wache!=null){navigator.geolocation.clearWatch(wache);wache=null;ich?.remove();ich=null;b.setAttribute('aria-pressed','false');s.textContent='';return}
   if(!navigator.geolocation){s.textContent='Dieses Gerät gibt keinen Standort her.';return} s.textContent='Suche deinen Standort.'; b.setAttribute('aria-pressed','true'); let erst=1;
   wache=navigator.geolocation.watchPosition(p=>{ if(!m) return; const l=[p.coords.longitude,p.coords.latitude]; if(!ich){const e=document.createElement('div');e.className='mk ich';ich=new M.Marker({element:e}).setLngLat(l).addTo(m)} else ich.setLngLat(l);
-    let t=`Du bist auf etwa ${Math.round(p.coords.accuracy)} m genau`; if(spur){const w=Math.min(...spur.map(v=>km(v,[l[1],l[0]]))); t+=w<.12?', auf der Spur.':w<20?`, ${dez(w)} km neben der Spur.`:'.'} else t+='.'; s.textContent=t; if(erst){erst=0;halt();const [W0,S0,O0,N0]=[9.16,46.38,9.66,46.7]; if(l[0]>W0&&l[0]<O0&&l[1]>S0&&l[1]<N0){ passt=null; flieg({center:l,zoom:14.6,pitch:55}); } else s.textContent='Du bist noch ausserhalb der Karte.'} },
+    let t=`Du bist auf etwa ${Math.round(p.coords.accuracy)} m genau`; if(spur){const w=Math.min(...spur.map(v=>km(v,[l[1],l[0]]))); t+=w<.12?', auf der Spur.':w<20?`, ${dez(w)} km neben der Spur.`:'.'} else t+='.'; s.textContent=t; if(erst){erst=0;halt();const [W0,S0,O0,N0]=[9.16,46.38,9.66,46.84]; if(l[0]>W0&&l[0]<O0&&l[1]>S0&&l[1]<N0){ passt=null; flieg({center:l,zoom:14.6,pitch:55}); } else s.textContent='Du bist noch ausserhalb der Karte.'} },
     e=>{s.textContent='Kein Standort. Erlaube den Zugriff in den Einstellungen.';b.setAttribute('aria-pressed','false');navigator.geolocation.clearWatch(wache);wache=null},{enableHighAccuracy:true,timeout:20000,maximumAge:5000}); }
 
 export function oeffne(was){ const [art,id]=was.split(':'); D._x=0;
   if(m){ los(art,id,false); return; }
-  D.innerHTML=`<div class="bild"></div><div class="oben"><button class="rund" data-bergzu aria-label="Karte schliessen">×</button><h2></h2></div><div class="ebenen" role="group" aria-label="Kartenbild"><button data-grund="schnee" aria-pressed="true">Schnee</button><button data-grund="karte" aria-pressed="false">Karte</button><button data-grund="luft" aria-pressed="false">Sommer</button><button data-ebene="hang" aria-pressed="false">Hänge über 30°</button><button data-ebene="wild" aria-pressed="false">Wildruhe</button></div><div class="unten"><div class="tun"><button class="knopf voll flug" aria-pressed="false">Abfliegen</button><button class="knopf" data-hier aria-pressed="false">Wo bin ich</button><button class="knopf" data-alle>Alle</button><p class="stand" role="status"></p></div><div class="leiste"></div></div>`;
+  D.innerHTML=`<div class="bild"></div><div class="oben"><button class="rund" data-bergzu aria-label="Karte schliessen">×</button><h2></h2></div><div class="ebenen" role="group" aria-label="Kartenbild"><button data-sonne aria-pressed="false">Sonnenlauf</button><button data-grund="schnee" aria-pressed="true">Schnee</button><button data-grund="karte" aria-pressed="false">Karte</button><button data-grund="luft" aria-pressed="false">Sommer</button><button data-ebene="hang" aria-pressed="false">Hänge über 30°</button><button data-ebene="wild" aria-pressed="false">Wildruhe</button></div><div class="unten"><div class="tun"><button class="knopf voll flug" aria-pressed="false">Abfliegen</button><button class="knopf" data-hier aria-pressed="false">Wo bin ich</button><button class="knopf" data-alle>Alle</button><p class="stand" role="status"></p></div><div class="sonne" hidden><button class="knopf" data-tagab aria-pressed="false">Tag abspielen</button><input type="range" min="440" max="1030" step="2" aria-label="Uhrzeit für Sonne und Schatten"></div><div class="leiste"></div></div>`;
   D.showModal();
   m=new M.Map({container:q('.bild'),style:stil(),center:[9.45,46.52],zoom:11,pitch:50,maxPitch:78,minZoom:9,maxZoom:16.5,maxBounds:[[8.5,45.95],[10.4,47.15]],pixelRatio:Math.min(devicePixelRatio||1,2),attributionControl:{compact:true},fadeDuration:0});
   window.bergKarte=m; // für die Tests
@@ -127,8 +159,8 @@ export function oeffne(was){ const [art,id]=was.split(':'); D._x=0;
   m.once('load',()=>{los(art,id,true); D.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')});
   m.on('click','spur',e=>{ if(tour) return; const i=[...D.querySelectorAll('.leiste [data-berg]')].findIndex(b=>b.dataset.berg=='tour:'+e.features[0].properties.id); if(i>=0){zuKarte(i);rahmen(e.features[0].properties.id,i)} }); }
 function los(art,id,sofort){ grund(gewaehlt||(art=='essen'?'luft':'schnee')); art=='tour'?zeigTour(id,sofort):zeigAlle(art=='essen'?(id||'alle'):null,sofort); }
-export function zu(){ halt(); passt=null; gewaehlt=null; if(wache!=null) navigator.geolocation.clearWatch(wache); wache=null; ich=null; kopf=null; marken=[]; m?.remove(); m=null; window.bergKarte=null; D.innerHTML=''; }
+export function zu(){ halt(); sonneAus(); passt=null; gewaehlt=null; if(wache!=null) navigator.geolocation.clearWatch(wache); wache=null; ich=null; kopf=null; marken=[]; m?.remove(); m=null; window.bergKarte=null; D.innerHTML=''; }
 D.addEventListener('close',zu);
-D.addEventListener('click',e=>{ const f=e.target.closest('.leiste figure'); if(f&&!e.target.closest('a')){ const a=f.closest('article'); a.classList.toggle('gross'); return } const b=e.target.closest('button'); if(!b||!m) return; const x=b.dataset; if('bergzu' in x) D.close(); else if(x.grund) grund(gewaehlt=x.grund); else if(x.ebene) ebene(x.ebene,b.getAttribute('aria-pressed')!='true'); else if(b.classList.contains('flug')) flug?halt():start(); else if('hier' in x) standort(b); else if('alle' in x) zeigAlle();
+D.addEventListener('click',e=>{ const f=e.target.closest('.leiste figure'); if(f&&!e.target.closest('a')){ const a=f.closest('article'); a.classList.toggle('gross'); return } const b=e.target.closest('button'); if(!b||!m) return; const x=b.dataset; if('bergzu' in x) D.close(); else if('sonne' in x) an_sonne?sonneAus():sonneAn(); else if('tagab' in x) lauf?laufAus():laufAn(); else if(x.grund) grund(gewaehlt=x.grund); else if(x.ebene) ebene(x.ebene,b.getAttribute('aria-pressed')!='true'); else if(b.classList.contains('flug')) flug?halt():start(); else if('hier' in x) standort(b); else if('alle' in x) zeigAlle();
   else if(x.cam){ const f=document.createElement('div'); f.innerHTML=cam(CAMS[x.cam]); const a=b.closest('article'); a.querySelector('figure')?.remove(); a.prepend(f.firstElementChild); b.remove(); }
   else if(x.tourblatt){ D.close(); wegblatt(x.tourblatt); } });
