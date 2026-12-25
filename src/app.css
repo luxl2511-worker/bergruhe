@@ -62,7 +62,7 @@ details{border-top:1px solid var(--linie);padding:12px 0}summary{font-weight:600
 .uebung b{font:600 1.35rem/1.1 Grenze,serif}.uebung p{grid-column:1/-1;margin:0;color:var(--leise)}
 /* Karte */
 .karte{position:relative;overflow:hidden;height:270px;background:var(--stein);margin:14px -20px}
-.karte img{position:absolute;width:256px;height:256px;max-width:none}.karte svg{position:absolute;inset:0;width:100%;height:100%}
+.karte img{position:absolute;width:128px;height:128px;max-width:none}.karte svg{position:absolute;inset:0;width:100%;height:100%}
 .karte small{position:absolute;right:0;bottom:0;background:#fffc;color:#142a2d;padding:1px 6px;font-size:.75rem}
 /* Leiste */
 #tabs{position:fixed;inset:auto 0 0;background:var(--blatt);border-top:1px solid var(--linie);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -84,3 +84,10 @@ ul.punkte{padding-left:1.1em;margin:.6rem 0}ul.punkte li{margin:.35rem 0}
 #atem .knopf{border-color:currentColor;color:#eef5f4;background:#17323bcc}
 @media(prefers-reduced-motion:reduce){.flocke{display:none}*{scroll-behavior:auto!important}}
 .rum{opacity:.5}
+
+.hinweis.rot{border-left-width:8px}.hinweis.ok{background:var(--blatt);color:var(--fichte)}.hinweis .leise{color:var(--leise)}
+.schild.frei{background:var(--blatt);color:var(--tinte);box-shadow:inset 6px 0 var(--rose)}
+.licht{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--linie)}.licht time{font:600 1.7rem/1 Grenze,serif;color:var(--rose)}
+.prof{display:block;width:100%;height:auto}.prof path{fill:none}.prof path:first-child{fill:var(--stein)}.prof text{font:13px Hind,sans-serif;fill:var(--leise)}
+.schieb{display:block;font-weight:600;margin-top:6px}.schieb input{display:block;width:100%;height:44px;accent-color:var(--rose)}
+.lage{position:absolute;inset:0;opacity:.55}

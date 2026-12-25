@@ -1,53 +1,113 @@
 // Inhalte. Quellen und Stand: daten/FAKTEN.md
 const TAGE = ['2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
-const ORT = { and:'Andeer', aus:'Ausserferrera', inn:'Innerferrera', cro:'Cröt', cre:'Cresta', pue:'Pürt', jup:'Juppa', juf:'Juf', spl:'Splügen' };
-const PKT = { and:[46.6035,9.4262,985], inn:[46.5211,9.4429,1475], juf:[46.4535,9.5482,2020], tan:[46.5307,9.3150,2150] };
-const TEL = { alp:'+41816671213', dettli:'+41816671166', bad:'+41816611878', post:'+41816611126', cap:'+41816508822', walser:'+41816671128', bergalga:'+41816671168', edel:'+41816611827', fravi:'+41816600101', bahn:'+41816509010', guide:'+41791023365', info:'+41816509030' };
-// Splügen mit Umsteigen, eigene Abfragen vom 25.12.
-const SPL = {
-  wk:{ hin:[['08:22','09:06'],['10:18','11:06'],['11:18','12:13'],['12:52','14:13']], rueck:[['13:43','14:15'],['16:53','17:33'],['18:53','19:33']] },
-  so:{ hin:[['08:22','09:06'],['10:18','11:06'],['11:18','12:13'],['13:18','14:13']], rueck:[['13:43','14:15'],['16:53','17:33'],['18:53','19:33']] }
-};
+const ORT = { and:'Andeer', aus:'Ausserferrera', inn:'Innerferrera', cro:'Cröt', cre:'Cresta', pue:'Pürt', jup:'Juppa', juf:'Juf', spl:'Splügen', mat:'Mathon', suf:'Sufers', hin:'Hinterrhein' };
+const PKT = { and:[46.6035,9.4262,985], inn:[46.5211,9.4429,1475], juf:[46.4535,9.5482,2020], tan:[46.5307,9.3150,2150], mat:[46.6479,9.4000,2008], rhw:[46.5520,9.3190,1460] };
+const TEL = { alp:'+41816671213', dettli:'+41816671166', bad:'+41816611878', post:'+41816611126', cap:'+41816508822', walser:'+41816671128', bergalga:'+41816671168', edel:'+41816611827', fravi:'+41816600101', bahn:'+41816509010', guide:'+41791023365', info:'+41816509030', splsport:'+41816641919', tipi:'+41794595059', munt:'+41765480126' };
 const WEGE = [
- { id:'bergalga', name:'Ins stille Bergalga', nr:'371', art:'offen', haupt:1, wx:'juf', ort:'jup', gpx:'berg', zeit:'1 h 35', km:5, hm:100, sonne:'jup',
+ { id:'avers', g:'tag', grp:'juf', lang:1, haupt:1, name:'Grosser Avers-Tag', nr:'375', art:'offen', wx:'juf', ort:'pue', gpx:'avers', zeit:'4 h 40', km:13.2, hm:560,
+   kurz:'Sonnenaufgang über Pürt, dann zu Fuss bis Juf und weiter zur Jufer Alp auf 2250 m.',
+   text:'Du steigst im Dunkeln nach Obergada, wartest dort auf die Sonne und gehst danach das ganze Hochtal hinauf. Hinter Juf führt der Weg noch drei Kilometer in den Talschluss. Dort ist kein Haus mehr.',
+   wissen:['Drei signalisierte Winterwege hintereinander: Obergada, Weg 375 und Jufer Alp. In Pürt, Juppa und Juf hält der Bus, du kannst also jederzeit abkürzen.','Der ganze Weg liegt über der Baumgrenze. Bei Wind ist das ein harter Tag.','Auf der Jufer Alp verschwindet die Sonne gegen 14 Uhr.'],
+   mit:['Stirnlampe','Spikes','Winddichte Jacke','Thermosflasche'], ruhe:'stille', link:['Weg 375 bei SchweizMobil','https://schweizmobil.ch/de/winterwandern/route-375'] },
+ { id:'rhein', g:'tag', lang:1, haupt:1, reg:'rh', ess:'and', name:'Das Rheinwald der Länge nach', nr:'376 und 377', art:'wald', wx:'rhw', ort:'suf', gpx:'rhein', zeit:'4 h 55', km:15, hm:480,
+   kurz:'Von Sufers über Splügen, Medels und Nufenen bis Hinterrhein. Die längste Tour hier.',
+   text:'Der Römerweg führt dich durch den Wald nach Splügen, danach folgst du dem jungen Hinterrhein von Walserdorf zu Walserdorf. Am Ende stehst du dort, wo das Tal zumacht.',
+   wissen:['Signalisierte Winterwege 376 und 377. Am 25.12. waren alle Abschnitte als begehbar gemeldet.','Zwischen Splügen und Nufenen liegen rund zweieinhalb Kilometer den ganzen Tag im Schatten. Zieh dort eine Schicht mehr an.','Abbrechen kannst du in Splügen und Nufenen, dort hält das Postauto.'],
+   mit:['Spikes','Picknick','Thermosflasche'], ruhe:'gehen', tel:['Bergbahnen Splügen','bahn'], link:['Weg 377 bei SchweizMobil','https://schweizmobil.ch/de/winterwandern/route-377'] },
+ { id:'libi', g:'tag', lang:1, haupt:1, reg:'sch', ess:'and', name:'Zum Libi-See unter dem Piz Beverin', nr:'370', art:'offen', wx:'mat', ort:'mat', gpx:'libi', zeit:'3 h 20', km:9, hm:475,
+   kurz:'Die sonnigste Tour: oben scheint die Sonne von 8:40 bis fast 16 Uhr.',
+   text:'Ab Mathon steigst du durch den Wald, bis er sich auf 1900 m öffnet. Dann gehst du über weite weisse Böden zum verschneiten See und über die Maiensässe von Dros zurück. Beim Tipi im Wald gibt es Käseschnitten und Suppe.',
+   wissen:['Signalisierter Winterweg 370. Er quert die Wildruhezone Ambanida: Bleib dort auf dem Weg, das ist Vorschrift.','Das Tipi hat bis 3.1. täglich von 12 bis 16 Uhr offen.','Das Restaurant Muntsulej in Mathon hat Dienstag und Mittwoch zu.'],
+   mit:['Spikes','Sonnenbrille','Sonnencreme','Stirnlampe'], ruhe:'weite', tel:['Tipi','tipi'], link:['Weg 370 bei SchweizMobil','https://schweizmobil.ch/de/winterwandern/route-370'] },
+ { id:'tanatzfrueh', g:'tag', grp:'tanatz', lang:1, haupt:1, reg:'rh', ess:'spl', name:'Sonnenaufgang auf 2140 m, zu Fuss ins Tal', art:'offen', wx:'tan', ort:'spl', gpx:'tanatzfrueh', zeit:'3 h', km:9.4, hm:85,
+   achtung:'Ruf vorher an, ob die Gondel um 8:30 fährt.',
+   kurz:'Mit der ersten Gondel hinauf, um 9:05 kommt die Sonne. Danach 700 Höhenmeter hinunter.',
+   text:'Oben gehst du die Panoramarunde, solange noch kaum jemand da ist. Dann führt der Tambo-Talweg über Lattenstafel und Bodmenstafel ins Dorf. Wer mehr will, geht umgekehrt: 3 bis 4 Stunden hinauf und mit der Gondel zurück.',
+   wissen:['Beide Wege sind als Winterwanderwege geführt und waren am 25.12. begehbar.','Der Via Mia Pass enthält einmal die Retourfahrt.','Statt zu Fuss kannst du ab der Mittelstation Blachtaboda auch mit dem Schlitten hinunter: 2 km, 280 Höhenmeter.'],
+   mit:['Spikes','Warme Jacke zum Warten','Sonnenbrille'], ruhe:'weite', tel:['Bergbahnen Splügen','bahn'], link:['Lifte und Wege heute','https://www.spluegen.ch/bergbahnen/status/'] },
+ { id:'schams', g:'tag', lang:1, haupt:1, reg:'sch', ess:'and', name:'Mit Spikes durchs Schams, dann ins Bad', art:'wald', wx:'and', ort:'and', gpx:'schams', zeit:'3 h 05', km:10, hm:215,
+   kurz:'Andeer, Clugin, Donat, Zillis und am Rhein zurück. Zum Schluss ins 34 Grad warme Wasser.',
+   text:'Die sanfteste Tagestour, tief unten im Tal. Du gehst über die Dörfer am Hang nach Zillis, schaust dort die bemalte Holzdecke an und folgst dem Rheinufer zurück nach Andeer.',
+   wissen:['Zwei Winterwanderwege der Region. Hier liegt am wenigsten Schnee, dafür kann es eisig sein.','Die Kirche in Zillis ist von 10 bis 17.30 Uhr offen.','Zwei Stunden Bad sind im Via Mia Pass einmal inklusive.'],
+   mit:['Spikes','Badesachen'], ruhe:'schauen', tel:['Mineralbad','bad'] },
+ { id:'panell', g:'schnee', lang:1, haupt:1, reg:'rh', ess:'spl', name:'Schneeschuhtrail Panell', nr:'591', art:'wald', wx:'rhw', ort:'spl', gpx:'panell', zeit:'3 h 50', km:9.2, hm:390,
+   achtung:'Reservier die Schneeschuhe vorher bei Splügen Sport.',
+   kurz:'Der einzige signalisierte Schneeschuhtrail der Gegend. Auf Säumerspuren zum Sufnersee.',
+   text:'Der Trail startet an der ersten Kurve der Splügenpassstrasse und führt durch stillen Wald zur Lichtung Panell und hinunter zum See. Zurück gehst du auf derselben Spur oder in der Sonne über den Römerweg.',
+   wissen:['Signalisiert mit der Nummer 591. Er führt durch eine Wildruhezone: Verlass die Spur nicht.','Die Waldstücke am See liegen im Winter ganz im Schatten.','In Sufers verkauft die Sennerei Bergkäse, 9 bis 11 und 18 bis 19 Uhr.'],
+   mit:['Schneeschuhe und Stöcke','Picknick','Thermosflasche'], ruhe:'stille', tel:['Splügen Sport','splsport'], link:['Trail 591 bei SchweizMobil','https://schweizmobil.ch/de/schneeschuhwandern/route-591'] },
+ { id:'obergada', g:'morgen', name:'Obergada, Sonnenaufgang über Pürt', art:'offen', wx:'juf', ort:'pue', gpx:'obergada', zeit:'50 min', km:2.1, hm:120,
+   kurz:'Der schnellste Platz mit früher Sonne. Vom Bus eine halbe Stunde bergauf.',
+   text:'Der kleine Rundweg steigt von Pürt auf 2030 m. Nur am höchsten Punkt streift die Sonne schon gegen 8:55 Uhr über den Grat, hundert Meter weiter dauert es bis 9:25. Bleib also oben.',
+   wissen:['Signalisierter Winterweg der Region.','Mit dem Bus geht das nur vom 28. bis 31.12. An Sonn- und Feiertagen kommt der erste Kurs um 9:33 in Pürt an.','Beim Warten wird es kalt. Nimm eine Jacke mehr mit, als du zum Gehen brauchst.'],
+   mit:['Stirnlampe','Spikes','Sitzunterlage','Thermosflasche'], ruhe:'weite' },
+ { id:'flue', g:'schnee', frei:1, name:'Gipfel: Uf da Flüe, 2775 m', art:'offen', wx:'juf', ort:'juf', gpx:'flue', zeit:'5 h 30', km:5.8, hm:650,
+   kurz:'Schneeschuhgipfel direkt ab Juf. Drei Stunden hinauf, SAC-Schwierigkeit WT3-.',
+   text:'Die Route des SAC führt ab Juf zuerst Richtung Stallerberg und dreht dann nach Süden zum Gipfel. Sie quert dabei steile Hänge, die Karte zeigt sie farbig. Oben stehst du mitten zwischen den Dreitausendern des Avers.',
+   wissen:['Keine Signalisation, keine Spur garantiert. WT3 verlangt, dass du Lawinengelände erkennst und umgehst.','Oben ist es rund vier Grad kälter als in Juf und oft windig.','Kehr spätestens um 12 Uhr um, auch wenn der Gipfel nah ist.'],
+   mit:['Schneeschuhe und Stöcke','LVS, Schaufel, Sonde','Karte offline','Winddichte Kleidung'], ruhe:'weite', tel:['Bergsportschule Grischa','guide'], link:['Route beim SAC','https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/8963/schneeschuhtouren/4360'] },
+ { id:'bles', g:'schnee', frei:1, name:'Ins Val Madris zur Alp Bles', art:'offen', wx:'juf', ort:'cro', gpx:'bles', zeit:'6 h', km:20.7, hm:300,
+   kurz:'Der lange stille Tag: zehn Kilometer in ein Seitental ohne Lift und ohne Durchgangsverkehr.',
+   text:'Von Cröt gehst du fast flach durch das Val Madris bis zur Alp Bles auf 1890 m und denselben Weg zurück. Der SAC stuft die Route mit WT2 ein. Die Länge macht sie streng.',
+   wissen:['Keine Signalisation. Über dem Talweg liegen steile Hänge, aus denen Lawinen bis auf den Weg kommen können.','Du musst nicht bis zum Ende. Nach einer Stunde ist es schon ganz still.','Im Tal gibt es keine Einkehr. Rechne auch nicht mit Handyempfang.'],
+   mit:['Schneeschuhe und Stöcke','LVS, Schaufel, Sonde','Karte offline','Picknick','Stirnlampe'], ruhe:'stille', tel:['Bergsportschule Grischa','guide'], link:['Route beim SAC','https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/9257/schneeschuhtouren/5083'] },
+ { id:'cap', g:'schnee', frei:1, name:'Schneeschuhrunde Capettawold', art:'wald', wx:'juf', ort:'cre', gpx:'cap', zeit:'2 h 10', km:5.5, hm:289,
+   kurz:'Durch Lärchen und Arven, mit Hängebrücke und einer Stelle an Ketten.',
+   text:'Von der Edelweisskirche in Cresta steigst du zum Averser Rhein ab, querst ihn auf der Hängebrücke und gehst durch Lärchen und Arven wieder hinauf. Zurück führt die alte Averserstrasse.',
+   wissen:['Tour von Viamala Tourismus, nicht als Schneeschuhweg signalisiert.','Vor dem Fluss umgehst du einen Felsen auf einem Weg mit Ketten. Ist er vereist, dreh um.'],
+   mit:['Schneeschuhe und Stöcke','Spikes für die Kettenstelle'], ruhe:'wasser', tel:['Infostelle Viamala','info'], link:['Beschreibung','https://www.graubuenden.ch/de/touren/schneeschuhtour-capettawold-lezibruecke'] },
+ { id:'macsur', g:'schnee', frei:1, name:'Schneeschuhrunde Cröt und Macsur', art:'wald', wx:'juf', ort:'cro', gpx:'macsur', zeit:'1 h 20', km:3.6, hm:118,
+   kurz:'Kurz und abwechslungsreich, mit mehreren Brücken über den Rhein.',
+   text:'Ab Cröt gehst du Richtung Madris, über den Rhein und unter dem Furggawald talauswärts. Dann steigt die Runde durch lichte Lärchen nach Macsur.',
+   wissen:['Tour von Viamala Tourismus, nicht als Schneeschuhweg signalisiert.','Gleich daneben liegt die Wildruhezone Schiahorn, dort ist der Zutritt verboten. Schalt sie in der Karte ein und bleib auf der Linie.','Gut als Test, ob dir Schneeschuhe liegen. Danach in die Walserstuba.'],
+   mit:['Schneeschuhe und Stöcke'], ruhe:'wasser', tel:['Infostelle Viamala','info'], link:['Beschreibung','https://www.graubuenden.ch/de/touren/schneeschuhtour-croet-macsur'] },
+ { id:'eis', g:'schnee', name:'Eisklettern im Avers', art:'schnee', wx:'juf', ort:'cre', zeit:'1 Tag', sonne:null,
+   kurz:'Steigeisen, zwei Pickel, gefrorener Wasserfall. Ohne Vorwissen, am Seil von oben gesichert.',
+   text:'Das Avers ist bekannt für seine Eisfälle. Die Bergsportschule Grischa bietet Schnuppertage mit Bergführer an, das technische Material ist dabei.',
+   wissen:['Der nächste Schnuppertag ist am 3.1. um 9:40 Uhr in Cresta, CHF 195. Das ist einen Tag nach deiner Abreise. Verlängere um eine Nacht oder frag nach einem privaten Termin.','Du brauchst steigeisenfeste Bergschuhe. Fehlendes Material organisiert die Schule.'], ruhe:'stille', tel:['Bergsportschule Grischa','guide'], link:['Schnuppertag','https://bergsportschulegrischa.ch/event/eiskletter-schnuppertag-avers'] },
+ { id:'rodel', g:'halb', reg:'rh', name:'Schlitteln in Splügen', art:'schnee', wx:'rhw', ort:'spl', zeit:'2 bis 4 h', km:2, hm:0, sonne:null,
+   kurz:'Mit der Gondel hinauf, 280 Höhenmeter hinunter, so oft du willst.',
+   text:'Die Bahn beginnt bei der Mittelstation Blachtaboda, geht in Kurven durch den Wald und endet neben der Piste an der Talstation. Schlitten gibt es im Sportgeschäft unten.',
+   wissen:['Am 25.12. war die Bahn befahrbar. Die Gondel fährt von 9 bis 16 Uhr.','An Silvester ist abends von 19 bis 22 Uhr Nachtschlitteln. Das trifft sich mit dem Menü in der Alpenrose.'], ruhe:'gehen', tel:['Splügen Sport','splsport'], link:['Lifte und Bahnen heute','https://www.spluegen.ch/bergbahnen/status/'] },
+ { id:'bergalga', g:'halb', name:'Ins stille Bergalga', nr:'371', art:'offen', haupt:1, wx:'juf', ort:'jup', gpx:'berg', zeit:'1 h 35', km:5, hm:100, sonne:'jup',
    kurz:'Fast ebenes Hochtal auf 2000 m. Nach der Skihütte hört der Lärm auf.',
    text:'Vom Ponylift in Juppa geht es an der Loipe entlang, vorbei an der Skihütte Cawetta und hinein ins Bergalgatal. Bei den Alphütten von Nüwa Stofel drehst du um und gehst denselben Weg zurück. Mit Glück siehst du Gämsen, Steinböcke oder einen Bartgeier.',
    wissen:['Präparierter, signalisierter Winterwanderweg. Neben der Spur kein Schritt: dort beginnt Lawinengelände, und das Wild braucht Ruhe.','Ganz ohne Bäume. Bei Wind ist es viel kälter als die Temperatur sagt.'], ruhe:'stille',
    link:['Weg 371 bei SchweizMobil','https://www.schweizmobil.ch/de/winterwandern/wege/route-00371.html'] },
- { id:'juf', name:'Zu Fuss nach Juf', nr:'375', art:'offen', haupt:1, wx:'juf', ort:'juf', gpx:'puertjuf', zeit:'1 h 50', km:5, hm:260, sonne:'juf',
+ { id:'juf', g:'halb', grp:'juf', name:'Zu Fuss nach Juf', nr:'375', art:'offen', haupt:1, wx:'juf', ort:'juf', gpx:'puertjuf', zeit:'1 h 50', km:5, hm:260, sonne:'juf',
    kurz:'Dem Averser Rhein entlang ins höchste ganzjährig bewohnte Dorf Europas.',
    text:'Start in Pürt. Du gehst an dunklen Walserhäusern vorbei über Am Bach und Juppa nach Juf auf 2126 m. Zurück fährt das Postauto. Kürzer wird es, wenn du erst in Juppa aussteigst: dann sind es 2,7 km und 45 Minuten.',
    wissen:['Signalisierter Winterwanderweg. MySwitzerland nennt 10 km, das ist Hin- und Rückweg.','Das Gasthaus Alpenrose in Juf ist bis 31.12. zu. Einkehren kannst du in Juppa.'], ruhe:'gehen',
    link:['Weg 375 bei SchweizMobil','https://www.schweizmobil.ch/de/winterwandern/wege/route-00375.html'] },
- { id:'tanatz', achtung:'Ruf vorher an, ob die Gondel fährt.', name:'Gondel zur Tanatzhöhi', art:'offen', haupt:1, wx:'tan', ort:'spl', zeit:'2 bis 4 h', sonne:null,
+ { id:'tanatz', g:'halb', grp:'tanatz', reg:'rh', achtung:'Ruf vorher an, ob die Gondel fährt.', name:'Gondel zur Tanatzhöhi', art:'offen', haupt:1, wx:'tan', ort:'spl', zeit:'2 bis 4 h', sonne:null,
    kurz:'Mit der Gondel auf über 2000 m, oben spazieren und in der Sonne sitzen. Ganz ohne Ski.',
    text:'Die Bergbahnen Splügen fahren dich hinauf. Oben gibt es gepfadete Winterwanderwege, eine Terrasse und heisse Schoggi. Danach lohnt sich das Dorf Splügen mit seinen Säumerhäusern und dem Museum Rheinwald, das ohne Personal täglich offen ist.',
    wissen:['Retourfahrt und Museum sind im Via Mia Pass je einmal inklusive.','Ruf vorher an, ob Bahn und Wege offen sind. Bei starkem Wind steht die Gondel.'], ruhe:'weite', tel:['Bergbahnen Splügen','bahn'] },
- { id:'wald', achtung:'Sommerweg: Frag beim Frühstück, ob er gespurt ist.', name:'Schneespaziergang ab Haustür', art:'wald', haupt:1, wx:'inn', ort:'inn', gpx:'wald', zeit:'45 min', km:2, hm:126, sonne:'inn',
+ { id:'wald', g:'halb', achtung:'Sommerweg: Frag beim Frühstück, ob er gespurt ist.', name:'Schneespaziergang ab Haustür', art:'wald', haupt:1, wx:'inn', ort:'inn', gpx:'wald', zeit:'45 min', km:2, hm:126, sonne:'inn',
    kurz:'Durch den Wald zur 70 m langen Hängebrücke über den Ragn da Ferrera.',
    text:'Der Rundweg beginnt am südlichen Dorfausgang beim alten Zollamt. Er führt über Wiesen und durch moosigen Wald zur Hängebrücke und auf der alten Averserstrasse zurück.',
    wissen:['Das ist ein Sommerweg. Ob er gespurt ist, weiss die Alpenrose. Frag beim Frühstück.','Bei Eis, viel Neuschnee oder Lawinenstufe 4 bleibst du im Dorf und auf geräumten Wegen.','Schuh-Spikes helfen. Es gibt sie bei Dettli-Sport.'], ruhe:'wasser' },
- { id:'bad', name:'34 Grad, Schnee auf dem Kopf', art:'drin', haupt:1, wx:'and', ort:'and', zeit:'2 bis 3 h', sonne:'and',
+ { id:'bad', g:'drin', name:'34 Grad, Schnee auf dem Kopf', art:'drin', haupt:1, wx:'and', ort:'and', zeit:'2 bis 3 h', sonne:'and',
    kurz:'Mineralbad Andeer: draussen im warmen Quellwasser liegen, während es schneit.',
    text:'Das Wasser kommt aus der eigenen Quelle. Innen- und Aussenbecken, Sprudelliegen, auf Wunsch Sauna und Dampfbad. Bis 11 Uhr ist das Bad nur für Erwachsene offen und am ruhigsten.',
    wissen:['Zwei Stunden sind im Via Mia Pass einmal inklusive. Sonst CHF 23, mit Sauna CHF 32 für drei Stunden.','Täglich 8 bis 21 Uhr, am 31.12. nur bis 18 Uhr. Sauna unter der Woche ab 11 Uhr, montags ab 18 Uhr nur für Frauen.','Badetuch und Badehose kannst du für CHF 6 mieten.'], ruhe:'schweben', tel:['Mineralbad','bad'] },
- { id:'schlitten', achtung:'Ruf vorher bei Dettli-Sport an: Bahn offen, Schlitten reserviert?', name:'Schlitteln in Cröt', art:'schnee', haupt:1, wx:'juf', ort:'cro', gpx:'croet', zeit:'1 bis 2 h', km:1, hm:133, sonne:'cro',
+ { id:'schlitten', g:'halb', achtung:'Ruf vorher bei Dettli-Sport an: Bahn offen, Schlitten reserviert?', name:'Schlitteln in Cröt', art:'schnee', haupt:1, wx:'juf', ort:'cro', gpx:'croet', zeit:'1 bis 2 h', km:1, hm:133, sonne:'cro',
    kurz:'Hochlaufen, runtersausen, nochmal. Kurze, steile Bahn der Hornschlittler.',
    text:'Von Cröt gehst du zum Start bei «uf da Cheirli» und fährst einen Kilometer ins Dorf zurück. Bei frischem Schnee ist es gemütlich, bei Eis schnell.',
    wissen:['Die Bahn wird für die Wochenenden präpariert. Frag bei Dettli-Sport, ob sie gerade geht.','Schlitten gibt es bei Dettli-Sport oben in Juppa, nur mit Reservation. Täglich 9 bis 11.30 und 13 bis 17 Uhr. Klär dabei gleich die Rückgabe, denn die Bahn liegt weiter unten in Cröt.','Mit Helm und festen Schuhen zum Bremsen.'], ruhe:'gehen', tel:['Dettli-Sport','dettli'] },
- { id:'puertjuppa', name:'Kurz durchs Hochtal', art:'offen', wx:'juf', ort:'jup', gpx:'puertjup', zeit:'45 min', km:2.5, hm:84, sonne:'jup',
+ { id:'puertjuppa', g:'halb', name:'Kurz durchs Hochtal', art:'offen', wx:'juf', ort:'jup', gpx:'puertjup', zeit:'45 min', km:2.5, hm:84, sonne:'jup',
    kurz:'Von Pürt nach Juppa zwischen Strasse und Bach. Leicht und kurz.', text:'Der einfachste Winterwanderweg im Avers. Gut als Einstieg, bei müden Beinen oder wenn die Sonne nur kurz da ist. In Juppa kannst du einkehren.',
    wissen:['Signalisiert, leicht. Der Weg lässt sich bis Juf oder ins Bergalga verlängern.'], ruhe:'gehen' },
- { id:'schneeschuh', name:'Schneeschuhtour mit Guide', art:'offen', wx:'juf', ort:'jup', zeit:'halber Tag', sonne:'jup',
-   kurz:'Schneeschuhe kann man ohne Kurs. Das Gelände lesen nicht.', text:'Die Bergsportschule Grischa sitzt in Am Bach im Avers und führt Schneeschuhtouren. Das ist der sichere Weg in den unberührten Schnee.',
-   wissen:['Allein nur auf markierten Trails. Im Avers gibt es keinen, der nächste ist der Panell-Trail bei Splügen (rund 9 km).','Früh anfragen, zwischen den Jahren ist viel los.'], ruhe:'stille', tel:['Bergsportschule Grischa','guide'] },
- { id:'ausser', name:'Runde in Ausserferrera', art:'wald', wx:'inn', ort:'aus', gpx:'rund', zeit:'40 min', km:2, hm:43, sonne:null,
+ { id:'schneeschuh', g:'schnee', name:'Schneeschuhtour mit Guide', art:'offen', wx:'juf', ort:'jup', zeit:'halber Tag', sonne:'jup',
+   kurz:'Der sichere Weg auf einen Gipfel oder in unberührten Schnee.', text:'Die Bergsportschule Grischa führt im Avers Touren. Mit deiner Erfahrung lohnt sich die Frage nach einem Gipfel, zum Beispiel Uf da Flüe auf 2775 m.',
+   wissen:['Mit Guide gehen auch die Routen ohne Signalisation: Uf da Flüe, Alp Bles, Capettawold. Allein passt der signalisierte Trail Panell bei Splügen.','Das Büro ist über Weihnachten und Neujahr täglich erreichbar. Frag nach einem freien Guide und nach LVS, Schaufel und Sonde.','Am 2.1. gibt es in Splügen einen Lawinenkurs für Einsteiger, 9 Uhr, CHF 220.'], ruhe:'stille', tel:['Bergsportschule Grischa','guide'] },
+ { id:'ausser', g:'halb', name:'Runde in Ausserferrera', art:'wald', wx:'inn', ort:'aus', gpx:'rund', zeit:'40 min', km:2, hm:43, sonne:null,
    kurz:'Über Brücken durch den Wald, mit Tafeln zu Bergbau und Gletscher.', text:'Eine kleine Runde ab dem Gasthaus Edelweiss, zehn Busminuten talabwärts. Im Wald liegen die grossen Blöcke des Magic Wood, wo im Sommer die Boulderer hängen.',
    wissen:['Sommerweg, Zustand im Winter unbekannt.','Das Gasthaus Edelweiss mischt Bündner und thailändische Küche. Gelistet ist es ab Januar, Freitag bis Montag.'], ruhe:'wasser' },
- { id:'zillis', name:'Die Bilderdecke von Zillis', wo:'Zillis, hinter Andeer', art:'drin', wx:'and', ort:'and', zeit:'1 h', sonne:null,
+ { id:'zillis', g:'drin', name:'Die Bilderdecke von Zillis', wo:'Zillis, hinter Andeer', art:'drin', wx:'and', ort:'and', zeit:'1 h', sonne:null,
    kurz:'153 bemalte Holztafeln aus dem 12. Jahrhundert. Leise, kühl, einmalig.', text:'In der Kirche St. Martin ist die romanische Holzdecke noch da, laut Graubünden Ferien als einziges Werk dieser Art weltweit. Am Rand Fabelwesen und Meer, innen das Leben Christi. Nimm dir einen Spiegel oder leg dich in Gedanken auf den Boden.',
    wissen:['Die Kirche ist täglich 10 bis 17.30 Uhr offen, ausser bei Gottesdiensten. Die Ausstellung nebenan ist im Winter zu.','Passt gut zum Bad in Andeer oder auf die Heimreise.'], ruhe:'schauen' },
- { id:'kino', name:'Kino Rätia in Thusis', wo:'Thusis', art:'drin', wx:'and', ort:'and', zeit:'Abend', sonne:null,
+ { id:'kino', g:'drin', name:'Kino Rätia in Thusis', wo:'Thusis', art:'drin', wx:'and', ort:'and', zeit:'Abend', sonne:null,
    kurz:'Dorfkino, das ein Verein am Leben hält. Für einen Tag, an dem nichts geht.', text:'162 Plätze, Studiofilme und aktuelle Filme. Eine Vorstellung ist im Via Mia Pass inklusive.',
    wissen:['Mit dem Postauto heimwärts zählt der letzte Kurs ab Thusis um 18:35. Danach fährt nur der Rufbus, den du vorher anmelden musst.'], ruhe:'schauen' }
 ];
@@ -59,6 +119,8 @@ const ESSEN = [
  { id:'cap', name:'Hotel Capetta', ort:'Cresta, Avers', tel:'cap', auf:'tag', iss:'Gutbürgerliche Küche in der Arvenstube, abends mit Salatbuffet.', gut:'Vom 26.12. bis 3.1. ganztags offen.', url:'https://www.hotel-capetta.com' },
  { id:'walser', name:'Walserstuba', ort:'Cröt, Avers', tel:'walser', auf:{0:[11.5,17],1:'?',2:'?',3:[9,21],4:[9,21],5:[9,21],6:[9,21]}, zeit:'warm 11.30 bis 14 und 18 bis 21 Uhr', iss:'Regionale Küche mit Latino-Einschlag, eigene Weinbodega.', gut:'Zu Montag und Dienstag widersprechen sich die Angaben. Ruf an.', url:'https://walserstuba-avers.ch' },
  { id:'post', name:'Beiz der Post Andeer', ort:'Andeer', tel:'post', auf:'tag', zeit:'warme Küche 11 bis 21 Uhr', iss:'Regionale und weltliche Gerichte, die täglich wechseln.', gut:'Über die Festtage ohne Ruhetag. Ideal nach dem Bad.', url:'https://hotelpostandeer.ch' },
+ { id:'tipi', name:'Tipi am Schamserberg', ort:'über Mathon, am Libi-Weg', tel:'tipi', auf:'tag', zeit:'12 bis 16 Uhr, Silvester bis spät', iss:'Käseschnitten, Suppe, Wurst vom Grill, Kuchen am Feuer.', gut:'Liegt direkt an der Tour zum Libi-See. Bei schlechtem Wetter vorher anrufen.', url:'https://www.graubuenden.ch/de/gastronomie/tipi-am-schamserberg' },
+ { id:'munt', name:'Muntsulej', ort:'Mathon', tel:'munt', auf:{0:'?',1:'?',4:'?',5:'?',6:'?'}, iss:'Regionale Saisonküche mit Blick übers Schams.', gut:'Dienstag und Mittwoch Ruhetag.', url:'https://www.muntsulej.ch' },
  { id:'fravi', name:'Hotel Fravi', ort:'Andeer', tel:'fravi', auf:'?', iss:'Marktküche im Jugendstil-Speisesaal, grosser Weinkeller.', gut:'Für einen schönen Abend. Zeiten vorher erfragen.', url:'https://fravi-hotel.ch/gastronomie' }
 ];
 const ABEND = {
@@ -87,9 +149,11 @@ const FRAGE = { '2026-12-27':'Was hast du heute hinter dir gelassen?','2026-12-2
 const VORHER = [
  ['alp','Alpenrose anrufen','Frag, ob du am 27., 28. und 29.12. abends im Haus essen kannst, und reservier das Silvestermenü.','alp'],
  ['pass','Via Mia Pass installieren','Der Zugang kommt per Mail vor der Anreise. Nicht da? Frag die Alpenrose danach.',null,['App öffnen','https://app.viamiapass.com']],
- ['guide','Schneeschuhtour anfragen','Nur wenn du Lust auf unberührten Schnee hast.','guide'],
+ ['frueh','Frühes Frühstück klären','Für den Sonnenaufgang fährt dein Bus um 07:03 oder 07:20. Frag die Alpenrose nach einem Frühstück zum Mitnehmen.','alp'],
+ ['geraet','Schneeschuhe reservieren','Splügen Sport verleiht an der Talstation. Frag auch nach Öffnungszeit und Preis. Ob Dettli-Sport im Avers Schneeschuhe hat, klärst du dort am Telefon.','splsport'],
+ ['guide','Guide für einen Gipfel anfragen','Uf da Flüe ab Juf wäre das Ziel. Bei Lawinenstufe 3 geht das nur mit Guide, wenn überhaupt.','guide'],
  ['schuhe','Wasserfeste Schuhe und Spikes','Spikes zum Überziehen reichen. Dettli-Sport in Avers verkauft sie auch.',null],
- ['pack','Einpacken','Thermosflasche, Mütze, Handschuhe, Sonnenbrille, Sonnencreme, Stirnlampe, Badesachen.',null],
+ ['pack','Einpacken','Stirnlampe, Thermosflasche, Spikes, winddichte Jacke, warme Schicht zum Warten, Mütze, zwei Paar Handschuhe, Sonnenbrille, Sonnencreme, Badesachen.',null],
  ['homescreen','App auf den Startbildschirm legen','Im Browser: Teilen, dann «Zum Home-Bildschirm». Öffne sie danach dort einmal mit Netz, dann geht vieles auch ohne.',null]
 ];
 const ZU = ['Viamala-Schlucht: bis Ende März','Rofflaschlucht mit Gasthaus: bis Ende März','Bergbau-Museum Innerferrera: bis Ende März','Ausstellung in Zillis: bis Ende März (die Kirche ist offen)','Gasthaus Alpenrose in Juf: bis 31. Dezember'];
@@ -97,9 +161,28 @@ const CAMS = [['Juf, Dorf','https://webcam.jufferien.ch/current_links.jpg'],['Ju
 
 // Tagesablauf: bus = [von, nach, frühestens ab], sonst [Uhrzeit oder "+Minuten nach Ankunft", Text]
 const PLAN = {
+ // ziel = [Verbindung, frühestens ab] aus daten/ziele.json. Variante "So": Feiertage und Ausschlafen.
+ obergada:[{bus:['inn','pue','07:00']},['+5','Mit Stirnlampe nach Obergada, eine halbe Stunde'],['08:15','Oben warten, Tee trinken, zusehen wie es blau wird'],['08:55','Die Sonne streift über den Grat'],['09:20','Zurück nach Pürt'],{bus:['pue','inn','09:50']}],
+ obergadaSo:[{bus:['inn','pue','09:00']},['+5','Die Runde über Obergada, die Sonne ist schon da'],{bus:['pue','inn','10:50']}],
+ avers:[{bus:['inn','pue','07:00']},['+5','Mit Stirnlampe nach Obergada, eine halbe Stunde'],['08:55','Die Sonne streift über den Grat'],['09:45','Ab Pürt dem Averser Rhein entlang'],['10:40','Früh warm essen in Juppa'],['11:35','Weiter nach Juf, 55 Minuten'],['12:35','Zur Jufer Alp. Kehr spätestens um 13:35 um'],{bus:['juf','inn','14:45']}],
+ aversSo:[{bus:['inn','pue','09:00']},['+5','Ab Pürt dem Averser Rhein entlang, Obergada lässt du aus'],['10:30','Kaffee in Juppa'],['10:50','Weiter nach Juf, 55 Minuten'],['11:45','Zur Jufer Alp und zurück, 2 Stunden'],{bus:['juf','jup','13:45']},['+5','Spät warm essen in Juppa'],{bus:['jup','inn','15:30']}],
+ rhein:[{ziel:['suf_hin','08:00']},['+5','Römerweg nach Splügen, 1½ Stunden, leicht bergauf'],['10:40','Kaffee in Splügen, die Sonne ist da'],['11:10','Über Medels nach Nufenen, zwei Stunden'],['13:15','Rast in Nufenen'],['13:40','Letztes Stück nach Hinterrhein, gut 1¼ Stunden'],{ziel:['hin_rueck','15:15'],dazu:'Beim Umsteigen in Andeer bleibt gut eine Stunde. Iss dort warm in der Beiz der Post.'}],
+ libi:[{ziel:['mat_hin','07:00']},['+5','Durch den Wald hinauf, noch in der Dämmerung'],['09:00','Auf 1700 m kommt die Sonne über den Grat'],['10:20','Lange Rast am Libi-See auf 2010 m'],['12:30','Käseschnitte und Suppe im Tipi'],['14:45','Das letzte Stück hinunter nach Mathon'],{ziel:['mat_rueck','15:30'],dazu:'Beim Umsteigen in Andeer bleibt gut eine Stunde. Iss dort warm in der Beiz der Post.'}],
+ libiSo:[{ziel:['mat_hin','08:00']},['+5','Durch den Wald hinauf in die Sonne'],['12:00','Rast am Libi-See auf 2010 m'],['13:40','Käseschnitte und Suppe im Tipi'],['14:45','Das letzte Stück hinunter nach Mathon'],{ziel:['mat_rueck','15:30'],dazu:'Beim Umsteigen in Andeer bleibt gut eine Stunde. Iss dort warm in der Beiz der Post.'}],
+ tanatzfrueh:[{ziel:['spl_hin','07:00']},['08:30','Mit der ersten Gondel hinauf'],['09:05','Die Sonne kommt über den Grat'],['09:20','Panoramarunde, 30 Minuten, dann ein zweites Frühstück'],['10:30','Zu Fuss hinunter über Bodmenstafel, 2½ Stunden'],['13:00','Mittag in Splügen. Früher heim geht um 13:43'],['14:15','Noch einmal hinauf und mit dem Schlitten hinunter, oder ins Museum'],{ziel:['spl_rueck','16:30']}],
+ tanatzfruehSo:[{ziel:['spl_hin','08:00']},['+15','Mit der Gondel hinauf'],['09:45','Panoramarunde in der Sonne, 30 Minuten'],['10:45','Zu Fuss hinunter über Bodmenstafel, 2½ Stunden'],['13:15','Mittag in Splügen'],['14:30','Noch einmal hinauf und mit dem Schlitten hinunter, oder ins Museum'],{ziel:['spl_rueck','16:30']}],
+ schams:[{bus:['inn','and','10:00']},['+5','Über Clugin und Donat nach Zillis, zwei Stunden'],['12:45','Die Bilderdecke in der Kirche von Zillis'],['13:20','Am Rhein zurück nach Andeer, 70 Minuten'],['14:35','Ins Mineralbad, zuerst nach draussen'],['16:05','Früh warm essen in der Beiz der Post Andeer'],{bus:['and','inn','17:00']}],
+ panell:[{ziel:['spl_hin','08:00']},['+10','Schneeschuhe bei Splügen Sport abholen'],['09:45','Auf den Trail 591'],['12:00','Picknick am Sufnersee'],['12:40','Zurück auf der Spur oder in der Sonne über den Römerweg'],['14:45','Schneeschuhe zurückgeben, warm essen in Splügen'],{ziel:['spl_rueck','16:30']}],
+ flue:[{bus:['inn','juf','07:00']},['+10','Aufstieg, rund 3 Stunden'],['11:15','Gipfel. Spätestens um 12 Uhr umkehren'],{bus:['juf','inn','14:45']}],
+ flueSo:[{bus:['inn','juf','09:00']},['+10','Aufstieg, rund 3 Stunden. Um 12 Uhr drehst du um, wo du auch bist'],{bus:['juf','inn','15:45']}],
+ bles:[{bus:['inn','cro','07:00']},['+5','Ins Val Madris, zuerst mit Stirnlampe'],['10:35','Rast auf der Alp Bles'],['11:15','Denselben Weg zurück'],{bus:['cro','inn','15:00']}],
+ blesSo:[{bus:['inn','cro','09:00']},['+5','Ins Val Madris'],['12:15','Umkehren, auch wenn die Alp noch nicht erreicht ist'],{bus:['cro','inn','16:00']}],
+ cap:[{bus:['inn','cre','09:50']},['+5','Zum Rhein hinunter und durch den Capettawold'],['13:00','Mittag im Hotel Capetta'],{bus:['cre','inn','14:00']}],
+ macsur:[{bus:['inn','cro','09:50']},['+5','Die Runde über Macsur'],['12:00','Mittag in der Walserstuba, am Montag und Dienstag vorher anrufen'],{bus:['cro','inn','14:00']}],
+ rodel:[{ziel:['spl_hin','10:00']},['+10','Schlitten holen und mit der Gondel zur Mittelstation'],['14:30','Schlitten zurückgeben, warm essen'],{ziel:['spl_rueck','16:30']}],
  bergalga:[{bus:['inn','jup','09:50']},['+5','Losgehen ins Bergalga'],['12:30','Warm essen im Hotel Avers in Juppa'],['14:00','Kuchen im Hotel Bergalga'],{bus:['jup','inn','14:45']}],
  juf:[{bus:['inn','pue','09:50']},['+5','Von Pürt langsam bergauf, am Averser Rhein entlang'],['11:30','Warm essen in Juppa, die Hälfte ist geschafft'],['12:40','Weiter nach Juf, 45 Minuten'],{bus:['juf','inn','13:45']}],
- tanatz:[{spl:['hin','10:00']},['+15','Mit der Gondel hinauf und oben spazieren'],['13:00','Mittag auf der Terrasse'],['15:00','Durchs alte Splügen, dann ins Museum Rheinwald'],{spl:['rueck','16:30']}],
+ tanatz:[{ziel:['spl_hin','10:00']},['+15','Mit der Gondel hinauf und oben spazieren'],['13:00','Mittag auf der Terrasse'],['15:00','Durchs alte Splügen, dann ins Museum Rheinwald'],{ziel:['spl_rueck','16:30']}],
  wald:[['09:40','Losgehen. Bei klarem Himmel kommt jetzt die Sonne über den Grat'],['11:30','Suppe und Brot, oder Brot und Bergkäse im Zimmer'],['14:00','Lesen, schlafen, aus dem Fenster schauen'],['16:15','Noch einmal hinaus in die blaue Stunde']],
  waldRuhetag:[['09:40','Losgehen. Bei klarem Himmel kommt jetzt die Sonne über den Grat'],['11:30','Brot und Bergkäse im Zimmer, lesen, schlafen'],{bus:['inn','and','14:00']},['+5','Durchs Dorf schlendern, dann früh warm essen in der Beiz der Post Andeer'],{bus:['and','inn','17:00']}],
  bad:[['09:40','Eine Runde durchs Dorf, bei klarem Himmel in der Sonne'],{bus:['inn','and','12:30']},['+10','Ins Wasser, zuerst nach draussen'],['15:45','Früh warm essen in der Beiz der Post Andeer'],{bus:['and','inn','17:00']}],
@@ -107,3 +190,18 @@ const PLAN = {
  anreise:[['14:30','Zimmer beziehen, Fenster auf'],['15:30','Warm essen im Haus, die Alpenrose schliesst um 17 Uhr'],['16:40','Zehn Minuten in die Dämmerung gehen']],
  abreise:[['08:30','Langes Frühstück'],['09:40','Letzte Runde durchs Dorf'],['11:00','Brot aus der Mini-Bäckerei holen'],['11:15','Auf dem Heimweg lohnt sich die Bilderdecke in Zillis oder das Bad in Andeer']]
 };
+
+// Sonne auf 5 Minuten genau berechnet für den 29.12. (tools/sonne.py)
+const LICHT = [
+ { weg:'obergada', name:'Obergada über Pürt', zeit:'8:55', auf:1, wx:'juf', von:8, wk:'Bus 07:20 ab Innerferrera, dann eine halbe Stunde hinauf.', so:'Mit dem Bus zu spät, der erste ist um 9:33 in Pürt. Mit dem Auto geht es.' },
+ { weg:'tanatzfrueh', name:'Tanatzhöhi, 2140 m', zeit:'9:05', auf:1, wx:'tan', von:8, wk:'Bus 07:03, erste Gondel 8:30.', so:'Der erste Bus ist um 9:06 in Splügen, dann ist die Sonne schon oben. Mit dem Auto geht es.' },
+ { weg:'libi', name:'Libi-Weg über Mathon', zeit:'9:00', auf:1, wx:'mat', von:8, wk:'Bus 07:03. Du gehst um 8:15 los und läufst der Sonne entgegen.', so:'Der erste Bus ist um 10:12 in Mathon. Mit dem Auto bist du um 8:40 am See, wenn du um 6:45 losgehst.' },
+ { name:'Vor der Haustür', zeit:'9:30', auf:1, wx:'inn', von:9, wk:'Geh an den Dorfrand. Die Sonne bleibt knapp zwei Stunden.', so:'Geh an den Dorfrand. Die Sonne bleibt knapp zwei Stunden.' },
+ { weg:'tanatz', name:'Tanatzhöhi am Abend', zeit:'15:45', wx:'tan', von:14, wk:'Letzte Sonne auf der Panoramarunde. Die letzte Gondel ins Tal fährt um 16 Uhr, sei früh genug dort.', so:'Letzte Sonne auf der Panoramarunde. Die letzte Gondel ins Tal fährt um 16 Uhr, sei früh genug dort.' },
+ { weg:'libi', name:'Libi-See am Abend', zeit:'15:50', wx:'mat', von:14, wk:'Danach gut eine Stunde mit Stirnlampe hinunter. Bus 17:40 ab Mathon.', so:'Danach gut eine Stunde mit Stirnlampe hinunter. Bus 17:40 ab Mathon.' }
+];
+const VERLEIH = [
+ ['Splügen Sport','splsport','Schneeschuhe, Schlitten und mehr, direkt an der Talstation in Splügen.'],
+ ['Dettli-Sport, Juppa','dettli','Verkauft Spikes und verleiht Schlitten. Frag, ob es auch Schneeschuhe gibt. Täglich 9 bis 11.30 und 13 bis 17 Uhr.'],
+ ['Bergsportschule Grischa','guide','Guide, Eisklettern, LVS, Schaufel und Sonde.']
+];

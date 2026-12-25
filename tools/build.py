@@ -19,7 +19,8 @@ if len(sys.argv) > 1:
     assert T['2026-12-27'] == T['2027-01-01'] == T['2027-01-02'], 'Feiertage verschieden'
     json.dump({'wk': T['2026-12-28'], 'so': T['2026-12-27']}, open(R/'daten/bus.json','w'))
 gpx = {}
-for f in (R/'daten/gpx').glob('*.gpx'):
+for f in sorted((R/'daten/gpx').glob('*.gpx')):
+    if f.stem in ('cap','macsur'): continue  # stecken in touren.json
     p = [(float(a), float(b)) for a, b in re.findall(r'<trkpt lat="([\d.]+)" lon="([\d.]+)"', f.read_text())]
     st = max(1, len(p)//110); gpx[f.stem] = [[round(a,5), round(b,5)] for a, b in p[::st]+[p[-1]]]
 b64 = lambda n: base64.b64encode((R/'src/fonts'/n).read_bytes()).decode()
@@ -27,6 +28,6 @@ face = lambda fam, w, n: f"@font-face{{font-family:{fam};font-weight:{w};font-di
 h = (R/'src/app.html').read_text()
 h = h.replace('/*FONTS*/', face('Grenze','500 600','Grenze.woff2')+face('Hind',400,'Hind-400.woff2')+face('Hind',600,'Hind-600.woff2'))
 h = h.replace('/*CSS*/', (R/'src/app.css').read_text())
-h = h.replace('/*DATA*/', 'const GPX=%s,BUS=%s,GEL=%s;' % tuple(json.dumps(x, separators=(',',':')) for x in (gpx, json.load(open(R/'daten/bus.json')), json.load(open(R/'daten/gelaende.json')))))
+h = h.replace('/*DATA*/', 'const GPX=%s,BUS=%s,GEL=%s,TOUR=%s,ZIELE=%s;' % tuple(json.dumps(x, separators=(',',':')) for x in (gpx, *(json.load(open(R/f'daten/{n}.json')) for n in ('bus','gelaende','touren','ziele')))))
 h = h.replace('/*JS*/', (R/'src/inhalt.js').read_text() + '\n' + (R/'src/app.js').read_text())
 (R/'index.html').write_text(h); print(len(h)//1024, 'kB')

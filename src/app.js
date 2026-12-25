@@ -24,8 +24,8 @@ async function wetter(){
 async function lawine(){
   try{ const r=await hol('https://aws.slf.ch/api/bulletin/caaml/de/json',25000), f=id=>r.bulletins.find(b=>b.regions.some(x=>x.regionID==id));
     const b=f('CH-5233'); if(!b) throw 0;
-    const n={low:1,moderate:2,considerable:3,high:4,very_high:5}, st=Math.max(0,...(b.dangerRatings||[]).map(x=>n[x.mainValue]||0));
-    L={stand:Date.now(),bis:b.validTime.endTime,stufe:st,probleme:(b.avalancheProblems||[]).map(p=>({t:p.problemType,h:p.elevation?.lowerBound,k:p.comment}))}; LS.set('lawine',L); fehler.l=0 }catch(e){fehler.l=1}
+    const n={low:1,moderate:2,considerable:3,high:4,very_high:5}, stf=b=>Math.max(0,...(b?.dangerRatings||[]).map(x=>n[x.mainValue]||0)), st=stf(b);
+    L={stand:Date.now(),reg:{av:st,sch:stf(f('CH-5222')),rh:stf(f('CH-5223'))},bis:b.validTime.endTime,stufe:st,probleme:(b.avalancheProblems||[]).map(p=>({t:p.problemType,h:p.elevation?.lowerBound,k:p.comment}))}; LS.set('lawine',L); fehler.l=0 }catch(e){fehler.l=1}
 }
 const stand=t=>{const m=Math.round((Date.now()-t)/6e4);return m<2?'gerade eben':m<90?`vor ${m} Minuten`:m<2880?`vor ${Math.round(m/60)} Stunden`:`vor ${Math.round(m/1440)} Tagen`};
 
@@ -41,46 +41,71 @@ const fenster=o=>GEL.sonne[o]?.[0];
 function lage(w){ if(!w) return 'leer'; if(w.snow>=1) return 'schnee'; if(w.rain>=1) return 'regen'; return w.cloud<35?'klar':w.cloud<70?'wechsel':'grau'; }
 const WORT={klar:'Klarer Himmel',wechsel:'Sonne und Wolken',grau:'Grau und still',schnee:'Es schneit',regen:'Regen im Tal',leer:'Ruhe im Tal'};
 
+/* ---------- Lawinen je Tour ---------- */
+const REG={av:'im Avers',sch:'im Schams',rh:'im Rheinwald'};
+const lstufe=a=>L?.reg?.[a.reg||'av']??L?.stufe??0;
+function ampel(a,d){
+  if(a.art=='drin'||a.id=='eis') return ''; const s=lstufe(a),alt=!L||new Date(L.bis)<Date.now(),wo=REG[a.reg||'av'];
+  let k,t; if(!s||alt){k='gelb';t=`<b>Kein aktuelles Lawinenbulletin</b><p>${a.frei?'Ohne Bulletin gehst du diese Route nicht.':'Lade es unter Live, bevor du gehst.'}</p>`}
+  else if(a.frei) [k,t]=s>=3?['rot',`<b>Lawinenstufe ${s} ${wo}: nur mit Guide</b><p>Die Route ist nicht signalisiert. Nimm heute einen signalisierten Weg oder ruf die Bergsportschule an.</p>`]:['gelb',`<b>Lawinenstufe ${s} ${wo}: mit Erfahrung möglich</b><p>Die Route ist nicht signalisiert. Meide Hänge über 30 Grad und alles, was darunter liegt. Geh zu zweit, mit LVS, Schaufel und Sonde.</p>`];
+  else [k,t]=s>=4?['rot',`<b>Lawinenstufe ${s} ${wo}: heute nicht</b><p>Auch signalisierte Wege können dann gesperrt oder gefährdet sein.</p>`]:['ok',`<b>Lawinenstufe ${s} ${wo}: signalisierter Weg</b><p>${s==3?'Bleib auf der Spur und frag vor dem Start, ob der Weg offen ist.':'Bleib auf der Spur.'}</p>`];
+  const bis=L&&new Date(L.bis).toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'});
+  return `<div class="hinweis ${k}">${t}${L&&!alt&&d>bis?`<p class="leise">Das Bulletin gilt noch nicht für ${WTL[wtag(d)]}. Schau am Vorabend nach 17 Uhr wieder hier.</p>`:''}</div>`;
+}
+
 /* ---------- Vorschlag ---------- */
 function punkte(a,d){
-  const w=tagw(a.wx,d); let p={bergalga:3.4,juf:3,tanatz:2.8,wald:2.6,bad:2.4,schlitten:2.1}[a.id]??1;
+  const w=tagw(a.wx,d); let p={libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,wald:2.6,bad:2.4,schlitten:2.1}[a.id]??1;
+  if(a.lang&&frueh(d)==0&&PLAN[a.id+'So']) p-=.8; if(a.lang&&d=='2026-12-31') p-=.6;
   const ruhetag=[1,2].includes(wtag(d)); if(a.id=='schlitten'&&typ(d)=='wk') p-=1.2; if(a.id=='wald'&&ruhetag) p-=1; if(a.id=='bad'&&d=='2026-12-31') p-=.6;
   if(!w) return p; const s=1-w.cloud/100;
-  if(a.art=='offen') p+=(a.id=='bergalga'?5:4)*s-Math.max(0,w.gust-28)/(a.id=='bergalga'?4:5)-w.snow*.5-w.rain*.8-Math.max(0,-14-w.feel)*.25;
+  if(a.art=='offen') p+=(a.lang?6:a.id=='bergalga'?5:4)*s-Math.max(0,w.gust-28)/(a.id=='bergalga'?4:5)-w.snow*.5-w.rain*.8-Math.max(0,-14-w.feel)*.25;
   if(a.art=='wald') p+=1.2*s+Math.min(w.snow,4)*.5-w.rain*.7-Math.max(0,w.gust-50)/6;
   if(a.art=='schnee') p+=1.5*s+Math.min(w.snow24,6)*.25-w.rain-Math.max(0,w.gust-45)/8;
   if(a.art=='drin') p+=3*(1-s)+Math.min(w.rain+w.snow,5)*.35+Math.max(0,w.gust-45)/15;
-  if(L?.stufe>=4&&a.art!='drin') p-=5;
+  if(lstufe(a)>=4&&a.art!='drin') p-=5;
   return p;
 }
-function verteile(){
+const nah=(d,n)=>TAGE[TAGE.indexOf(d)+n], weg=id=>WEGE.find(w=>w.id==id);
+let vm={};
+function verteile(){ const k=JSON.stringify([jetzt().tag,LS.get('pin',{}),LS.get('gemerkt',{}),W?.stand,L?.stand,auto(),LS.get('spaet',false)]); if(vm.k!=k) vm={k,r:verteile1()}; return vm.r; }
+function verteile1(){
   const voll=TAGE.slice(1,6), pin={...LS.get('pin',{})}, j=jetzt().tag, H=WEGE.filter(w=>w.haupt), gemerkt=LS.get('gemerkt',{});
   voll.forEach(d=>{ if(d<=j&&gemerkt[d]&&!pin[d]) pin[d]=gemerkt[d] });
-  const frei=voll.filter(d=>!pin[d]), weg=new Set(Object.values(pin)); let best=-1e9,erg={};
+  const frei=voll.filter(d=>!pin[d]), da=new Set(Object.values(pin)), grp=new Set([...da].map(x=>weg(x)?.grp).filter(Boolean)); let best=-1e9,erg={};
   const P=Object.fromEntries(frei.map(d=>[d,Object.fromEntries(H.map(a=>[a.id,punkte(a,d)]))]));
   (function geh(i,ges,m){ if(i==frei.length){ if(ges>best){best=ges;erg={...m}} return }
-    for(const a of H){ if(weg.has(a.id)||Object.values(m).includes(a.id)) continue; m[frei[i]]=a.id; geh(i+1,ges+P[frei[i]][a.id],m); delete m[frei[i]]; } })(0,0,{});
+    const d=frei[i],vor=m[nah(d,-1)]||pin[nah(d,-1)],nach=pin[nah(d,1)],mg=Object.values(m);
+    for(const a of H){ if(da.has(a.id)||mg.includes(a.id)||a.grp&&(grp.has(a.grp)||mg.some(x=>weg(x).grp==a.grp))) continue;
+      const v=weg(vor)?.lang, n=weg(nach)?.lang, hart=a.lang?(v?1:0)+(n?1:0)+(v&&(n||weg(m[nah(d,-2)]||pin[nah(d,-2)])?.lang)?4:0):0; m[d]=a.id; geh(i+1,ges+P[d][a.id]-hart,m); delete m[d]; } })(0,0,{});
   const r={...pin,...erg}; if(voll.includes(j)&&r[j]&&W&&!gemerkt[j]) LS.set('gemerkt',{...gemerkt,[j]:r[j]});
   return r;
 }
-const weg=id=>WEGE.find(w=>w.id==id);
 function warum(a,d){ const w=tagw(a.wx,d); if(!w) return 'Ohne Wetterdaten ist das der ruhigste Standardplan.';
-  const ort={juf:'auf 2000 m',tan:'oben',inn:'im Dorf',and:'in Andeer'}[a.wx], t=[];
+  const ort={juf:'auf 2000 m',tan:'oben',inn:'im Dorf',and:'in Andeer',mat:'am Libi-See',rhw:'im Rheinwald'}[a.wx], t=[];
   t.push(w.cloud<35?`klarer Himmel ${ort}`:w.cloud<70?`${R(100-w.cloud)} % offener Himmel ${ort}`:`dichte Wolken ${ort}`);
   if(w.snow>=.5) t.push(`${R(w.snow)||1} cm Neuschnee tagsüber`); if(w.rain>=1) t.push(`${R(w.rain)} mm Regen`);
   t.push(w.gust<30?'wenig Wind':`Böen bis ${R(w.gust)} km/h`); if(a.art!='drin') t.push(`gefühlt bis ${T(w.feel)}`);
   const s=t.join(', '); return s[0].toUpperCase()+s.slice(1)+'.'; }
 const FOLGE=['and','aus','inn','cro','cre','pue','jup','juf'];
 function bus(v,n,ab,d){ const r=FOLGE.indexOf(n)>FOLGE.indexOf(v)?'up':'down'; return BUS[typ(d)][r].find(t=>!t.r&&t[v]&&t[n]&&t[v]>=ab); }
+// Bus zu den Tagestouren, je Reisetag abgefragt. Mit Auto gilt auch an Feiertagen der frühe Ablauf.
+const ziel=(k,ab,d)=>ZIELE[d][k].find(x=>x[0]>=ab), dz=d=>auto()&&typ(d)=='so'?'2026-12-28':d, frueh=d=>LS.get('spaet',false)||typ(dz(d))=='so'?0:1;
+const schritte=(id,d)=>PLAN[!frueh(d)&&PLAN[id+'So']?id+'So':id=='wald'&&[1,2].includes(wtag(d))?'waldRuhetag':id]||[];
+function start(id,d){ const s=schritte(id,d)[0]; if(!s) return; const x=dz(d); return s.bus?bus(s.bus[0],s.bus[1],s.bus[2],x)?.[s.bus[0]]:s.ziel?ziel(s.ziel[0],s.ziel[1],x)?.[0]:s[0]; }
+function reserve(id,d){ if(auto()) return ''; const s=schritte(id,d).at(-1); let a,b;
+  if(s?.ziel){ a=ziel(s.ziel[0],s.ziel[1],d); b=a&&ziel(s.ziel[0],uhr(zuMin(a[0])+1),d) } else if(s?.bus){ const [v,n,ab]=s.bus,x=bus(v,n,ab,d),y=x&&bus(v,n,uhr(zuMin(x[v])+1),d); a=x; b=y&&[y[v],y[n]] } else return '';
+  return b?`Verpasst? Danach fährt noch ein Kurs um ${b[0]}, an ${b[1]}.`:'Das ist der letzte Kurs. Plane eine halbe Stunde Reserve ein.'; }
 function ablauf(id,d){
-  let an='09:00',erst=1; const n=jetzt(),heut=d==n.tag,li=(z,t,k='')=>`<li${heut&&z&&zuMin(z)<n.min?' class="rum"':''}><time>${z}</time><div class="${k}">${t}</div></li>`;
-  return '<ol class="ablauf">'+(PLAN[id=='wald'&&[1,2].includes(wtag(d))?'waldRuhetag':id]||[]).map(s=>{
-    if(s.bus||s.spl){ let ab,ank,von,nach;
-      if(s.bus){ [von,nach]=s.bus; const b=bus(von,nach,s.bus[2]>an?s.bus[2]:an,d); if(!b) return li('',`Kein Bus mehr von ${ORT[von]} nach ${ORT[nach]}. Schau im SBB-Fahrplan.`); ab=b[von]; ank=b[nach]; }
-      else { const h=s.spl[0]=='hin'; [von,nach]=h?['inn','spl']:['spl','inn']; [ab,ank]=SPL[typ(d)][h?'hin':'rueck'].find(x=>x[0]>=s.spl[1]); }
-      let spaeter=''; if(erst&&heut&&!auto()&&zuMin(ab)<n.min&&n.min<zuMin(ab)+90){ const x=s.bus?bus(von,nach,uhr(n.min),d):null, y=s.spl?SPL[typ(d)].hin.find(q=>zuMin(q[0])>=n.min):null, q=x?x[von]:y?.[0]; spaeter=q&&zuMin(q)<840?`</div></li><li><time>${q}</time><div><b>Bus verpasst?</b> Das ist der nächste. Verschieb den Rest und achte auf den letzten Bus zurück.`:'</div></li><li><time></time><div>Heute wird es dafür zu spät. Such dir unter Raus etwas ohne Fahrt.'; } erst=0;
-      an=ank; const dau=s.spl?25:zuMin(ank)-zuMin(ab);
-      return auto()?li(ab,`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`,'bus'):li(ab,`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.spl?', einmal umsteigen':''}${spaeter}`,'bus'); }
+  const D=dz(d); let an='06:00',erst=1; const n=jetzt(),heut=d==n.tag,li=(z,t,k='')=>`<li${heut&&z&&zuMin(z)<n.min?' class="rum"':''}><time>${z}</time><div class="${k}">${t}</div></li>`;
+  return '<ol class="ablauf">'+schritte(id,d).map(s=>{
+    if(s.bus||s.ziel){ let ab,ank,von,nach;
+      if(s.bus){ [von,nach]=s.bus; const b=bus(von,nach,s.bus[2]>an?s.bus[2]:an,D); if(!b) return li('',`Kein Bus mehr von ${ORT[von]} nach ${ORT[nach]}. Schau im SBB-Fahrplan.`); ab=b[von]; ank=b[nach]; }
+      else { const [o,h]=s.ziel[0].split('_'); [von,nach]=h=='hin'?['inn',o]:[o,'inn']; const v=ziel(s.ziel[0],s.ziel[1]>an?s.ziel[1]:an,D); if(!v) return li('',`Kein Bus mehr von ${ORT[von]} nach ${ORT[nach]}. Schau im SBB-Fahrplan.`); [ab,ank]=v; }
+      let spaeter=''; if(erst&&heut&&!auto()&&zuMin(ab)<n.min&&n.min<zuMin(ab)+90){ const x=s.bus?bus(von,nach,uhr(n.min),d):null, y=s.ziel?ziel(s.ziel[0],uhr(n.min),d):null, q=x?x[von]:y?.[0]; spaeter=q&&zuMin(q)<840?`</div></li><li><time>${q}</time><div><b>Bus verpasst?</b> Das ist der nächste. Verschieb den Rest und achte auf den letzten Bus zurück.`:'</div></li><li><time></time><div>Heute wird es dafür zu spät. Such dir unter Raus etwas ohne Fahrt.'; } erst=0;
+      an=ank; const dau=s.ziel?{mat:35,suf:20,hin:35,spl:25}[s.ziel[0].slice(0,3)]:zuMin(ank)-zuMin(ab), dazu=s.dazu&&!auto()?`<br><span class="leise">${s.dazu}</span>`:'';
+      if(auto()) an=uhr(zuMin(ab)+dau);
+      return auto()?li(ab,`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`,'bus'):li(ab,`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.ziel?', einmal umsteigen':''}${dazu}${spaeter}`,'bus'); }
     const z=s[0][0]=='+'?uhr(zuMin(an)+ +s[0].slice(1)):s[0]; if(z>an) an=z; return li(z,s[1]); }).join('')+'</ol>';
 }
 
@@ -101,9 +126,12 @@ function profil(d){
   return `<header class="kopf" style="--kt:${kt}"><svg class="tal" viewBox="0 0 390 372" role="img" aria-label="Höhenprofil des Tals von Andeer über Innerferrera bis Juppa mit den Temperaturen des Tages">
    <defs><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H[0]}"/><stop offset=".62" stop-color="${H[1]}"/></linearGradient></defs>
    <rect width="390" height="372" fill="url(#hi)"/>${st}<path d="${pf(GEL.ost)}" fill="${H[2]}"/><path d="${pf(GEL.west,-260)}" fill="${H[3]}"/>${fl}<path d="${pf(GEL.tal)}" fill="${H[4]}"/><rect y="329" width="390" height="43" fill="${H[4]}"/>${sl}${lab('and','start')}${lab('inn','middle')}${lab('jup','end')}${b}</svg>
-   <div class="wort"><h1>${nacht?(nw?nw.snow>=.5?'Es schneit in der Nacht':nw.cloud<40?'Klare Nacht':'Stille Nacht im Tal':'Nacht im Tal'):WORT[l]}</h1><p>${nacht?(nw&&nw.cloud<40?'Geh kurz vor die Tür und schau nach oben.':'Für heute ist alles getan.'):satz}</p></div></header>`;
+   <div class="wort"><h1>${nacht&&n.min>240&&n.min<440?'Vor Sonnenaufgang':nacht?(nw?nw.snow>=.5?'Es schneit in der Nacht':nw.cloud<40?'Klare Nacht':'Stille Nacht im Tal':'Nacht im Tal'):WORT[l]}</h1><p>${nacht&&n.min>240&&n.min<440?(z=>z?`${weg(vorschlag(d))?.name||'Dein Tag'} beginnt um ${z}.`:'Der Tag hat noch Zeit.')(start(vorschlag(d),d)):nacht?(nw&&nw.cloud<40?'Geh kurz vor die Tür und schau nach oben.':'Für heute ist alles getan.'):satz}</p></div></header>`;
 }
 function abend(d){ const id=vorschlag(d);
+  const e=weg(id)?.ess, r=TAGE.slice(1,4).includes(d);
+  if(r&&e=='and'&&!auto()) return ['Abendessen schon in Andeer',`Die Beiz der Post kocht dort durchgehend von 11 bis 21 Uhr. ${d=='2026-12-30'?'Die Alpenrose schliesst heute um 18 Uhr.':'Die Alpenrose hat heute Ruhetag.'}`];
+  if(r&&e=='spl') return ['Warm essen in Splügen',`${d=='2026-12-30'?'Die Alpenrose schliesst heute um 18 Uhr, kurz nach deiner Rückkehr.':'Die Alpenrose hat heute Ruhetag.'} Iss am Nachmittag in Splügen, bevor du fährst.`];
   if(d=='2026-12-30'&&(id=='bad'||id=='tanatz')) return ['Warm essen unterwegs','Die Alpenrose schliesst heute um 18 Uhr, kurz nach deiner Rückkehr. '+(id=='bad'?'Darum isst du schon in Andeer.':'Iss darum in Splügen, bevor du fährst.')];
   return ABEND[d]; }
 const vorschlag=d=>d==TAGE[0]?'anreise':d==TAGE[6]?'abreise':verteile()[d];
@@ -113,27 +141,38 @@ const tage=()=>`<div class="tage" role="group" aria-label="Reisetag">${TAGE.map(
 const tel=(k,t)=>`<a class="knopf" href="tel:${TEL[k]}">${t}</a>`;
 const schild=(a,d,cls='')=>`<button class="schild ${cls}" data-weg="${a.id}"><b>${a.name}</b><span>${a.zeit}</span></button>`;
 function mond(d){const t=(Date.parse(d+'T20:00Z')-Date.parse('2000-01-06T18:14Z'))/864e5/29.530588%1;return {p:R((1-Math.cos(2*Math.PI*t))*50),ab:t>.5}}
+const schlaf=(id,d)=>PLAN[id+'So']&&typ(dz(d))=='wk'?`<div class="wahl"><button data-spaet="0" aria-pressed="${!LS.get('spaet',false)}">Früh los</button><button data-spaet="1" aria-pressed="${LS.get('spaet',false)}">Ausschlafen</button></div>`:'';
+function wecker(d){ const m=nah(d,1); if(!m||m==TAGE[6]) return ''; const z=start(vorschlag(m),m); return z&&z<'08:00'?`<h3>Morgen früh raus</h3><p>${weg(vorschlag(m)).name}: ${auto()?'Abfahrt':'Bus'} um ${z}. Frag heute nach einem Frühstück zum Mitnehmen.</p>`:''; }
 function heute(){
   const d=S.tag,id=vorschlag(d),a=weg(id),n=jetzt(),ab=abend(d),u=UEBUNG[ABENDUEBUNG[d]],sun=W?.o?.inn?.d,i=sun?sun.time.indexOf(d):-1;
   const off=LS.get('vorher',{}),rest=VORHER.filter(v=>!off[v[0]]).length, bis=Math.round((Date.parse(TAGE[0])-Date.parse(n.tag))/864e5);
   let o=profil(d)+tage()+'<div class="rand">';
   if(kommt()) o+=`<h2>Noch ${bis==1?'einmal':bis+' Mal'} schlafen</h2><p>${rest?`${rest} Dinge lohnen sich vor der Abreise. Am wichtigsten ist der Anruf wegen der Abendessen.`:'Alles erledigt. Du kannst loslassen.'}</p><button class="knopf voll" data-vorher>Vorbereitung ansehen</button>`;
   if(L?.stufe>=4) o+=`<div class="hinweis"><b>Lawinenstufe ${L.stufe} im Avers</b><p>Bleib im Dorf oder in Andeer. Frag die Alpenrose, ob die Strasse offen ist.</p></div>`;
-  if(a){ o+=`<h2>${lang(d)}</h2>${schild(a)}<p>${a.kurz}</p><p class="leise">${warum(a,d)}</p>${a.achtung?`<p><b>${a.achtung}</b></p>`:''}${ablauf(id,d)}<div><button class="knopf" data-anders>Etwas anderes vorschlagen</button><button class="knopf" data-weg="${id}">Weg und Hinweise</button></div>`; }
+  if(a){ o+=`<h2>${lang(d)}</h2>${schild(a)}<p>${a.kurz}</p><p class="leise">${warum(a,d)}</p>${a.achtung?`<p><b>${a.achtung}</b></p>`:''}${a.frei||lstufe(a)>=4?ampel(a,d):''}${ablauf(id,d)}${a.lang||a.frei?`<p class="leise">${reserve(id,d)}</p>`:''}${schlaf(id,d)}<div><button class="knopf" data-anders>Etwas anderes vorschlagen</button><button class="knopf" data-weg="${id}">Weg und Hinweise</button></div>`; }
   else o+=`<h2>${lang(d)}</h2><h3>${id=='anreise'?'Ankommen, sonst nichts':'Langsam wieder hinunter'}</h3>${ablauf(id,d)}${id=='anreise'&&!auto()?`<p class="leise">Von Chur fährst du über Thusis nach Innerferrera, zum Beispiel 12:08 ab, 13:15 an. Der letzte normale Kurs kommt um 19:33 Uhr an.</p>`:''}`;
-  o+=`</div><section class="abend"><h3>${ab[0]}</h3><p>${ab[1]}</p>${d!=TAGE[6]?tel('alp','Alpenrose anrufen'):''}<h3 style="margin-top:22px">${u[0]}</h3><p>${d==TAGE[1]||d==TAGE[3]?himmel(d):''}${u[2]}</p><button class="knopf" data-ueb="${ABENDUEBUNG[d]}">${u[1]} Minuten starten</button></section><div class="rand">`;
+  o+=`</div><section class="abend"><h3>${ab[0]}</h3><p>${ab[1]}</p>${d!=TAGE[6]?tel('alp','Alpenrose anrufen'):''}${wecker(d).replace('<h3>','<h3 style="margin-top:22px">')}<h3 style="margin-top:22px">${u[0]}</h3><p>${d==TAGE[1]||d==TAGE[3]?himmel(d):''}${u[2]}</p><button class="knopf" data-ueb="${ABENDUEBUNG[d]}">${u[1]} Minuten starten</button></section><div class="rand">`;
   o+=`<h2>Gerade in Juppa</h2>${cam(CAMS[2])}<p class="klein leise">${i>=0?`Sonnenaufgang ${sun.sunrise[i].slice(11)}, Untergang ${sun.sunset[i].slice(11)} Uhr. Hinter den Bergen wird es früher dunkel. `:''}${W?`Wetter von Open-Meteo, Stand ${stand(W.stand)}.`:'Noch kein Wetter geladen.'}${fehler.w?' Gerade keine Verbindung.':''}</p>`;
   return o+'</div>';
 }
 function himmel(d){const w=tagw('inn',d,20,23),m=mond(d);return w?(w.cloud<40?'Heute Nacht wird es klar. ':w.cloud<75?'Der Himmel reisst heute vielleicht auf. ':'Heute verdecken wohl Wolken die Sterne. Die Dunkelheit gibt es trotzdem. ')+`Der Mond ist zu ${m.p} % beleuchtet und geht erst spät auf. `:''}
 const cam=c=>`<figure><img class="cam" loading="lazy" referrerpolicy="no-referrer" src="${c[1]}?t=${Date.now()/3e5|0}" alt="Webcam ${c[0]}" onerror="this.parentNode.innerHTML='<p class=leise>Kamera «${c[0]}» antwortet gerade nicht.</p>'"><figcaption>${c[0]}</figcaption></figure>`;
-const FI={alle:['Alles',()=>1],schnee:['Im Schnee',a=>a.art!='drin'],kurz:['Unter einer Stunde',a=>/^(45|40) min/.test(a.zeit)],drin:['Bei schlechtem Wetter',a=>a.art=='drin'],tuer:['Ohne Fahrt',a=>a.ort=='inn']};
+const GR={tag:'Tagestouren',morgen:'Sonnenaufgang und Abendlicht',schnee:'Schneeschuhe und Eis',halb:'Halber Tag',drin:'Bei schlechtem Wetter'};
+const FI={alle:['Alles'],tag:['Tagestouren'],morgen:['Sonnenaufgang'],schnee:['Schneeschuhe'],halb:['Halber Tag'],drin:['Schlechtes Wetter'],tuer:['Ohne Fahrt']};
+const karteW=a=>`<article class="weg">${schild(a,S.tag,a.art=='drin'?'ruhig':a.frei?'frei':'')}<p>${a.kurz}</p><p class="marke">${[a.wo||ORT[a.ort],a.km&&a.km.toString().replace('.',',')+' km',a.hm&&a.hm+' m hinauf',a.nr&&'Weg '+a.nr,a.frei&&'nicht signalisiert'].filter(Boolean).join(', ')}</p></article>`;
+function licht(){
+  const d=S.tag,so=typ(d)=='so'&&!auto();
+  return `<p>Die Berge ringsum leuchten schon ab etwa 8 Uhr. Die Zeiten hier sagen, wann die Sonne dich selbst trifft.</p>${LICHT.map(l=>{const w=tagw(l.wx,d,l.von,l.von+2),c=w?.cloud;return `<article class="licht"><time>${l.zeit}</time><div><h3>${l.name}</h3><p>${so?l.so:auto()?l.wk.replace(/Bus 07:03, erste/,'Erste').replace(/^Bus 07:03\. /,'').replace(/Bus 07:20 ab Innerferrera, dann/,'Ab Pürt').replace(/ Bus 17:40 ab Mathon\./,''):l.wk}</p><p class="leise">${c==null?'Noch keine Prognose.':(c<35?'Die Chancen stehen gut':c<70?'Halb Wolken, halb Himmel':'Eher bedeckt')+`, ${R(c)} % Wolken, gefühlt ${T(w.feel)}`}</p>${l.weg?`<button class="knopf" data-weg="${l.weg}">Weg ansehen</button>`:''}</div></article>`}).join('')}<p class="klein leise">Berechnet aus zwei Höhenmodellen für Ende Dezember, auf etwa 5 bis 10 Minuten genau. Bäume und Häuser sind nicht dabei.</p>`;
+}
 function raus(){
-  const l=WEGE.filter(FI[S.filter][1]).map(a=>[a,punkte(a,S.tag)]).sort((x,y)=>y[1]-x[1]);
+  const sort=f=>WEGE.filter(f).map(a=>[a,punkte(a,S.tag)-(a.frei&&lstufe(a)>=3?9:0)]).sort((x,y)=>y[1]-x[1]).map(x=>karteW(x[0])).join(''), g=k=>k=='morgen'?licht():sort(a=>a.g==k);
+  const l=S.filter=='tuer'?sort(a=>a.ort=='inn'):S.filter=='alle'?Object.entries(GR).map(([k,v])=>`<h2>${v}</h2>${g(k)}`).join(''):g(S.filter);
   return `<div class="seite"><h1>Raus in den Schnee</h1><p>Alles ohne Ski, Langlauf und Schlittschuhe. Oben steht, was am ${WTL[wtag(S.tag)]} am besten zum Wetter passt.</p></div>${tage()}<div class="rand"><div class="wahl">${Object.entries(FI).map(([k,v])=>`<button data-fi="${k}" aria-pressed="${k==S.filter}">${v[0]}</button>`).join('')}</div>
-  ${l.map(([a],i)=>`<article class="weg">${schild(a,S.tag,a.art=='drin'?'ruhig':'')}<p>${a.kurz}</p><p class="marke">${[a.wo||ORT[a.ort],a.km&&a.km.toString().replace('.',',')+' km',a.hm&&a.hm+' m hinauf',a.nr&&'Weg '+a.nr].filter(Boolean).join(', ')}</p></article>`).join('')}
+  ${l}
+  <h2>Ausrüstung holen</h2>${VERLEIH.map(v=>`<div class="ess"><h3>${v[0]}</h3><p>${v[2]}</p>${tel(v[1],'Anrufen')}</div>`).join('')}
+  <h2>Sind die Wege offen?</h2><p>Splügen meldet jeden Morgen ab 8 Uhr, welche Winterwege, Trails und Schlittelbahnen offen sind.</p><a class="knopf" href="https://www.spluegen.ch/bergbahnen/status/" target="_blank" rel="noopener">Bericht Splügen</a><a class="knopf" href="https://viamala.ch/informieren/aktuelles/wintersportberichte/avers.html" target="_blank" rel="noopener">Bericht Avers</a><a class="knopf" href="https://viamala.ch/informieren/aktuelles/wintersportberichte/schams.html" target="_blank" rel="noopener">Bericht Schams</a>
   <h2>Im Winter geschlossen</h2><ul class="punkte">${ZU.map(z=>`<li>${z}</li>`).join('')}</ul>
-  <h2>Sicher unterwegs</h2><p>Bleib auf signalisierten Winterwegen. Die Lawinenstufe steht unter Live. Sag im Haus, wohin du gehst.</p><a class="knopf voll" href="tel:1414">Rega 1414</a><a class="knopf" href="tel:112">Notruf 112</a><p class="klein leise">Rega ist die Luftrettung in der Schweiz. Ohne Schweizer Netz: +41 333 333 333.</p></div>`;
+  <h2>Sicher unterwegs</h2><p>Sag im Haus, wohin du gehst und wann du zurück bist. Um 16:45 Uhr wird es dunkel.</p><a class="knopf voll" href="tel:1414">Rega 1414</a><a class="knopf" href="tel:112">Notruf 112</a><p class="klein leise">Rega ist die Luftrettung in der Schweiz. Ohne Schweizer Netz: +41 333 333 333.</p></div>`;
 }
 function offen(e,d){ if(e.extra?.[d]) return ['offen','ab 19 Uhr']; if(e.auf=='tag') return ['offen','offen']; if(e.auf=='?') return ['','erfragen']; const x=e.auf[wtag(d)]; if(!x) return ['zu','Ruhetag']; if(x=='?') return ['','erfragen']; const z=v=>String(v).replace('.5','.30'); return ['offen',`${z(x[0])} bis ${z(x[1])} Uhr`]; }
 function essen(){
@@ -166,12 +205,12 @@ function live(){
   ${z('Tiefst',w=>T(w.tmin))}${z('Höchst',w=>T(w.tmax))}${z('Gefühlt',w=>T(w.feel))}${z('Neuschnee',w=>w.snow24<.5?'keiner':R(w.snow24)+' cm')}${z('Regen',w=>w.rain<.5?'keiner':R(w.rain)+' mm')}${z('Böen',w=>R(w.gust)+' km/h')}${z('Wolken',w=>R(w.cloud)+' %')}
   <div>Sonne über Grat</div>${['inn','jup','and'].map(o=>`<div>${uhr(fenster(o)[0])}<br>${uhr(fenster(o)[1])}</div>`).join('')}</div>
   <p class="klein leise">«Gefühlt», Böen und Wolken gelten für 9 bis 16 Uhr. Die Sonnenzeiten sind aus dem Geländemodell von swisstopo berechnet, rund 15 Minuten genau, ohne Bäume und Häuser.</p>
-  <h2>Stunde für Stunde</h2><div class="wahl" style="margin-top:0">${[['inn','Dorf'],['juf','Juppa'],['and','Andeer'],['tan','Tanatzhöhi']].map(([k,v])=>`<button data-ww="${k}" aria-pressed="${k==(S.ww||'inn')}">${v}</button>`).join('')}</div><div class="stunden" tabindex="0" aria-label="Stundenwerte">${st||'Keine Daten'}</div><p class="klein leise">Unterste Zahl: Böen in km/h.</p>
-  <h2>Lawinen im Avers</h2>${L?`<h3>Stufe ${L.stufe||'?'} von 5${L.stufe?', '+LW[L.stufe]:''}</h3><p class="leise">Gilt bis ${new Date(L.bis).toLocaleString('de-CH',{weekday:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Zurich'})} Uhr${new Date(L.bis)<Date.now()?'. Abgelaufen, bitte neu laden':''}.</p><p>${L.stufe>=3?'Neben den gespurten Wegen hast du nichts verloren. Auch von flachem Gelände aus kannst du Lawinen am Hang auslösen.':'Signalisierte Winterwege sind der richtige Ort. Abseits davon brauchst du Wissen und Ausrüstung.'}</p>${L.probleme.filter(p=>p.k).slice(0,2).map(p=>`<details><summary>${({persistent_weak_layers:'Altschnee',wind_slab:'Triebschnee',new_snow:'Neuschnee',wet_snow:'Nassschnee',gliding_snow:'Gleitschnee'})[p.t]||'Einschätzung'}${p.h?` über ${esc(p.h)} m`:''}: was das SLF schreibt</summary><p>${esc(p.k.replace(/<[^>]*>/g,' '))}</p></details>`).join('')}`:'<p>Noch kein Bulletin geladen.</p>'}<a class="knopf" href="https://whiterisk.ch/de/conditions" target="_blank" rel="noopener">Ganzes Bulletin beim SLF</a>
+  <h2>Stunde für Stunde</h2><div class="wahl" style="margin-top:0">${[['inn','Dorf'],['juf','Juppa'],['and','Andeer'],['tan','Tanatzhöhi'],['mat','Libi-See'],['rhw','Splügen']].map(([k,v])=>`<button data-ww="${k}" aria-pressed="${k==(S.ww||'inn')}">${v}</button>`).join('')}</div><div class="stunden" tabindex="0" aria-label="Stundenwerte">${st||'Keine Daten'}</div><p class="klein leise">Unterste Zahl: Böen in km/h.</p>
+  <h2>Lawinen im Avers</h2>${L?`${L.reg?`<p>Im Schams gilt Stufe ${L.reg.sch||'?'}, im Rheinwald Stufe ${L.reg.rh||'?'}.</p>`:''}<h3>Stufe ${L.stufe||'?'} von 5${L.stufe?', '+LW[L.stufe]:''}</h3><p class="leise">Gilt bis ${new Date(L.bis).toLocaleString('de-CH',{weekday:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Zurich'})} Uhr${new Date(L.bis)<Date.now()?'. Abgelaufen, bitte neu laden':''}.</p><p>${L.stufe>=3?'Neben den gespurten Wegen hast du nichts verloren. Auch von flachem Gelände aus kannst du Lawinen am Hang auslösen.':'Signalisierte Winterwege sind der richtige Ort. Abseits davon brauchst du Wissen und Ausrüstung.'}</p>${L.probleme.filter(p=>p.k).slice(0,2).map(p=>`<details><summary>${({persistent_weak_layers:'Altschnee',wind_slab:'Triebschnee',new_snow:'Neuschnee',wet_snow:'Nassschnee',gliding_snow:'Gleitschnee'})[p.t]||'Einschätzung'}${p.h?` über ${esc(p.h)} m`:''}: was das SLF schreibt</summary><p>${esc(p.k.replace(/<[^>]*>/g,' '))}</p></details>`).join('')}`:'<p>Noch kein Bulletin geladen.</p>'}<a class="knopf" href="https://whiterisk.ch/de/conditions" target="_blank" rel="noopener">Ganzes Bulletin beim SLF</a>
   <h2>Nächste Postautos</h2><div class="wahl" style="margin-top:0">${['inn','jup','juf','and'].map(k=>`<button data-halt="${k}" aria-pressed="${k==S.halt}">${ORT[k]}</button>`).join('')}</div><div id="tafel">${taf[S.halt]||'<p class="leise">Lade Abfahrten.</p>'}</div>
   <p class="klein leise">Mit dem Via Mia Pass fährst du gratis. Nach etwa 20 Uhr kommt nur noch der Rufbus, den du vorher anmeldest.</p><a class="knopf" href="https://www.sbb.ch/de" target="_blank" rel="noopener">SBB-Fahrplan</a>
   <div class="wahl"><button data-auto="0" aria-pressed="${!auto()}">Ich nehme das Postauto</button><button data-auto="1" aria-pressed="${auto()}">Ich habe ein Auto</button></div>
-  <h2>Sind die Wege gespurt?</h2><p>Viamala Tourismus meldet offene Winterwege, Schlittelbahn und Lifte. Der Bericht lässt sich nur dort ansehen.</p><a class="knopf voll" href="https://viamala.ch/informieren/aktuelles/wintersportberichte/avers.html" target="_blank" rel="noopener">Bericht Avers</a><a class="knopf" href="https://viamala.ch/informieren/aktuelles/wintersportberichte/spluegen-rheinwald.html" target="_blank" rel="noopener">Bericht Splügen</a>
+  <h2>Sind die Wege gespurt?</h2><p>Viamala Tourismus meldet offene Winterwege, Schlittelbahn und Lifte. Der Bericht lässt sich nur dort ansehen.</p><a class="knopf voll" href="https://viamala.ch/informieren/aktuelles/wintersportberichte/avers.html" target="_blank" rel="noopener">Bericht Avers</a><a class="knopf" href="https://www.spluegen.ch/bergbahnen/status/" target="_blank" rel="noopener">Bericht Splügen</a>
   <h2>Webcams</h2>${CAMS.map(cam).join('')}<button class="knopf" data-vorher>Vorbereitung und Packliste</button></div>`;
 }
 async function tafel(){
@@ -186,20 +225,33 @@ async function tafel(){
 /* ---------- Detailblatt ---------- */
 function karte(pts){
   const z0=(lat,lon,z)=>{const n=256*2**z,s=Math.sin(lat*Math.PI/180);return [(lon+180)/360*n,(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]};
-  const B=Math.min(innerWidth,620),H=270; let z=16,P; for(;z>11;z--){P=pts.map(p=>z0(p[0],p[1],z));const x=P.map(p=>p[0]),y=P.map(p=>p[1]);if(Math.max(...x)-Math.min(...x)<B-50&&Math.max(...y)-Math.min(...y)<H-50)break}
-  const x=P.map(p=>p[0]),y=P.map(p=>p[1]),ox=(Math.max(...x)+Math.min(...x))/2-B/2,oy=(Math.max(...y)+Math.min(...y))/2-H/2;let t='';
-  for(let i=Math.floor(ox/256);i*256<ox+B;i++)for(let j=Math.floor(oy/256);j*256<oy+H;j++)t+=`<img alt="" src="https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe-winter/default/current/3857/${z}/${i}/${j}.jpeg" style="left:${i*256-ox}px;top:${j*256-oy}px">`;
-  K2={z0,z,ox,oy}; const l=P.map(p=>`${(p[0]-ox).toFixed(1)},${(p[1]-oy).toFixed(1)}`).join(' '),[sx,sy]=l.split(' ')[0].split(',');
-  return `<div class="karte" role="img" aria-label="Karte mit dem Verlauf des Wegs">${t}<svg><polyline points="${l}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><polyline points="${l}" fill="none" stroke="#c4165f" stroke-width="4" stroke-linejoin="round"/><circle cx="${sx}" cy="${sy}" r="7" fill="#fff" stroke="#142a2d" stroke-width="3"/><circle id="ich" r="8" cx="-50" fill="#1f6fd0" stroke="#fff" stroke-width="3"/></svg><small>© swisstopo</small></div><button class="knopf" data-ort>Meinen Standort zeigen</button><p class="klein leise" id="ortmsg" role="status"></p>`;
+  const B=Math.min(innerWidth,620),H=270; let z=16,P; for(;;z--){P=pts.map(p=>z0(p[0],p[1],z));const x=P.map(p=>p[0]),y=P.map(p=>p[1]);if(Math.max(...x)-Math.min(...x)<B-50&&Math.max(...y)-Math.min(...y)<H-50||z<=10)break}
+  const x=P.map(p=>p[0]),y=P.map(p=>p[1]),ox=(Math.max(...x)+Math.min(...x))/2-B/2,oy=(Math.max(...y)+Math.min(...y))/2-H/2;const kach=(e,x)=>{let t='';for(let i=Math.floor(ox/128);i*128<ox+B;i++)for(let j=Math.floor(oy/128);j*128<oy+H;j++)t+=`<img alt="" src="https://wmts.geo.admin.ch/1.0.0/${e}/default/current/3857/${z+1}/${i}/${j}.${x}" style="left:${i*128-ox}px;top:${j*128-oy}px">`;return t};
+  K2={z0,z,ox,oy,kach}; const l=P.map(p=>`${(p[0]-ox).toFixed(1)},${(p[1]-oy).toFixed(1)}`).join(' '),[sx,sy]=l.split(' ')[0].split(',');
+  return `<div class="karte" role="img" aria-label="Karte mit dem Verlauf des Wegs">${kach('ch.swisstopo.pixelkarte-farbe-winter','jpeg')}<div class="lage" id="lage"></div><svg><polyline points="${l}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><polyline points="${l}" fill="none" stroke="#c4165f" stroke-width="4" stroke-linejoin="round"/><circle cx="${sx}" cy="${sy}" r="7" fill="#fff" stroke="#142a2d" stroke-width="3"/><circle id="ich" r="8" cx="-50" fill="#1f6fd0" stroke="#fff" stroke-width="3"/></svg><small>© swisstopo, BAFU</small></div><div class="wahl" style="margin:0 0 4px"><button data-lage="hang" aria-pressed="false">Hänge über 30°</button><button data-lage="wild" aria-pressed="false">Wildruhezonen</button></div><button class="knopf" data-ort>Meinen Standort zeigen</button><p class="klein leise" id="ortmsg" role="status"></p>`;
 }
 let K2;
+const EB={hang:'ch.swisstopo.hangneigung-ueber_30',wild:'ch.bafu.wrz-wildruhezonen_portal'};
+function lagen(){ $('#lage').innerHTML=[...document.querySelectorAll('[data-lage][aria-pressed=true]')].map(b=>K2.kach(EB[b.dataset.lage],'png')).join(''); }
+/* Höhenprofil mit Sonne zur gewählten Uhrzeit */
+const inSonne=(q,t)=>{for(let i=2;i<q.length;i+=2)if(t>=q[i]&&t<=q[i+1])return 1;return 0};
+function profilW(id){ const p=TOUR[id].p,h=p.map(q=>q[1]),lo=Math.min(...h),hi=Math.max(...h);
+  return `<h2>Wo scheint die Sonne?</h2><svg class="prof" id="prof" data-id="${id}" viewBox="0 0 350 118" role="img" aria-label="Höhenprofil von ${lo} bis ${hi} Metern"></svg><label class="schieb"><span id="proft"></span><input type="range" id="profz" min="480" max="970" step="10" value="630" aria-label="Uhrzeit"></label><p class="klein leise">Gelb liegt um diese Zeit in der Sonne, falls keine Wolken da sind. Berechnet für Ende Dezember.</p>`; }
+function profilMal(){ const s=$('#prof'); if(!s) return; const p=TOUR[s.dataset.id].p,t=+$('#profz').value,h=p.map(q=>q[1]),lo=Math.min(...h),hi=Math.max(...h),km=p.at(-1)[0],sp=Math.max(hi-lo,150),X=q=>4+q[0]/km*342,Y=q=>92-(q[1]-lo)/sp*66; let sn='',n=0;
+  p.slice(1).forEach((q,i)=>{const v=p[i],on=inSonne(v,t)&&inSonne(q,t); if(on) n+=q[0]-v[0]; sn+=`<path d="M${X(v).toFixed(1)} ${Y(v).toFixed(1)}L${X(q).toFixed(1)} ${Y(q).toFixed(1)}" stroke="${on?'#f2b632':'var(--leise)'}" stroke-width="${on?6:3}" stroke-linecap="round"/>`});
+  s.innerHTML=`<path d="M4 96 ${p.map(q=>`L${X(q).toFixed(1)} ${Y(q).toFixed(1)}`).join(' ')} L346 96Z" fill="var(--stein)" opacity=".55"/>${sn}<text x="4" y="13">${hi} m</text><text x="4" y="112">0 km, tiefster Punkt ${lo} m</text><text x="346" y="112" text-anchor="end">${km.toFixed(1).replace('.',',')} km</text>`;
+  $('#proft').textContent=`Um ${uhr(t)} Uhr: ${R(n/km*100)} % des Wegs in der Sonne`; }
+function gpx(id){ const a=weg(id),x=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Bergruhe" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(a.name)}</name><trkseg>${TOUR[id].w.map(q=>`<trkpt lat="${q[0]}" lon="${q[1]}"/>`).join('')}</trkseg></trk></gpx>`,f=new File([x],id+'.gpx',{type:'application/gpx+xml'});
+  const lad=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5e3)};
+  if(navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches) navigator.share({files:[f],title:a.name}).catch(e=>e.name!='AbortError'&&lad()); else lad(); }
 function zeig(h){const b=$('#blatt');b.innerHTML=`<div class="in"><button class="zuk" data-zu aria-label="Schliessen">×</button>${h}</div>`;if(!b.open)b.showModal();b.scrollTop=0}
 function wegblatt(id){
   const a=weg(id),d=S.tag,f=a.sonne&&fenster(a.sonne),w=tagw(a.wx,d);
-  zeig(`<h1>${a.name}</h1><p class="leise">${[a.zeit,a.km&&a.km.toString().replace('.',',')+' km',a.hm&&a.hm+' m hinauf',a.nr&&'Weg '+a.nr].filter(Boolean).join(', ')}</p><p>${a.text}</p>${a.gpx?karte(GPX[a.gpx]):''}
-  <h2>Am ${WTL[wtag(d)]}</h2><p>${w?warum(a,d):'Noch keine Wetterdaten für diesen Tag.'}</p>${f?`<p>Über dem Grat steht die Sonne in ${ORT[a.sonne]} etwa von ${uhr(f[0])} bis ${uhr(f[1])} Uhr.</p>`:''}${PLAN[id]?ablauf(id,d):''}
+  zeig(`<h1>${a.name}</h1><p class="leise">${[a.zeit,a.km&&a.km.toString().replace('.',',')+' km',a.hm&&a.hm+' m hinauf',a.nr&&'Weg '+a.nr].filter(Boolean).join(', ')}</p><p>${a.text}</p>${ampel(a,d)}${a.gpx?karte(TOUR[a.gpx]?.w||GPX[a.gpx]):''}${TOUR[id]?`<button class="knopf" data-gpx="${id}">Spur als GPX</button>`:''}
+  <h2>Am ${WTL[wtag(d)]}</h2><p>${w?warum(a,d):'Noch keine Wetterdaten für diesen Tag.'}</p>${f?`<p>Über dem Grat steht die Sonne in ${ORT[a.sonne]} etwa von ${uhr(f[0])} bis ${uhr(f[1])} Uhr.</p>`:''}${PLAN[id]?ablauf(id,d)+`<p class="leise">${reserve(id,d)}</p>`+schlaf(id,d):''}${TOUR[id]?profilW(id):''}${a.mit?`<h2>Mitnehmen</h2><ul class="punkte">${a.mit.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   <h2>Gut zu wissen</h2><ul class="punkte">${a.wissen.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <button class="knopf voll" data-ueb="${a.ruhe}">Übung: ${UEBUNG[a.ruhe][0]}</button>${a.tel?tel(a.tel[1],a.tel[0]+' anrufen'):''}${a.link?`<a class="knopf" href="${a.link[1]}" target="_blank" rel="noopener">${a.link[0]}</a>`:''}${a.haupt&&TAGE.indexOf(d)%6?`<button class="knopf" data-pin="${id}">Für ${WTL[wtag(d)]} einplanen</button>`:''}`);
+  <button class="knopf voll" data-ueb="${a.ruhe}">Übung: ${UEBUNG[a.ruhe][0]}</button>${a.tel?tel(a.tel[1],a.tel[0]+' anrufen'):''}${a.link?`<a class="knopf" href="${a.link[1]}" target="_blank" rel="noopener">${a.link[0]}</a>`:''}${(a.haupt||PLAN[id])&&TAGE.indexOf(d)%6?`<button class="knopf" data-pin="${id}">Für ${WTL[wtag(d)]} einplanen</button>`:''}`);
+  S.blatt=id; if(a.frei){document.querySelector('[data-lage=hang]')?.setAttribute('aria-pressed','true');lagen()} profilMal();
 }
 function vorher(){const o=LS.get('vorher',{});zeig(`<h1>Vor der Abreise</h1><p class="leise">Danach darf das Handy in der Tasche bleiben.</p>${VORHER.map(v=>`<label class="check"><input type="checkbox" data-ck="${v[0]}" ${o[v[0]]?'checked':''}><span><b>${v[1]}</b><br><span class="leise">${v[2]}</span></span></label>${v[3]?tel(v[3],'Anrufen'):''}${v[4]?`<a class="knopf" href="${v[4][1]}" target="_blank" rel="noopener">${v[4][0]}</a>`:''}`).join('')}
   <h2>Das steckt im Via Mia Pass</h2><p>Ab der ersten Nacht fährst du Bus und Bahn in der Region gratis. Ab zwei Nächten kommt je einmal dazu:</p><ul class="punkte"><li>zwei Stunden Mineralbad Andeer</li><li>Gondel zur Tanatzhöhi und zurück</li><li>Museum Rheinwald in Splügen</li><li>ein Film im Kino Rätia in Thusis</li></ul>`)}
@@ -235,6 +287,8 @@ document.addEventListener('click',e=>{
   else if('vorher' in x) vorher(); else if(x.ueb) atmen(UEBUNG[x.ueb][1],UEBUNG[x.ueb]); else if(x.atem) atmen(+x.atem); else if('ende' in x) atemEnde();
   else if(x.klang){klang(x.klang);mal()} else if(x.halt){S.halt=x.halt;mal()} else if(x.ww){S.ww=x.ww;mal()} else if(x.auto){LS.set('auto',x.auto=='1');mal()}
   else if('neu' in x){b.textContent='Lade';Promise.all([wetter(),lawine()]).then(()=>mal())}
+  else if(x.gpx) gpx(x.gpx); else if(x.lage){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');lagen()}
+  else if(x.spaet){LS.set('spaet',x.spaet=='1');$('#blatt').open?wegblatt(S.blatt):mal()}
   else if(x.pin){setz(S.tag,x.pin);$('#blatt').close();S.tab='heute';mal(1)}
   else if('anders' in x){const H=WEGE.filter(w=>w.haupt).map(w=>[w.id,punkte(w,S.tag)]).sort((p,q)=>q[1]-p[1]).map(p=>p[0]),c=vorschlag(S.tag);setz(S.tag,H[(H.indexOf(c)+1)%H.length]);mal()}
   else if('teilen' in x){const t=LS.get('buch',{}),s=TAGE.filter(d=>t[d]).map(d=>`${lang(d)}\n${FRAGE[d]}\n${t[d]}`).join('\n\n');navigator.share?navigator.share({text:s}).catch(()=>{}):navigator.clipboard?.writeText(s).then(()=>b.textContent='Kopiert')}
@@ -242,11 +296,11 @@ document.addEventListener('click',e=>{
 });
 function setz(d,id){const p=LS.get('pin',{});const v=verteile()[d];for(const k in p)if(p[k]==id&&k!=d)p[k]=v;p[d]=id;LS.set('pin',p)}
 function buch(t){const b=LS.get('buch',{});b[S.tag]=t.value;LS.set('buch',b)}
-document.addEventListener('input',e=>{if(e.target.id=='buch')buch(e.target)});
+document.addEventListener('input',e=>{if(e.target.id=='profz')profilMal();if(e.target.id=='buch')buch(e.target)});
 document.addEventListener('change',e=>{const k=e.target.dataset?.ck;if(k){const o=LS.get('vorher',{});o[k]=e.target.checked;LS.set('vorher',o)}});
 $('#blatt').addEventListener('close',()=>S.tab=='heute'&&mal()); $('#atem').addEventListener('close',atemEnde);
 let tagAlt=jetzt().tag;
-async function frisch(){ const t=jetzt().tag; if(t!=tagAlt){tagAlt=t;if(TAGE.includes(t))S.tag=t} if(!W||Date.now()-W.stand>18e5||fehler.w) await wetter(); ruhig(); if(!L||Date.now()-L.stand>36e5||new Date(L.bis)<Date.now()){await lawine();ruhig()} }
+async function frisch(){ const t=jetzt().tag; if(t!=tagAlt){tagAlt=t;if(TAGE.includes(t))S.tag=t} if(!W||!W.o.mat||Date.now()-W.stand>18e5||fehler.w) await wetter(); ruhig(); if(!L||!L.reg||Date.now()-L.stand>36e5||new Date(L.bis)<Date.now()){await lawine();ruhig()} }
 const ruhig=()=>{if(document.activeElement?.id!='buch'&&!$('dialog[open]'))mal()};
 document.addEventListener('visibilitychange',()=>!document.hidden&&frisch()); addEventListener('online',frisch); setInterval(()=>!document.hidden&&frisch(),6e5);
 mal(1); frisch();

@@ -7,7 +7,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 W = {str(w['nr']): [(b, a) for l in w['g']['coordinates'] for a, b, *_ in l] for w in json.load(open(R/'daten/wege.json'))}
 for k in ('cap','macsur'): W[k] = [(float(a), float(b)) for a, b in re.findall(r'<trkpt lat="([\d.]+)" lon="([\d.]+)"', (R/f'daten/gpx/{k}.gpx').read_text())]
 # '-' davor: Weg rueckwaerts
-T = {'avers':['GR-W_730','375','GR-W_732'],'rhein':['-376','377'],'libi':['370'],'tanatzfrueh':['GR-W_728','GR-W_727'],'panell':['591'],'schams':['GR-W_719','-GR-W_718'],
+T = {'obergada':['GR-W_730'],'avers':['GR-W_730','375','GR-W_732'],'rhein':['-376','377'],'libi':['370'],'tanatzfrueh':['GR-W_728','GR-W_727'],'panell':['591'],'schams':['GR-W_719','-GR-W_718'],
      'bles':['SAC-bles','-SAC-bles'],'flue':['SAC-flue','-SAC-flue'],'cap':['cap'],'macsur':['macsur']}
 m = lambda a, b: math.hypot((a[0]-b[0])*111195, (a[1]-b[1])*111195*math.cos(math.radians(a[0])))
 def dp(P, tol=7):
