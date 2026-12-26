@@ -98,3 +98,10 @@
 - Dettli-Sport Juppa: verkauft Schuh-Spikes, Mo-So 9-11.30 und 13-17. Schneeschuhe unbekannt.
 - Grösse nach Gewicht mit Gepäck (Faustregel TSL-Grössen): bis 70 kg 22, 70-100 kg 25, darüber 30.
 - Schneehöhe im Modell (Open-Meteo, 26.12.): 54 cm Panell, 69 cm San-Bernardino-Pass, 79 cm Dreibündenstein, 91 cm Juf.
+
+# Nachtrag Garmin Cirqa und Tagebuch, 26.12.2026
+- Cirqa (Handbuch von Garmin als PDF): kein eigenes GPS, der Standort kommt vom verbundenen Handy, wenn man zustimmt. Selbst erkannte Aktivitäten ab 15 Minuten, sie laden allein hoch. Einstellung: Garmin Devices, Gerät, Health & Wellness, Auto-Detected Activities. Lieblingsaktivität auf dem Knopf: Activity Options, Edit. LiveTrack: Safety & Tracking, LiveTrack, Auto Start, braucht vorher Kontakte. Akku bis 10 Tage, 5 ATM.
+- Garmins eigene Personal API (seit 21.10.2026) lässt keine Aufrufe aus dem Browser zu (Vorabfrage 403, selbst geprüft). https://developer.garmin.com/gc-developer-program/overview/ und https://github.com/garmin/connect-personal-api-python
+- intervals.icu: API mit persönlichem Schlüssel, Aufrufe aus dem Browser von der Pages-Adresse erlaubt (selbst geprüft, ohne echtes Konto). https://forum.intervals.icu/t/api-access-to-intervals-icu/609
+- Ungewiss: Laut Forum (2.12.2026) verhandelt intervals.icu bis April 2027 mit Garmin über die Weitergabe der Daten. Für diese Reise läuft es.
+- Nicht geprüft: der ganze Weg mit einem echten Cirqa und einem echten Konto.

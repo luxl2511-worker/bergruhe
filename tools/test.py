@@ -22,7 +22,7 @@ async def main():
                     await pg.evaluate("(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)})()"); await pg.wait_for_timeout(1200)
                 await pg.screenshot(path=f'{OUT}/{name}.png', full_page=full); print(name, info, er); await c.close()
         async def blatt(pg): await pg.click('.schild')
-        async def atem(pg): await pg.click('[data-atem="3"]'); await pg.wait_for_timeout(9500)
+        async def atem(pg): await pg.click('[data-atemmin="3"]'); await pg.click('[data-atem="3"]'); await pg.wait_for_timeout(9500)
         J = [shot('vorher','date=2026-12-25&time=13:00'), shot('raus','date=2026-12-28','raus'), shot('essen','date=2026-12-28','essen'), shot('ruhe','date=2026-12-30','ruhe'), shot('live','date=2026-12-29&time=10:25','live'),
              shot('blatt','date=2026-12-28&time=10:25',full=False,act=blatt), shot('atem','date=2026-12-28',tab='ruhe',full=False,act=atem), shot('nacht','date=2026-12-28&time=21:00',full=False,dark=True), shot('klein','date=2027-01-01&time=12:00',w=320)]
         J += [shot(f'tag{d[-2:]}', f'date={d}&time=10:20') for d in ('2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02')]

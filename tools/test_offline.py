@@ -12,7 +12,7 @@ async def main():
         await pg.click('[data-tab=ruhe]'); await pg.fill('#buch','Schnee.'); await pg.click('[data-klang=bach]')
         await c.set_offline(True); await pg.reload(); await pg.wait_for_timeout(1500)
         print('offline titel:', await pg.text_content('h1'), '| tagebuch:', await pg.input_value('#buch'))
-        await pg.click('[data-tab=heute]'); print('plan:', await pg.text_content('.schild b'), '|', (await pg.text_content('.rand:last-child p.klein'))[-90:])
+        await pg.click('[data-tab=heute]'); print('plan:', await pg.text_content('.schild b'), '|', (await pg.locator('.rand:last-child p.klein').last.text_content())[-90:], '| Titelbild', await pg.evaluate("document.querySelector('.sz')?.dataset.bild||document.querySelector('.buehne').className"))
         await pg.click('[data-anders]'); print('anders:', await pg.text_content('.schild b'))
         await pg.click('[data-tab=raus]'); await pg.click('[data-fi=drin]'); print('drin:', await pg.eval_on_selector_all('.schild b','x=>x.map(y=>y.textContent)'))
         await pg.click('.schild'); await pg.click('[data-pin]'); print('eingeplant:', await pg.text_content('.schild b'))

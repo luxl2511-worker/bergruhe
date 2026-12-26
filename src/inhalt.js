@@ -188,6 +188,7 @@ const ABENDUEBUNG = { '2026-12-27':'ankommen','2026-12-28':'sterne','2026-12-29'
 const FRAGE = { '2026-12-27':'Was hast du heute hinter dir gelassen?','2026-12-28':'Welches Geräusch ist dir geblieben?','2026-12-29':'Was war heute langsamer als sonst?','2026-12-30':'Wo hast du am längsten hingeschaut?','2026-12-31':'Was bleibt in diesem Jahr, was kommt mit?','2027-01-01':'Womit soll das Jahr weitergehen?','2027-01-02':'Was nimmst du aus dem Tal mit nach Hause?' };
 const VORHER = [
  ['alp','Alpenrose anrufen','Frag, ob du am 27., 28. und 29.12. abends im Haus essen kannst, und reservier das Silvestermenü.','alp'],
+ ['cirqa','Garmin Cirqa verbinden','Dann schreibt sich dein Tagebuch selbst: Wege, Puls und Schlaf. Das Einrichten geht am besten zu Hause im WLAN.',null],
  ['pass','Via Mia Pass installieren','Der Zugang kommt per Mail vor der Anreise. Nicht da? Frag die Alpenrose danach.',null,['App öffnen','https://app.viamiapass.com']],
  ['frueh','Frühes Frühstück klären','Für den Sonnenaufgang fährt dein Bus um 07:03 oder 07:20. Frag die Alpenrose nach einem Frühstück zum Mitnehmen.','alp'],
  ['geraet','Schneeschuhe reservieren','Miete reicht für diese Reise. Splügen Sport hat auch am Sonntag, 27.12., von 8.30 bis 17 Uhr offen und nimmt Reservationen online an. Für den Dreibündenstein rufst du Mutta Sport in Feldis an.','splsport',['Online reservieren','https://spluegensport.ch/winter/skimiete/']],
@@ -200,7 +201,7 @@ const VORHER = [
  ['schuhe','Wasserfeste Schuhe und Spikes','Spikes zum Überziehen lohnen sich als Kauf, du brauchst sie fast jeden Tag. Dettli-Sport in Juppa verkauft sie, täglich 9 bis 11.30 und 13 bis 17 Uhr.','dettli'],
  ['pack','Einpacken','Stirnlampe, Thermosflasche, Spikes, winddichte Jacke, warme Schicht zum Warten, Mütze, zwei Paar Handschuhe, Sonnenbrille, Sonnencreme, Badesachen.',null],
  ['homescreen','App auf den Startbildschirm legen','Im Browser: Teilen, dann «Zum Home-Bildschirm». Öffne sie danach dort einmal mit Netz, dann geht vieles auch ohne.',null],
- ['funkloch','3D-Karten aufs Handy laden','In den Tälern fehlt oft das Netz. Lade die Karten vorher im WLAN, der Knopf steht oben unter Raus.',null]
+ ['funkloch','3D-Karten aufs Handy laden','In den Tälern fehlt oft das Netz. Lade die Karten vorher im WLAN, der Knopf steht unter Touren.',null]
 ];
 const ZU = ['Viamala-Schlucht: bis Ende März','Rofflaschlucht mit Gasthaus: bis Ende März','Bergbau-Museum Innerferrera: bis Ende März','Ausstellung in Zillis: bis Ende März (die Kirche ist offen)','Gasthaus Alpenrose in Juf: bis 31. Dezember'];
 const CAMS = [['Juf, Dorf','https://webcam.jufferien.ch/current_links.jpg'],['Juf, zweite Kamera','https://webcam.jufferien.ch/current_rechts.jpg'],['Juppa, Blick ins Bergalga','https://www.avers.ch/webcam/skilift-avers-links.jpg'],['Juppa, zweite Kamera','https://www.avers.ch/webcam/skilift-avers-rechts.jpg']];
