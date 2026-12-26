@@ -124,4 +124,4 @@
 - PubliCar Thusis, täglich, reservationspflichtig, spätestens eine Stunde vor Abfahrt. Telefon 0848 000 848, täglich 6 bis 24 Uhr: https://www.postauto.ch/de/fahrplan-und-netz/publicar/thusis
 - Buchung im Web: https://publicar.postauto.ch/products/publicarthusis/?locale=de
 - Andeer nach Innerferrera laut Fahrplan 21:47, 22:47, 23:47, Fahrt acht Minuten. Ins Avers fährt er nicht.
-- Ab Splügen Dorf am 27.12.: 18:53 (letzter normaler Kurs, an 19:33), 21:09 (an 21:55), 22:17 (an 22:23, Rufbus).
+- Ab Splügen Dorf am 27.12.: 18:53 (letzter normaler Kurs, an 19:33), 21:09 (an 21:55, ab Andeer Rufbus). Der Fahrplan nennt auch 22:17 an 22:23, das kann als Fahrzeit nicht stimmen, darum nicht in der App. Linie 541 ab Hinterrhein Richtung Thusis: Anmeldung zwei Stunden vorher.
