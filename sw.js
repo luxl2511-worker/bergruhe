@@ -1,5 +1,5 @@
 // App-Dateien und schon gesehene Karten bleiben ohne Netz verfügbar. Live-Daten speichert die App selbst.
-const V='bergruhe-5', K='bergruhe-karten-1', KERN=['./','index.html','manifest.webmanifest','icon.svg','icon-180.png','icon-512.png'];
+const V='bergruhe-6', K='bergruhe-karten-1', KERN=['./','index.html','manifest.webmanifest','icon.svg','icon-180.png','icon-512.png','karte/berg.js'];
 const KACHEL=['wmts.geo.admin.ch','tiles.mapterhorn.com'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(KERN)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bergruhe-')&&x!=V&&x!=K).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

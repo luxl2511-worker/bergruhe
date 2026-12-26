@@ -119,3 +119,9 @@ ul.punkte{padding-left:1.1em;margin:.6rem 0}ul.punkte li{margin:.35rem 0}
 #berg .maplibregl-ctrl-bottom-right{bottom:auto;top:calc(114px + env(safe-area-inset-top))}#berg .maplibregl-ctrl-attrib{font-size:.75rem;color:#142a2d}
 .ess .knopf{padding:9px 12px 7px;margin-right:6px}
 #berg .sonne{display:flex;align-items:center;gap:12px;margin:0 14px 10px;padding:6px 14px 6px 8px;background:var(--blatt);border-radius:8px}#berg .sonne[hidden]{display:none}#berg .sonne .knopf{margin:0;flex:none;min-height:44px}#berg .sonne input{flex:1;min-width:0;height:44px;accent-color:#e59a12}.ebenen [data-sonne]{box-shadow:inset 0 -4px #f2b632}
+/* Ausrüstung */
+.ger{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;font-size:.95rem;line-height:1.2}.ger li{display:flex;align-items:center;gap:6px;border:1.5px solid var(--stein);border-radius:5px;padding:6px 10px 4px}
+.ger .voll{background:var(--tinte);border-color:var(--tinte);color:var(--firn);font-weight:600}.ger .warn{background:var(--warnbg);border-color:var(--warnbg);color:var(--warn);font-weight:600}
+.ger svg,h2>svg{width:20px;height:20px;margin-top:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}h2>svg{width:28px;height:28px;vertical-align:-4px}
+.gz{display:block;width:100%;min-height:48px;padding:11px 0 9px;border-top:1px solid var(--linie);line-height:1.3}.gz span{display:block;color:var(--leise);font-size:.95rem}
+.preis{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.preis th,.preis td{padding:9px 6px 7px 0;border-top:1px solid var(--linie);text-align:right}.preis tr>:first-child{text-align:left}.preis tr:first-child>*{border-top:0}
