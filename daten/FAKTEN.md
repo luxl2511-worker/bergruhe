@@ -87,3 +87,14 @@
 - Läden, Bancomaten: OpenStreetMap über Overpass. Volg Andeer Mo-Fr 6-20, Sa 6-18; Volg Cresta; Jufer Lädeli auch So und Feiertage; Sennereien Andeer und Splügen. Bancomat Andeer, Raiffeisen Splügen 24/7.
 - Rückreise 2.1.: transport.opendata.ch. SLF-Messstation HTR3 Unter Surettasee: measurement-api.slf.ch, ohne CORS, darum nicht live in der App.
 - Sonnenlauf: Schatten aus Mapterhorn Zoom 11 (rund 50 m), test_sonne.py vergleicht mit daten/touren.json.
+
+# Nachtrag Schneeschuhe mieten oder kaufen, 26.12.2026
+- Splügen Sport, Hüschera 4: ab 19.12. Mo-Fr 8.30-18, Sa/So 8.30-17 (spluegensport.ch/kontakt). Feiertage nicht genannt. Miete 1 bis 7 Tage in CHF: Schneeschuhe 21/40/52/64/77/89/101, Lawinenset 30/53/71/84/98/111/123 (Winterbroschüre 2026/27, PDF). Reservation online: spluegensport.ch/winter/skimiete.
+- Mutta Sport Feldis: 1 bis 7 Tage Schneeschuhe 15/25/30/35/40/45/50, Stöcke 5/9/11/13/15/17/19 (viamala.ch, "2026 Mutta Sport Mietpreisliste.pdf", Saison 2026/27). Eigene Nummer 081 630 15 58. graubuenden.ch sagt am 26.12. noch "Bis auf Weiteres geschlossen", viamala.ch führt den Laden als offen: anrufen.
+- San Bernardino, Preisliste RENT 26-27 (sanbernardino-swissalps.com): Schneeschuhe 20, Stöcke 10, LVS mit Rucksack 80. Fullskis Schneeschuhseite schickt zu Lumbreida Sport gegenüber, 091 832 15 67 (auch SchweizMobil, Route 557). Fullski Mo-Fr 8-18, Sa/So/Feiertag 8-20.
+- Story Sportwerkstatt Thusis: Schneeschuhe ab 15, Tourenrucksack mit LVS, Sonde, Schaufel ab 40 (story-thusis.ch/en/sportwerkstatt/rent). Di-Fr 9-12 und 13.30-18.30, Sa 9-16, Mo zu (graubuenden.ch, älter).
+- Intersport Banzer Thusis: Mo-Fr 8.30-12 und 13.30-18.30, Sa 8.30-16, So zu. Schneeschuhe nicht genannt. 081 651 20 38.
+- Decathlon Chur, Wiesentalstrasse 98: Mo-Do 9-19, Fr 9-20, Sa 9-18, So zu; 26.12. zu, 31.12. 9-18 (decathlon.ch über Suche, Seite selbst liess sich nicht laden). Schneeschuhe grob 80 bis 90 CHF, Schuhspikes 35 bis 50, nur aus Suchauszügen.
+- Dettli-Sport Juppa: verkauft Schuh-Spikes, Mo-So 9-11.30 und 13-17. Schneeschuhe unbekannt.
+- Grösse nach Gewicht mit Gepäck (Faustregel TSL-Grössen): bis 70 kg 22, 70-100 kg 25, darüber 30.
+- Schneehöhe im Modell (Open-Meteo, 26.12.): 54 cm Panell, 69 cm San-Bernardino-Pass, 79 cm Dreibündenstein, 91 cm Juf.
