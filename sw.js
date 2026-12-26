@@ -1,5 +1,5 @@
 // App-Dateien und schon gesehene Karten bleiben ohne Netz verfügbar. Live-Daten speichert die App selbst.
-const V='bergruhe-8', K='bergruhe-karten-1', KERN=['./','index.html','manifest.webmanifest','icon.svg','icon-180.png','icon-512.png','karte/berg.js','karte/blick/ersatz.jpg',...['platta','dorf'].flatMap(b=>['f','n','s'].map(t=>`karte/blick/${b}-${t}.webp`)),...'steinbock gaemse adler geier amsel haeher dohle sperling'.split(' ').map(t=>`karte/fotos/t_${t}.jpg`)];
+const V='bergruhe-9', K='bergruhe-karten-1', KERN=['./','index.html','manifest.webmanifest','icon.svg','icon-180.png','icon-512.png','karte/berg.js','karte/blick/ersatz.jpg',...['platta','dorf'].flatMap(b=>['f','n','s'].map(t=>`karte/blick/${b}-${t}.webp`)),...'steinbock gaemse adler geier amsel haeher dohle sperling'.split(' ').map(t=>`karte/fotos/t_${t}.jpg`)];
 const KACHEL=['wmts.geo.admin.ch','tiles.mapterhorn.com'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(KERN)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bergruhe-')&&x!=V&&x!=K).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

@@ -118,3 +118,10 @@
 - Dunkelheit (Sonne 18 Grad unter dem Horizont), Mondaufgang, Saturn, Orion, Plejaden: gerechnet mit ephem für 46.52/9.44, freier Horizont. Die Berge verdecken tief stehende Sterne länger.
 - Tierfotos: tools/tiere.py, Wikimedia Commons, Autor und Lizenz in daten/fotos.json.
 - Tipps zu Kamera, Spuren und Ideen für den Abend sind allgemeines Wissen, ohne Quelle.
+
+## Rufbus am Abend (postauto.ch, transport.opendata.ch, 26.12.2026)
+
+- PubliCar Thusis, täglich, reservationspflichtig, spätestens eine Stunde vor Abfahrt. Telefon 0848 000 848, täglich 6 bis 24 Uhr: https://www.postauto.ch/de/fahrplan-und-netz/publicar/thusis
+- Buchung im Web: https://publicar.postauto.ch/products/publicarthusis/?locale=de
+- Andeer nach Innerferrera laut Fahrplan 21:47, 22:47, 23:47, Fahrt acht Minuten. Ins Avers fährt er nicht.
+- Ab Splügen Dorf am 27.12.: 18:53 (letzter normaler Kurs, an 19:33), 21:09 (an 21:55), 22:17 (an 22:23, Rufbus).

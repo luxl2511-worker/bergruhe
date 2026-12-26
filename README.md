@@ -14,6 +14,6 @@ Eine Web-App für ruhige Wintertage im Val Ferrera und Avers (Graubünden): Tage
 - Tiere, Motive, Abende: `src/natur.js`, Tierfotos `tools/tiere.py`, Test `tools/test_natur.py`.
 - Bilder aller Ansichten: `tools/bilder.py`.
 - Ausrüstung je Tour: Felder `ger` und `leih` in `src/inhalt.js`, Test `tools/test_geraet.py`.
-- Test: `tools/test_berg.py` (3D), `tools/test_touren.py`, `tools/test.py` und `tools/test_offline.py` (Playwright).
+- Test: `tools/test_berg.py` (3D), `tools/test_touren.py`, `tools/test.py` und `tools/test_offline.py` (Playwright). `tools/test_griff.py` prüft Schieber, Ziehen, Atmen und den Betrieb ohne WebGL.
 
 Daten: Open-Meteo, WSL-Institut SLF, transport.opendata.ch, swisstopo, ASTRA, BAFU, Copernicus DEM und Sentinel-2, Mapterhorn, OpenStreetMap, Wikimedia Commons, Webcams von jufferien.ch und avers.ch. Schrift Mona Sans von GitHub (SIL Open Font License, verkleinerter Zeichensatz).

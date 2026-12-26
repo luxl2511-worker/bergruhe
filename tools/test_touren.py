@@ -4,10 +4,10 @@ from playwright.async_api import async_playwright
 CH, URL, OUT = sys.argv[1:4]
 PRUEF = """()=>{const out=[],min=z=>+z.slice(0,2)*60+ +z.slice(3);
  for(const au of [false,true]) for(const sp of [false,true]){ LS.set('auto',au);LS.set('spaet',sp);
-  for(const d of TAGE.slice(1,6)) for(const a of WEGE.filter(a=>PLAN[a.id])){ const x=document.createElement('div'); x.innerHTML=ablauf(a.id,d); const t=[...x.querySelectorAll('time')].map(e=>e.textContent), k=[d,a.id,au?'auto':'bus',sp?'spaet':'frueh'].join(' ');
+  for(const d of TAGE.slice(1,6)) for(const a of WEGE.filter(a=>PLAN[a.id])){ const x=document.createElement('div'); x.innerHTML=ablauf(a.id,d); x.querySelectorAll('.res').forEach(e=>e.remove()); const t=[...x.querySelectorAll('time')].map(e=>e.textContent), k=[d,a.id,au?'auto':'bus',sp?'spaet':'frueh'].join(' ');
    if(/Kein Bus|undefined|NaN/.test(x.innerHTML)) out.push(k+' TEXT '+x.innerText.slice(0,200)); if(t.some(z=>!/^\\d\\d:\\d\\d$/.test(z))||t.some((z,i)=>i&&min(z)<min(t[i-1]))) out.push(k+' ZEIT '+t.join(' '));
    x.querySelectorAll('li').forEach((l,i,L)=>{const m=l.textContent.match(/an (\\d\\d:\\d\\d)/); if(m&&L[i+1]&&min(L[i+1].querySelector('time').textContent)<min(m[1])) out.push(k+' ANKUNFT '+m[1]+' vor '+L[i+1].textContent)});
-   if(!au&&/undefined/.test(reserve(a.id,d))) out.push(k+' RESERVE') } }
+   if(!au) for(const h of [420,480,540,600,660]){ const v={so:0,z:uhr(h)},p=plan(a.id,d,v),e=p.S; if(p.ok&&(e.some((s,i)=>i&&s.z<e[i-1].z)||e.some(s=>!s.z))) out.push(k+' SPAETER '+uhr(h)+' '+e.map(s=>s.z)) } } }
  LS.set('auto',false);LS.set('spaet',false); return out}"""
 async def main():
     async with async_playwright() as p:
