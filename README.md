@@ -11,6 +11,7 @@ Eine Web-App für ruhige Wintertage im Val Ferrera und Avers (Graubünden): Tage
 - Aufbau: `src/app.js` rechnet, `src/ansicht.js` zeigt, `src/szene.js` malt das Titelbild, `src/spur.js` holt das Tagebuch. Gestaltung: erst `DESIGN.md` lesen.
 - Titelbild: `tools/blick.py` rechnet Farbe, Normale und Sonnenzeiten je Bildpunkt aus Geländemodell und Luftbild (`daten/blick.json` nennt die Standorte).
 - Tagebuch: Garmin Cirqa, Garmin Connect, intervals.icu, dann liest die App mit dem Schlüssel der Nutzerin oder des Nutzers. Der Schlüssel liegt nur im Browser. Test `tools/test_spur.py` mit nachgestellten Daten.
+- Tiere, Motive, Abende: `src/natur.js`, Tierfotos `tools/tiere.py`, Test `tools/test_natur.py`.
 - Bilder aller Ansichten: `tools/bilder.py`.
 - Ausrüstung je Tour: Felder `ger` und `leih` in `src/inhalt.js`, Test `tools/test_geraet.py`.
 - Test: `tools/test_berg.py` (3D), `tools/test_touren.py`, `tools/test.py` und `tools/test_offline.py` (Playwright).

@@ -34,7 +34,7 @@ function tagw(o,d,a=9,b=16){
   const h=W?.o?.[o]?.h; if(!h) return null; const i=h.time.map((t,i)=>[t,i]).filter(([t])=>t.startsWith(d)); if(i.length<20) return null;
   const g=i.filter(([t])=>+t.slice(11,13)>=a&&+t.slice(11,13)<=b).map(x=>x[1]), all=i.map(x=>x[1]), v=(k,ix)=>ix.map(j=>h[k][j]??0), sum=x=>x.reduce((p,q)=>p+q,0);
   return {tmin:Math.min(...v('temperature_2m',all)),tmax:Math.max(...v('temperature_2m',all)),feel:Math.min(...v('apparent_temperature',g)),gust:Math.max(...v('wind_gusts_10m',g)),
-    snow:sum(v('snowfall',g)),snow24:sum(v('snowfall',all)),rain:sum(v('rain',g)),cloud:(sum(v('cloud_cover',g))/g.length+100-Math.min(100,sum(v('sunshine_duration',g.slice(1)))/36/(g.length-1)))/2,fl:sum(v('freezing_level_height',g))/g.length,depth:h.snow_depth[g[0]]};
+    snow:sum(v('snowfall',g)),snow24:sum(v('snowfall',all)),rain:sum(v('rain',g)),cloud:a>=17||b<=7?sum(v('cloud_cover',g))/g.length:(sum(v('cloud_cover',g))/g.length+100-Math.min(100,sum(v('sunshine_duration',g.slice(1)))/36/(g.length-1)))/2,fl:sum(v('freezing_level_height',g))/g.length,depth:h.snow_depth[g[0]]};
 }
 const R=x=>Math.round(x), T=x=>`${R(x)}°`.replace('-0°','0°').replace('-','−');
 const fenster=o=>GEL.sonne[o]?.[0];

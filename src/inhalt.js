@@ -2,7 +2,7 @@
 const TAGE = ['2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
 const ORT = { and:'Andeer', aus:'Ausserferrera', inn:'Innerferrera', cro:'Cröt', cre:'Cresta', pue:'Pürt', jup:'Juppa', juf:'Juf', spl:'Splügen', mat:'Mathon', suf:'Sufers', hin:'Hinterrhein', sbe:'San Bernardino', fed:'Feldis, Sesselbahn', loh:'Lohn' };
 const PKT = { and:[46.6035,9.4262,985], inn:[46.5211,9.4429,1475], juf:[46.4535,9.5482,2020], tan:[46.5307,9.3150,2150], mat:[46.6479,9.4000,2008], rhw:[46.5520,9.3190,1460], drb:[46.7966,9.4950,2120], sbe:[46.4958,9.1711,2066] };
-const TEL = { alp:'+41816671213', dettli:'+41816671166', bad:'+41816611878', post:'+41816611126', cap:'+41816508822', walser:'+41816671128', bergalga:'+41816671168', edel:'+41816611827', fravi:'+41816600101', bahn:'+41816509010', guide:'+41791023365', info:'+41816509030', splsport:'+41816641919', tipi:'+41794595059', munt:'+41765480126', jufedel:'+41816671134', suretta:'+41816509550', boden:'+41816509090', avers:'+41816508800', feldis:'+41816551000', fullski:'+41768341669', lumbreida:'+41918321567', mutta:'+41816301558', banzer:'+41816512038' };
+const TEL = { alp:'+41816671213', dettli:'+41816671166', bad:'+41816611878', post:'+41816611126', cap:'+41816508822', walser:'+41816671128', bergalga:'+41816671168', edel:'+41816611827', fravi:'+41816600101', bahn:'+41816509010', guide:'+41791023365', info:'+41816509030', splsport:'+41816641919', tipi:'+41794595059', munt:'+41765480126', jufedel:'+41816671134', suretta:'+41816509550', boden:'+41816509090', avers:'+41816508800', feldis:'+41816551000', fullski:'+41768341669', lumbreida:'+41918321567', mutta:'+41816301558', speluca:'+41815521100', banzer:'+41816512038' };
 const WEGE = [
  { id:'avers', ger:['spikes'], g:'tag', grp:'juf', lang:1, haupt:1, name:'Grosser Avers-Tag', nr:'375', art:'offen', wx:'juf', ort:'pue', gpx:'avers', zeit:'4 h 40', km:13.2, hm:560,
    kurz:'Sonnenaufgang über Pürt, dann zu Fuss bis Juf und weiter zur Jufer Alp auf 2250 m.',
@@ -199,7 +199,7 @@ const VORHER = [
  ['rueck','Rückreise am 2.1. festlegen','Ab Innerferrera um 8:22, an Chur 9:52, Zürich 11:22. Oder ab 10:18, an Chur 11:52, Zürich 13:22. Oder ab 13:18, an Chur 15:02.',null,['SBB-Fahrplan','https://www.sbb.ch/de']],
  ['strasse','Mit dem Auto: Strasse prüfen','Winterreifen aufziehen, Schneeketten einpacken. Nach viel Neuschnee kann die Strasse ins Avers zugehen. Den Zustand meldet der Kanton.',null,['Strassen Graubünden','https://strassen.gr.ch']],
  ['schuhe','Wasserfeste Schuhe und Spikes','Spikes zum Überziehen lohnen sich als Kauf, du brauchst sie fast jeden Tag. Dettli-Sport in Juppa verkauft sie, täglich 9 bis 11.30 und 13 bis 17 Uhr.','dettli'],
- ['pack','Einpacken','Stirnlampe, Thermosflasche, Spikes, winddichte Jacke, warme Schicht zum Warten, Mütze, zwei Paar Handschuhe, Sonnenbrille, Sonnencreme, Badesachen.',null],
+ ['pack','Einpacken','Kamera mit Ersatzakku und Speicherkarte, Fernglas, kleines Stativ, dichter Beutel gegen Beschlag. Stirnlampe, Thermosflasche, Spikes, winddichte Jacke, warme Schicht zum Warten, Mütze, zwei Paar Handschuhe, Sonnenbrille, Sonnencreme, Badesachen.',null],
  ['homescreen','App auf den Startbildschirm legen','Im Browser: Teilen, dann «Zum Home-Bildschirm». Öffne sie danach dort einmal mit Netz, dann geht vieles auch ohne.',null],
  ['funkloch','3D-Karten aufs Handy laden','In den Tälern fehlt oft das Netz. Lade die Karten vorher im WLAN, der Knopf steht unter Touren.',null]
 ];

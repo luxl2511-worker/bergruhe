@@ -105,3 +105,16 @@
 - intervals.icu: API mit persönlichem Schlüssel, Aufrufe aus dem Browser von der Pages-Adresse erlaubt (selbst geprüft, ohne echtes Konto). https://forum.intervals.icu/t/api-access-to-intervals-icu/609
 - Ungewiss: Laut Forum (2.12.2026) verhandelt intervals.icu bis April 2027 mit Garmin über die Weitergabe der Daten. Für diese Reise läuft es.
 - Nicht geprüft: der ganze Weg mit einem echten Cirqa und einem echten Konto.
+
+# Nachtrag Tiere, Fotos und dunkle Stunden, 26.12.2026
+- Bergalga im Winter: Gämsen, Steinböcke, Steinadler "oder gar Bartgeier" in den Hängen (https://www.graubuenden.ch/de/touren/bergalga-winterwanderweg). Für die anderen Arten gibt es keinen Beleg im Tal, nur den Lebensraum. Die App sagt das dazu.
+- Merkmale der Vögel: Schweizerische Vogelwarte (https://www.vogelwarte.ch/de/voegel-der-schweiz/wasseramsel und weitere Arten). Schneesperling im Winter kaum unter 1500 m. Steinadler bis 2,2 m, Bartgeier über 2,6 m.
+- Steinbock: Brunft im Dezember und Januar (https://nationalpark.ch/wp-content/uploads/2023/10/Focus_Steinbock.pdf). Kolonie um den Piz Beverin, rund 350 Tiere (https://www.graubuenden.ch/de/sehenswuerdigkeiten/paerke/naturpark-beverin/natur).
+- Störung im Winter: https://www.sg.ch/news/sgch_allgemein/2026/01/wildtiere-brauchen-im-winter-ruhe.html
+- Abende aus dem Kalender von viamala.ch, Adressen in src/natur.js: Altjahrmarkt Splügen 27.12., 16 bis 20.30 (eine Agenda auf my2home-rheinwald.ch nennt 17 Uhr). Festungsmuseum Crestawald ab 28.12., 17 Uhr, ab 5 Personen. Kino Speluca 30.12., Kalender zeigt 16:00, die Beschreibung nennt keine Zeit. Konzert Kirche Andeer 31.12., 17 bis 18.
+- Weggelassen: Bergbilder im "Gasthof Alpenrose" hängen in Juf, nicht in Innerferrera. Neujahrsapéro in Splügen ist vom Verein der Zweitwohnenden.
+- Mineralbad täglich 8 bis 21, am 31.12. bis 18 Uhr (https://mineralbad-andeer.ch/kontakt/).
+- Busse zu den Abenden: transport.opendata.ch, abgefragt am 26.12.
+- Dunkelheit (Sonne 18 Grad unter dem Horizont), Mondaufgang, Saturn, Orion, Plejaden: gerechnet mit ephem für 46.52/9.44, freier Horizont. Die Berge verdecken tief stehende Sterne länger.
+- Tierfotos: tools/tiere.py, Wikimedia Commons, Autor und Lizenz in daten/fotos.json.
+- Tipps zu Kamera, Spuren und Ideen für den Abend sind allgemeines Wissen, ohne Quelle.

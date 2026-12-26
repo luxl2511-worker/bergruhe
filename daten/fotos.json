@@ -246,5 +246,69 @@
   "lu": "https://creativecommons.org/licenses/by-sa/4.0",
   "q": "https://commons.wikimedia.org/wiki/File:Reformierte_Kirche_in_Innerferrera.jpg",
   "d": "2020-12-26"
+ },
+ "t_steinbock": {
+  "t": "Steinbock am Creux du Van, im Dezember",
+  "a": "Giles Laurent",
+  "l": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "q": "https://commons.wikimedia.org/wiki/File:002_Wild_Alpine_Ibex_Swiss_Alps_and_Creux_du_Van_Photo_by_Giles_Laurent.jpg",
+  "d": "2021-12-19"
+ },
+ "t_gaemse": {
+  "t": "Gämse im Winterfell am Creux du Van, im Dezember",
+  "a": "Giles Laurent",
+  "l": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "q": "https://commons.wikimedia.org/wiki/File:007_Wild_Alpine_Chamois_Creux_du_Van_and_Swiss_Alps_Sunset_colors_Photo_by_Giles_Laurent_(cropped).jpg",
+  "d": "2021-12-12"
+ },
+ "t_adler": {
+  "t": "Junger Steinadler im Wallis, im Dezember",
+  "a": "Giles Laurent",
+  "l": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "q": "https://commons.wikimedia.org/wiki/File:016_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg",
+  "d": "2021-12-31"
+ },
+ "t_geier": {
+  "t": "Bartgeier im Wallis, im Dezember",
+  "a": "Giles Laurent",
+  "l": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "q": "https://commons.wikimedia.org/wiki/File:010a_Wild_Bearded_Vulture_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg",
+  "d": "2021-12-31"
+ },
+ "t_amsel": {
+  "t": "Wasseramsel am winterlichen Bach, im Februar",
+  "a": "Hangsna",
+  "l": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "q": "https://commons.wikimedia.org/wiki/File:Str%C3%B6mstare_(Cinclus_cinclus),_Eskilstuna,_Sweden,_February_2015_0002.jpg",
+  "d": "2015-02-08"
+ },
+ "t_haeher": {
+  "t": "Tannenhäher in Davos, im Januar",
+  "a": "kuhnmi",
+  "l": "CC BY 2.0",
+  "lu": "https://creativecommons.org/licenses/by/2.0",
+  "q": "https://commons.wikimedia.org/wiki/File:Nucifraga_caryocatactes_Davos_1.jpg",
+  "d": "2015-01-17"
+ },
+ "t_dohle": {
+  "t": "Alpendohle bei Wengen, im Juni",
+  "a": "Charles J. Sharp",
+  "l": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "q": "https://commons.wikimedia.org/wiki/File:Alpine_chough_(Pyrrhocorax_graculus)_in_flight_Wengen.jpg",
+  "d": "2025-06-29"
+ },
+ "t_sperling": {
+  "t": "Schneesperlinge auf einem Dach, im Januar",
+  "a": "Andreas Eichler",
+  "l": "CC BY-SA 4.0",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "q": "https://commons.wikimedia.org/wiki/File:2018.01.05.-01-Paradiski-Plagne_Villages--Schneesperlinge-im_Schlichtkleid.jpg",
+  "d": "2018-01-05"
  }
 }
