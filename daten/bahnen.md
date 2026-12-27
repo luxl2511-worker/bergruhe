@@ -6,7 +6,7 @@ Alle Quellen abgerufen am 27.12.2026. Jeder Link belegt die Angabe davor. "Nicht
 
 ### Kurz
 - Vier Bahnen sind je einmal hin und zurück gratis: Tanatzhöhi (Splügen), Feldis-Mutta, Sarn-Dultschinas, Darlux (Bergün). [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html)
-- Dazu fährt die Luftseilbahn Rhäzüns-Feldis gratis, als Teil des ÖV. [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html)
+- Dazu fährt die Luftseilbahn Rhäzüns-Feldis gratis, als Teil des ÖV. [Karte](https://viamala.ch/files/websites/viamala.ch/assets/G%C3%A4stekarte/Via%20Mia%20Pass/Landingpages%20G%C3%A4ste,%20Einheimische%20und%20Zweitwohner/Leistungsverzeichnis/viamala-mobil-karte-mit-legende%20%281%29.png)
 - Ab 2 Nächten, je Erlebnis einmal pro Aufenthalt. [FAQ](https://viamiapass.com/faq/) Der Pass gilt vom Anreisetag bis zum Abreisetag. [FAQ](https://viamiapass.com/faq/)
 - Die Alpenrose Innerferrera ist Partnerbetrieb. [Partnerseite](https://viamiapass.com/partner-uebersicht/gasthaus-alpenrose/) 27.12. bis 2.1. sind sechs Nächte, die Bedingung ist erfüllt.
 - Korrektur zu FAKTEN.md: Dort steht nur Tanatzhöhi. Die Liste ist länger.
@@ -21,7 +21,7 @@ Alle Quellen abgerufen am 27.12.2026. Jeder Link belegt die Angabe davor. "Nicht
 | Sarn, Skigebiet | ja, gratis | 1x Nachmittagskarte (Ski) | [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html), [Detail](https://viamiapass.com/highlights/nachmittagskarte-sarn-heinzenberg/) |
 | Bergün, Sesselbahn Darlux | ja, gratis | 1x Retourfahrt | [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html) |
 | Bergün, Kinderlifte Tèct/Zinols | ja, gratis | 1x Tageskarte | [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html) |
-| Luftseilbahn Rhäzüns-Feldis | ja, ÖV | ab 1. Nacht, unbegrenzt | [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html), [FAQ](https://viamiapass.com/faq/) |
+| Luftseilbahn Rhäzüns-Feldis | ja, ÖV | ab 1. Nacht, unbegrenzt | [Karte](https://viamala.ch/files/websites/viamala.ch/assets/G%C3%A4stekarte/Via%20Mia%20Pass/Landingpages%20G%C3%A4ste,%20Einheimische%20und%20Zweitwohner/Leistungsverzeichnis/viamala-mobil-karte-mit-legende%20%281%29.png), [FAQ](https://viamiapass.com/faq/) |
 | Skilifte Avers | nicht in der Liste | - | [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html) |
 | San Bernardino Confin, Pian Cales | nicht in der Liste | - | [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html) |
 | Tschappina/Oberurmein | nicht in der Liste | - | [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html) |
@@ -42,7 +42,7 @@ Alle Quellen abgerufen am 27.12.2026. Jeder Link belegt die Angabe davor. "Nicht
 ### Was sonst je einmal enthalten ist
 - Winter: Mineralbad Andeer 2 h, Schlittenmiete bei Splügen Sport, Schlittenmiete Feldis, Schlittenmiete Sarn, Langlauf-Schnupperkurs Splügen, eine Filmvorstellung Kino Rätia, Kaffeepause Gyger, 1 Tag Coworking Thusis. [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html)
 - Museen gratis: Rheinwald, Bergbau Innerferrera, Bahnmuseum Albula, Domschatz Chur, Kabinetli Hinterrhein, Crestawald, mehrere in Chiavenna. [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html) Ob sie jetzt offen sind, wurde hier nicht geprüft.
-- Rabatte: 20 % Kirche und Ausstellung Zillis, 10 % auf Kaufartikel bei Splügen Sport. [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html) Mietmaterial ist beim Rabatt von Splügen Sport ausgenommen, also auch Schneeschuhe. [Detail](https://viamiapass.com/erlebnispartner-uebersicht/10-bei-spluegen-sport/)
+- Rabatte: 20 % Kirche und Ausstellung Zillis, 10 % auf Kaufartikel bei Splügen Sport. [Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html) Mietmaterial ist beim Rabatt von Splügen Sport ausgenommen, also wohl auch Schneeschuhe (Schluss). [Detail](https://viamiapass.com/erlebnispartner-uebersicht/10-bei-spluegen-sport/) 10 % auf Mietmaterial gibt es in der Sportwerkstatt Thusis/Oberurmein. [Übersicht](https://viamiapass.com/erlebnispartner-uebersicht/)
 - Langlaufkurs: Mo klassisch, Di Skating, 10-12 Uhr, Treffpunkt 09:45. [Detail](https://viamiapass.com/highlights/langlauf-schnupperkurs-in-der-langlaufschule-spluegen/) Mit Bus ab 10:18 nicht erreichbar.
 - 30 % auf Ski- und Schuhmiete Sarn: erst Mo-Fr 4.-22.1.2027. [Detail](https://viamiapass.com/erlebnispartner-uebersicht/30-auf-die-ski-und-schuhmiete-bei-schneesport-sarn/) Passt nicht zum Aufenthalt.
 - Piazza Culinaria: nächster Termin 19.2.2027. [Detail](https://viamiapass.com/highlights/piazza-culinaria-winter/)
@@ -74,7 +74,7 @@ Abfrage für 28.12. und 1.1. ab "Ferrera, Innerferrera", beide Tage gleich. [Fah
 | Letzte Talfahrt | [16:00](https://www.spluegen.ch/bergbahnen/status) | nicht extra genannt, mit 16:00 rechnen |
 | Preis zu Fuss | [Gondelfahrt CHF 17](https://app.viamiapass.com/shop/spluegen/) (Einzelfahrt) | [einfach 10, retour 19](https://viamala.ch/informieren/destination/domleschg/bergbahnen-feldis/ssf/tarife.html) |
 | Preis retour | nicht belegt | [19](https://viamala.ch/informieren/destination/domleschg/bergbahnen-feldis/ssf/tarife.html), ab Rhäzüns [37.80, Halbtax 28.40](https://viamala.ch/informieren/destination/domleschg/bergbahnen-feldis/ssf/tarife.html) |
-| Status 27.12. | [8 von 8 Anlagen offen](https://www.spluegen.ch/bergbahnen/status) | [Sesselbahn offen, 3 von 4 Anlagen](https://viamala.ch/informieren/aktuelles/wintersportberichte/feldis.html) |
+| Status 27.12. | [8 von 8 Anlagen offen](https://www.spluegen.ch/bergbahnen/status) | [Luftseilbahn, Sesselbahn und Tellerlift offen](https://viamala.ch/informieren/aktuelles/wintersportberichte/feldis.html) |
 | Telefon | [081 650 90 10](https://www.spluegen.ch/bergbahnen/status) | [081 655 10 00](https://viamala.ch/informieren/destination/domleschg/bergbahnen-feldis/ssf/betriebszeiten.html) |
 
 | | Sarn Dultschinas | Bergün Darlux |
@@ -95,7 +95,8 @@ Dazu:
 - Sarn: Alle Talabfahrten sind wegen Schneemangel zu. Skifahrer nehmen die Sesselbahn hinunter. [Bericht](https://viamala.ch/informieren/aktuelles/wintersportberichte/sarn-heinzenberg.html)
 - Sarn: Der Prospekt nennt Saisonstart 19.12. [Prospekt](https://viamala.ch/files/websites/viamala.ch/objects/prospekte-artikel/verschiedenes/SARN_Flyer_A65_2026+27_Web.pdf) Der Bericht nennt durchgehenden Betrieb ab 24.12. [Bericht](https://viamala.ch/informieren/aktuelles/wintersportberichte/sarn-heinzenberg.html)
 - Darlux: Skitourenticket CHF 26. [Tarife](https://www.berguen-filisur.graubuenden.ch/en/skiing-operating-times-prices)
-- Windregeln für Splügen, Sarn, Darlux: nicht belegt. Sondertage 31.12. und 1.1.: keine Änderung der Fahrzeiten gefunden.
+- Windregeln für Splügen, Sarn, Darlux: nicht belegt. 
+- Splügen: Am 31.12. ist abends Silvesterabend mit Nachtskifahren, 19:00-22:00. [Status](https://www.spluegen.ch/bergbahnen/status) Ob die Gondel dann für Fussgänger fährt: nicht belegt. Andere Zeiten für 31.12. und 1.1. habe ich bei keiner Bahn gefunden.
 
 ### Bahnen ohne Pass
 
@@ -153,16 +154,18 @@ Zeit und Höhenmeter der signalisierten Wege: ASTRA auf [map.geo.admin.ch](https
 - Zeitplan (eigene Rechnung): an 11:50, oben etwa 12:15, zurück etwa 14:35 ohne Pause. Letzte Bahn 15:50, Bus 16:03 ab Lescha. Mit Fussabstieg eher Bus 18:03, es wird dann dunkel.
 
 **Dultschinas-Lescha GR-W_704**
-- Offiziell bergauf beschrieben, [1307 m bis 1713 m](https://www.graubuenden.ch/de/touren/dultschinas-parkplatz-talstation-dultschinas). Über Spatla Bella und Plattas. Hinunter geht derselbe Weg, die Zeit dafür ist nicht belegt.
+- Offiziell bergauf beschrieben, [1307 m bis 1713 m](https://www.graubuenden.ch/de/touren/dultschinas-parkplatz-talstation-dultschinas). Über Spatla Bella und Plattas. Hinunter geht derselbe Weg: Eine andere offizielle Wanderung führt über Spatla Bella und Plattas [abwärts nach Lescha](https://www.graubuenden.ch/de/touren/tschappina-ueber-parsiras-nach-sarn). Die Zeit nur für diesen Abstieg ist nicht belegt.
+- Schlittenverleih in der Talstation Lescha. [graubuenden.ch](https://www.graubuenden.ch/de/touren/dultschinas-parkplatz-talstation-dultschinas)
 
 **Darlux-Schneeschuhtrail 527** (https://schweizmobil.ch/de/schneeschuhwandern/route-527)
 - Start und Ziel Alp Darlux, Bergstation Sektion 2. Dem Pistenrand und dem Grat entlang auf den Piz Darlux, 2642 m. Markiert. Aufstieg 1 h 30. Zurück auf demselben Weg. [graubuenden.ch](https://www.graubuenden.ch/de/touren/darlux-schneeschuhtrail)
 - Verleih: Mark Sport Bergün, 081 407 11 65. [graubuenden.ch](https://www.graubuenden.ch/de/touren/darlux-schneeschuhtrail)
 - Zeitplan (eigene Rechnung): an 12:12, mit Verleih oben etwa 13:15, zurück etwa 15:50. Letzte Talfahrt etwa 16:15. Knapp. Zug 17:46. Besser mit frühem Start.
+- Zu Fuss von Alp Darlux ins Tal im Winter: nicht belegt. Sesselbahn nehmen.
 - Gratgelände bis 2642 m bei Lawinenstufe 3: Status und Lage vorher erfragen.
 
 **Confin**
-- Kurze markierte Runde bei der Bergstation, 1929 bis 1951 m. [graubuenden.ch](https://www.graubuenden.ch/de/touren/confin-schneeschuhroute) Für CHF 20 wenig Weg. Der Hinweis "Offen" hat kein Datum.
+- Kurze markierte Runde bei der Bergstation, 1929 bis 1951 m. [graubuenden.ch](https://www.graubuenden.ch/de/touren/confin-schneeschuhroute) Für CHF 20 wenig Weg. Der Hinweis "Offen" hat kein Datum. Abstieg zu Fuss ins Dorf im Winter: nicht belegt.
 - Gebiet San Bernardino: 43.2 von 43 km Winterwege und 23.2 von 23 km Schneeschuhtrails offen. [Tagesmeldung](https://www.graubuenden.ch/de/aktivitaeten/winter/skifahren/skigebiete/san-bernardino)
 - Ab Dorf statt Bahn: 301 Pian Cales 6.4 km, 1 h 55, 195 Hm. Pont Nef 4 km, 1 h 28, 175 Hm (Schneeschuh). [Betreiber](https://sanbernardino-swissalps.com/escursioni)
 
@@ -183,7 +186,7 @@ Lawinenlage 27.12. laut Betreiber Splügen: erheblich, 3+, über 2000 m an Südw
 | [Piz de Mucia](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/1226/skitouren/5676) | Confin Basso | 4 h, 1330 m | ZS, 2967 m |
 
 - Tguma: leichteste Tour, meist flaches, hügeliges Gelände, selten Steilhänge. Für Einsteiger mit Ausbildung beschrieben. Einkehr Parsiras. [graubuenden.ch](https://www.graubuenden.ch/de/touren/skitour-den-tguma-am-heinzenberg-l) Wildruhezone "Tgoma" 20.12.-31.3., nur auf eingezeichneten Wegen. [API](https://api3.geo.admin.ch/rest/services/api/MapServer/identify)
-- Fulhorn: über Skihütte Feldis, Alp dil Plaun, Fulbergegg. Abfahrt auch nach Scheid oder Churwalden. [graubuenden.ch](https://www.graubuenden.ch/de/touren/skitour-feldis-fulhorn-ws)
+- Fulhorn: über Skihütte Feldis, Alp dil Plaun, Fulbergegg. Die Skipisten in Feldis waren am 27.12. um 07:32 noch zu (0 von 11 km). [Tagesmeldung](https://www.graubuenden.ch/en/activities/winter/skiing/ski-resorts/feldis) Abfahrt auch nach Scheid oder Churwalden. [graubuenden.ch](https://www.graubuenden.ch/de/touren/skitour-feldis-fulhorn-ws)
 - Guggernüll: erst Pistenabfahrt zur Tamboalp, dann Rietboda, Alt Säss, Schafsitabach, Südostrücken. Abfahrt ins Skigebiet oder ins Tal. [graubuenden.ch](https://www.graubuenden.ch/de/touren/skitour-spluegen-den-guggernuell-ws) An 11:02, Gipfel frühestens etwa 14:00 (eigene Rechnung).
 - Pizzo Tambo: mit Pickel und Steigeisen, Gipfelgrat ausgesetzt. [graubuenden.ch](https://www.graubuenden.ch/de/touren/skitour-spluegen-den-piz-tambo-zs) Für den Start nach dem Frühstück zu lang.
 - Lattenhorn: keine eigene Tour gefunden. Der Weg zum Tambo führt unterhalb vorbei. [graubuenden.ch](https://www.graubuenden.ch/de/touren/skitour-spluegen-den-piz-tambo-zs)
@@ -214,5 +217,6 @@ Lawinenlage 27.12. laut Betreiber Splügen: erheblich, 3+, über 2000 m an Südw
 - Pass: ob Berg- und Talfahrt an einem Tag sein müssen, und Rabatte im Paket "Grüazi in Avers & Ferrera". Auskunft 081 650 90 30 oder im Pass. [FAQ](https://viamiapass.com/faq/)
 - Confin: ob die Gondel selbst offen ist, nur aus "11 von 11" geschlossen.
 - Brambrüesch: Tagesstatus nicht geprüft.
+- Telefon San Bernardino, Savognin und Lenzerheide: nicht notiert.
 - maps.viamala.ch sperrt automatische Abrufe. Tourdaten kommen darum von graubuenden.ch und swisstopo.
 - Die Statusberichte von Feldis, Sarn, Avers und Tschappina kommen von infosnow.ch und sind in die verlinkten Seiten eingebettet. Stand 27.12.: Feldis 10:19, Sarn 07:14, Avers 09:47, Tschappina 08:28.

@@ -1,8 +1,8 @@
 // Inhalte. Quellen und Stand: daten/FAKTEN.md
 const TAGE = ['2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
-const ORT = { and:'Andeer', aus:'Ausserferrera', inn:'Innerferrera', cro:'Cröt', cre:'Cresta', pue:'Pürt', jup:'Juppa', juf:'Juf', spl:'Splügen', mat:'Mathon', suf:'Sufers', hin:'Hinterrhein', sbe:'San Bernardino', fed:'Feldis, Sesselbahn', loh:'Lohn', fur:'San Bernardino, Du Lagh', era:'Lenzerheide, Rothornbahn', spo:'Lenzerheide, Val Sporz', spu:'Brambrüesch, Bergstation', rog:'Parsonz', ten:'Tenna', dum:'Wergenstein', gla:'Tschappina, Glaspass', mel:'Lantsch' };
-const PKT = { and:[46.6035,9.4262,985], inn:[46.5211,9.4429,1475], juf:[46.4535,9.5482,2020], tan:[46.5307,9.3150,2150], mat:[46.6479,9.4000,2008], rhw:[46.5520,9.3190,1460], drb:[46.7966,9.4950,2120], sbe:[46.4958,9.1711,2066], sbd:[46.4500,9.1980,1700], lzh:[46.7350,9.5600,1700], sav:[46.6100,9.5800,1650], saf:[46.7100,9.3400,1950] };
-const TEL = { pesko:'+41813851010', brambus:'+41812501946', capri:'+41816307172', beverin:'+41816511323', safien:'+41816306016', alp:'+41816671213', dettli:'+41816671166', bad:'+41816611878', post:'+41816611126', cap:'+41816508822', walser:'+41816671128', bergalga:'+41816671168', edel:'+41816611827', fravi:'+41816600101', bahn:'+41816509010', guide:'+41791023365', info:'+41816509030', splsport:'+41816641919', tipi:'+41794595059', munt:'+41765480126', jufedel:'+41816671134', suretta:'+41816509550', boden:'+41816509090', avers:'+41816508800', feldis:'+41816551000', fullski:'+41768341669', lumbreida:'+41918321567', mutta:'+41816301558', speluca:'+41815521100', banzer:'+41816512038', rufbus:'+41848000848' };
+const ORT = { and:'Andeer', aus:'Ausserferrera', inn:'Innerferrera', cro:'Cröt', cre:'Cresta', pue:'Pürt', jup:'Juppa', juf:'Juf', spl:'Splügen', mat:'Mathon', suf:'Sufers', hin:'Hinterrhein', sbe:'San Bernardino', fed:'Feldis, Sesselbahn', loh:'Lohn', fur:'San Bernardino, Du Lagh', era:'Lenzerheide, Rothornbahn', spo:'Lenzerheide, Val Sporz', spu:'Brambrüesch, Bergstation', rog:'Parsonz', ten:'Tenna', dum:'Wergenstein', gla:'Tschappina, Glaspass', mel:'Lantsch', sar:'Sarn, Lescha', bgn:'Bergün' };
+const PKT = { and:[46.6035,9.4262,985], inn:[46.5211,9.4429,1475], juf:[46.4535,9.5482,2020], tan:[46.5307,9.3150,2150], mat:[46.6479,9.4000,2008], rhw:[46.5520,9.3190,1460], drb:[46.7966,9.4950,2120], sbe:[46.4958,9.1711,2066], sbd:[46.4500,9.1980,1700], lzh:[46.7350,9.5600,1700], sav:[46.6100,9.5800,1650], saf:[46.7100,9.3400,1950], dar:[46.6245,9.7800,2400] };
+const TEL = { sarn:'+41816512881', darlux:'+41814071152', mark:'+41814071165', pesko:'+41813851010', brambus:'+41812501946', capri:'+41816307172', beverin:'+41816511323', safien:'+41816306016', alp:'+41816671213', dettli:'+41816671166', bad:'+41816611878', post:'+41816611126', cap:'+41816508822', walser:'+41816671128', bergalga:'+41816671168', edel:'+41816611827', fravi:'+41816600101', bahn:'+41816509010', guide:'+41791023365', info:'+41816509030', splsport:'+41816641919', tipi:'+41794595059', munt:'+41765480126', jufedel:'+41816671134', suretta:'+41816509550', boden:'+41816509090', avers:'+41816508800', feldis:'+41816551000', fullski:'+41768341669', lumbreida:'+41918321567', mutta:'+41816301558', speluca:'+41815521100', banzer:'+41816512038', rufbus:'+41848000848' };
 const WEGE = [
  { id:'avers', ger:['spikes'], g:'tag', grp:'juf', lang:1, haupt:1, name:'Grosser Avers-Tag', nr:'375', art:'offen', wx:'juf', ort:'pue', gpx:'avers', zeit:'4 h 40', km:13.2, hm:560, spaet:{zeit:'3 h 50',km:11.1,hm:440},
    kurz:'Von Pürt zu Fuss durchs ganze Hochtal bis Juf und weiter zur Jufer Alp auf 2250 m.',
@@ -23,12 +23,12 @@ const WEGE = [
    achtung:'Ruf vorher an, ob die Gondel fährt.',
    kurz:'Mit der Gondel auf 2140 m, eine Runde mit weiter Sicht, danach 700 Höhenmeter hinunter.',
    text:'Oben gehst du die Panoramarunde. Mit der ersten Gondel erlebst du dort um 09:05 den Sonnenaufgang. Dann führt der Tambo-Talweg über Lattenstafel und Bodmenstafel ins Dorf. Wer mehr will, geht umgekehrt: 3 bis 4 Stunden hinauf und mit der Gondel zurück.',
-   wissen:['Beide Wege sind als Winterwanderwege geführt und waren am 25.12. begehbar.','Der Via Mia Pass enthält einmal die Retourfahrt.','Statt zu Fuss kannst du ab der Mittelstation Blachtaboda auch mit dem Schlitten hinunter: 2 km, 280 Höhenmeter.'],
+   wissen:['Die erste Gondel fährt um 8:30 Uhr, die letzte ins Tal um 16 Uhr.','Beide Wege sind als Winterwanderwege geführt und waren am 25.12. begehbar.','Statt zu Fuss kannst du ab der Mittelstation Blachtaboda auch mit dem Schlitten hinunter: 2 km, 280 Höhenmeter.'],
    mit:['Spikes','Warme Jacke zum Warten','Sonnenbrille'], ruhe:'weite', tel:['Bergbahnen Splügen','bahn'], link:['Lifte und Wege heute','https://www.spluegen.ch/bergbahnen/status/'] },
  { id:'schams', ger:['spikes'], g:'tag', lang:1, haupt:1, reg:'sch', ess:'and', name:'Mit Spikes durchs Schams, dann ins Bad', art:'wald', wx:'and', ort:'and', gpx:'schams', zeit:'3 h 05', km:10, hm:215,
    kurz:'Andeer, Clugin, Donat, Zillis und am Rhein zurück. Zum Schluss ins 34 Grad warme Wasser.',
    text:'Die sanfteste Tagestour, tief unten im Tal. Du gehst über die Dörfer am Hang nach Zillis, schaust dort die bemalte Holzdecke an und folgst dem Rheinufer zurück nach Andeer.',
-   wissen:['Zwei Winterwanderwege der Region. Hier liegt am wenigsten Schnee, dafür kann es eisig sein.','Die Kirche in Zillis ist von 10 bis 17.30 Uhr offen.','Zwei Stunden Bad sind im Via Mia Pass einmal inklusive.'],
+   wissen:['Zwei Winterwanderwege der Region. Hier liegt am wenigsten Schnee, dafür kann es eisig sein.','Die Kirche in Zillis ist von 10 bis 17.30 Uhr offen.'],
    mit:['Spikes','Badesachen'], ruhe:'schauen', tel:['Mineralbad','bad'] },
  { id:'dreib', ger:['schuhe'], leih:'mutta', g:'gipfel', wt:'signalisiert', lang:1, haupt:1, reg:'dr', wild:1, name:'Gipfel: Dreibündenstein, 2160 m', nr:'GR 5', art:'offen', wx:'drb', ort:'fed', gpx:'dreib', zeit:'4 h 10', km:8.4, hm:500,
    achtung:'Ruf vorher bei der Sesselbahn an: Läuft sie, gibt es Schneeschuhe?',
@@ -112,6 +112,42 @@ const WEGE = [
   text:'Von Juf geht es gegenüber dem Dorf geradeaus in den Nordosthang und bis auf den Gipfel.',
   wissen:['Skitour des SAC, Stufe WS, also eine Stufe schwerer als Grosshorn oder Hüreli.','8 % der Spur sind steiler als 30 Grad, und mehr als ein Viertel liegt unter steilen Hängen.','Der Hang schaut nach Nordosten. Dort warnt das Bulletin oft zuerst.'],
   mit:['Schneeschuhe und Stöcke','LVS, Schaufel, Sonde','Winddichte Jacke','Karte offline','Thermosflasche','Stirnlampe'], ruhe:'weite', tel:['Bergsportschule Grischa','guide'], link:['Route beim SAC','https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/2198/skitouren/5830'] },
+ // Touren ab Bergbahn (Plan 16): Zeiten, Preise und Quellen in daten/bahnen.md, Messwerte in daten/skitouren.json
+ { id:'feldisrund', ger:['spikes'], g:'tag', grp:'mutta', haupt:1, reg:'dr', name:'Panoramaweg Feldis', nr:'373', art:'offen', wx:'drb', ort:'fed', gpx:'feldisrund', zeit:'1 h 40', km:5.1, hm:155,
+  achtung:'Ruf vorher bei der Sesselbahn an, bei Wind steht sie.',
+  kurz:'Mit der Sesselbahn auf fast 2000 m und oben eine sonnige Runde. Hinunter geht es mit dem Schlitten.',
+  text:'Die Runde beginnt bei der Bergstation Mutta und führt um den Tgom Aulta über die Alp dil Plaun. Du siehst Piz Beverin, Tödi und Calanda. Danach nimmst du die Sesselbahn oder fünf Kilometer Schlittelbahn hinunter.',
+  wissen:['Signalisierter Winterweg 373, am 27.12. offen. Der Zustand war meist begehbar.','Der Weg quert Wildruhezonen. Erlaubt ist nur der markierte Weg.','Die Sesselbahn fährt Montag bis Samstag 9.30 bis 16 Uhr, sonntags ab 9 Uhr. Eine Fahrt kostet CHF 10, hin und zurück 19.','Zu Fuss hinunter: Einen Winterweg ins Dorf habe ich nicht gefunden. Nimm Bahn oder Schlitten.','Skihütte Feldis und Alp Raguta hatten am 27.12. offen.'],
+  mit:['Spikes','Sonnenbrille','Winddichte Jacke'], ruhe:'weite', tel:['Sesselbahn Feldis','feldis'], link:['Weg 373 bei SchweizMobil','https://schweizmobil.ch/de/winterwandern/route-373'] },
+ { id:'sarnrund', ger:['spikes'], g:'tag', grp:'sarn', haupt:1, reg:'gl', name:'Sarneralprunde am Heinzenberg', art:'offen', wx:'saf', ort:'sar', gpx:'sarnrund', zeit:'2 h 20', km:5.6, hm:335,
+  achtung:'Die Sesselbahn hört um 15:50 auf. Sei eine Viertelstunde vorher dort.',
+  kurz:'Höhenweg über der Baumgrenze mit drei Einkehren. Die Sonne kommt hier früh und bleibt lang.',
+  text:'Von der Bergstation Dultschinas gehst du über Parsiras zur Sarneralp und wieder zurück. Der höchste Punkt liegt auf 1951 m, gegenüber stehen die Berge des Domleschg.',
+  wissen:['Signalisierter Winterweg, am 27.12. offen und gut.','Über dem Weg stehen keine hohen Steilhänge.','Die Sesselbahn fährt täglich 9 bis 15:50 Uhr. Eine Fahrt kostet CHF 13, hin und zurück 19.','Zu Fuss hinunter: ein eigener Winterweg führt in 3 km und 415 Höhenmetern nach Lescha. Dann nimmst du den späteren Bus und gehst mit Stirnlampe.','Einkehren kannst du in Parsiras, in der Älplibar und in Dultschinas.'],
+  mit:['Spikes','Sonnenbrille','Thermosflasche'], ruhe:'weite', tel:['Sesselbahn Sarn','sarn'], link:['Tour bei Graubünden','https://www.graubuenden.ch/de/touren/sarneralprunde-dultschegnas-parsiras-sarneralp-dultschinas'] },
+ { id:'tguma', ger:['schuhe','lvs'], leih:'vor', g:'gipfel', grp:'sarn', wt:'Ski L', frei:1, haupt:1, st30:2, reg:'gl', name:'Gipfel: Tguma, 2162 m', art:'offen', wx:'saf', ort:'sar', gpx:'tguma', zeit:'2 h 45', km:4.8, hm:465,
+  achtung:'Bist du um 14:15 nicht oben, kehr um. Die Sesselbahn hört um 15:50 auf.',
+  kurz:'Mit der Bahn hinauf und dann nur noch 460 Höhenmeter: der kürzeste Weg auf einen Gipfel.',
+  text:'Ab Dultschinas geht es durch flaches, hügeliges Gelände auf den Rücken zwischen Heinzenberg und Safiental.',
+  wissen:['Leichte Skitour des SAC, Stufe L, 1½ Stunden Aufstieg.','2 % der Spur sind steiler als 30 Grad, nur ein paar Meter am Gipfel. Hohe Steilhänge stehen nicht darüber.','Zu Fuss hinunter: Ab Dultschinas gibt es einen Winterweg nach Lescha, 415 Höhenmeter. Mit der Bahn sind es CHF 19 hin und zurück ohne Pass.','Auf der Piste gehst du nur am Rand und nur, solange die Bahn läuft.','Nebenan liegt die Wildruhezone Tgoma. Bleib auf der Spur.'],
+  mit:['Schneeschuhe und Stöcke','LVS, Schaufel, Sonde','Winddichte Jacke','Karte offline'], ruhe:'weite', tel:['Sesselbahn Sarn','sarn'], link:['Route beim SAC','https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/6232/skitouren/5043'] },
+ { id:'guggernuell', ger:['schuhe','lvs'], leih:'splv', g:'gipfel', grp:'tanatz', wt:'Ski WS', frei:1, lang:1, haupt:1, st30:1, reg:'rh', name:'Gipfel: Guggernüll, 2886 m', art:'offen', wx:'tan', ort:'spl', gpx:'guggernuell', zeit:'5 h', km:7.5, hm:865,
+  achtung:'Nur mit der ersten Gondel. Bist du um 12:30 nicht oben, kehr um.',
+  kurz:'Hoch über dem Rheinwald, mit der Gondel als Starthilfe.',
+  text:'Von der Tanatzhöhi gehst du über die Tamboalp in den Südosthang und über den Rücken zum Gipfel. Zurück nimmst du dieselbe Spur bis zur Gondel.',
+  wissen:['Skitour des SAC, Stufe WS, 2½ Stunden Aufstieg ab der Bergstation. Das erste Stück läuft über die Piste: Bleib ganz am Rand.','1 % der Spur ist steiler als 30 Grad, ein Viertel liegt unter hohen Steilhängen.','Die letzte Gondel ins Tal fährt um 16 Uhr. Zu Fuss kommst du über den Winterweg Tambo-Tal ins Dorf, 700 Höhenmeter.','Auf der Piste gehst du nur, solange die Gondel läuft.','Splügen meldete am 27.12. Lawinengefahr 3+ über 2000 m.'],
+  mit:['Schneeschuhe und Stöcke','LVS, Schaufel, Sonde','Winddichte Jacke','Karte offline','Thermosflasche'], ruhe:'weite', tel:['Bergbahnen Splügen','bahn'], link:['Route beim SAC','https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/869/skitouren/2560'] },
+ { id:'darlux', ger:['schuhe'], leih:'mark', g:'gipfel', wt:'signalisiert', lang:1, haupt:1, st30:6, reg:'al', name:'Gipfel: Piz Darlux, 2642 m', nr:'527', art:'offen', wx:'dar', ort:'bgn', gpx:'darlux', zeit:'2 h 35', km:3.1, hm:395,
+  achtung:'Frag vorher bei der Bahn, ob der Trail offen ist.',
+  kurz:'Ein Gipfel auf markierter Spur, hoch über der Albulabahn. Die Sesselbahn trägt dich fast hinauf.',
+  text:'Von der Alp Darlux folgst du dem Pistenrand und dem Grat auf den Piz Darlux. Zurück geht es auf demselben Weg.',
+  wissen:['Signalisierter Schneeschuhtrail 527, 1½ Stunden Aufstieg. Ob er heute offen ist, habe ich nicht gefunden.','6 % der Spur sind steiler als 30 Grad, vor allem nach Nordwesten unter dem Gipfel.','Der Zug von Thusis nach Bergün steht nicht im Pass und kostet extra.','Die obere Sektion fährt von 9:15 bis 16:15 Uhr. Danach sind die Pisten gesperrt, dort wird gesprengt.','Zu Fuss hinunter: Einen Winterweg habe ich nicht gefunden. Nimm die Bahn.'],
+  mit:['Schneeschuhe und Stöcke','Winddichte Jacke','Sonnenbrille','Thermosflasche'], ruhe:'weite', tel:['Sesselbahn Darlux','darlux'], link:['Trail 527','https://www.graubuenden.ch/de/touren/darlux-schneeschuhtrail'] },
+ { id:'glaserrund', ger:['spikes'], g:'tag', grp:'glas', haupt:1, reg:'gl', name:'Glaserrunde ab Glaspass', art:'offen', wx:'saf', ort:'gla', gpx:'glaserrund', zeit:'2 h 20', km:6.2, hm:315,
+  kurz:'Ruhiger Höhenweg zwischen Heinzenberg und Safiental. Der Bus fährt bis auf den Pass.',
+  text:'Vom Glaspass gehst du die grün ausgeschilderte Runde über Obergmeind und wieder zurück. Fast der ganze Weg liegt offen in der Sonne, der höchste Punkt auf 1946 m.',
+  wissen:['Signalisierter Winterweg, am 27.12. offen.','Über dem Weg stehen keine hohen Steilhänge.','Der Bus zum Glaspass ist im Via Mia Pass dabei.'],
+  mit:['Spikes','Picknick','Thermosflasche'], ruhe:'gehen', tel:['Berggasthaus Beverin','beverin'], link:['Tour bei Graubünden','https://www.graubuenden.ch/de/touren/glaserrunde-obergmeind-glaspass-obergmeind'] },
  // Schneeschuhtouren vom 27.12.: Quellen, Hanganteile und Grenzen in daten/schneeschuh.md. max = höchste Lawinenstufe trotz Signalisation
  { id:'furestin', ger:['schuhe'], leih:'sbe', g:'schnee', grp:'suossa', haupt:1, reg:'sb', name:'Furestin, durchs Hochmoor von Suossa', nr:'557', art:'wald', wx:'sbd', ort:'fur', gpx:'furestin', zeit:'2 h', km:3.6, hm:215,
   achtung:'Ob der Trail heute offen ist, sagt dir der Verleih.',
@@ -123,7 +159,7 @@ const WEGE = [
   achtung:'Die letzte Gondel ins Tal fährt um 16:30.',
   kurz:'430 Höhenmeter durch verschneiten Wald. Hinunter schwebst du mit der Rothornbahn.',
   text:'Der Trail steigt ziemlich direkt von der Talstation der Rothornbahn zur Mittelstation Scharmoin auf 1900 m. Oben gibt es etwas Warmes, dann nimmst du die Gondel.',
-  wissen:['Signalisierter Schneeschuhtrail 521, mittel. Am 27.12. um 18:41 als offen gemeldet.','4 % der Spur sind steiler als 30 Grad, 3 % liegen unter hohen Steilhängen.','Die zwei Runden oben bei Scharmoin waren am 27.12. geschlossen.','Den Preis der Talfahrt habe ich nicht gefunden.'],
+  wissen:['Signalisierter Schneeschuhtrail 521, mittel. Am 27.12. um 18:41 als offen gemeldet.','4 % der Spur sind steiler als 30 Grad, 3 % liegen unter hohen Steilhängen.','Die zwei Runden oben bei Scharmoin waren am 27.12. geschlossen.','Die Talfahrt ab Scharmoin kostet CHF 19. Der Via Mia Pass gilt hier nicht.'],
   mit:['Schneeschuhe und Stöcke','Thermosflasche'], ruhe:'gehen', tel:['Pesko Fadail','pesko'], link:['Heute offen?','https://arosalenzerheide.swiss/en/Lenzerheide/Winter/More-winter-activities/Snowshoeing'] },
  { id:'sporz', ger:['schuhe'], leih:'lenz', g:'schnee', haupt:1, reg:'lz', name:'Val Sporz, Runde zum Weiler', nr:'523', art:'wald', wx:'lzh', ort:'spo', gpx:'sporz', zeit:'2 h 15', km:5.1, hm:205,
   kurz:'Sanfte Runde zum Weiler Sporz. Kaum etwas ist hier steil.',
@@ -134,7 +170,7 @@ const WEGE = [
   achtung:'Ab 1. Januar gilt am Rand der Wildruhezone Pizokel: nur auf dem Weg.',
   kurz:'Fast ganz im Wald, darum auch bei Schneefall schön. Die Bahn bringt dich aus der Stadt hinauf.',
   text:'In Chur steigst du in die Bahn nach Brambrüesch. Oben beginnt eine kurze Runde durch den Wald, und danach kannst du bei der Bergstation einkehren.',
-  wissen:['Signalisierter Schneeschuhtrail 534. Ob er heute offen ist, habe ich nirgends gefunden. Frag bei der Bahn.','Kurze Stücke im Wald sind steil, hohe Steilhänge stehen nicht darüber.','Die Bahn fährt bis 17 Uhr alle 20 Minuten. Hin und zurück CHF 36, mit Halbtax 18.'],
+  wissen:['Signalisierter Schneeschuhtrail 534. Ob er heute offen ist, habe ich nirgends gefunden. Frag bei der Bahn.','Kurze Stücke im Wald sind steil, hohe Steilhänge stehen nicht darüber.','Die Bahn fährt bis 17 Uhr alle 20 Minuten. Hin und zurück CHF 36, mit Halbtax 18. Der Via Mia Pass gilt hier nicht.'],
   mit:['Schneeschuhe und Stöcke','Thermosflasche'], ruhe:'stille', tel:['AIS-Sportschule','brambus'], link:['Bahn und Preise','https://www.churbergbahnen.ch/de/Bergbahnen/Betriebszeiten-Tarife'] },
  { id:'roggi', ger:['schuhe'], leih:'vor', g:'schnee', lang:1, haupt:1, reg:'sv', name:'Roggi\'s Trail über Parsonz', nr:'574', art:'wald', wx:'sav', ort:'rog', gpx:'roggi', zeit:'2 h 40', km:4.8, hm:362,
   achtung:'Bis 31. Dezember fährt nach der Tour erst um 17:09 ein Bus.',
@@ -205,7 +241,7 @@ const WEGE = [
  { id:'tanatz', ger:['spikes'], g:'halb', grp:'tanatz', reg:'rh', achtung:'Ruf vorher an, ob die Gondel fährt.', name:'Gondel zur Tanatzhöhi', art:'offen', haupt:1, wx:'tan', ort:'spl', zeit:'2 bis 4 h', sonne:null,
    kurz:'Mit der Gondel auf über 2000 m, oben spazieren und in der Sonne sitzen. Ganz ohne Ski.',
    text:'Die Bergbahnen Splügen fahren dich hinauf. Oben gibt es gepfadete Winterwanderwege, eine Terrasse und heisse Schoggi. Danach lohnt sich das Dorf Splügen mit seinen Säumerhäusern und dem Museum Rheinwald, das ohne Personal täglich offen ist.',
-   wissen:['Retourfahrt und Museum sind im Via Mia Pass je einmal inklusive.','Ruf vorher an, ob Bahn und Wege offen sind. Bei starkem Wind steht die Gondel.'], ruhe:'weite', tel:['Bergbahnen Splügen','bahn'] },
+   wissen:['Die Gondel fährt von 8:30 bis 16 Uhr. Hinunter geht es auch zu Fuss, auf dem Winterweg Tambo-Tal mit 700 Höhenmetern.','Bleib auf den Winterwegen, nicht auf der Piste.','Das Museum ist im Via Mia Pass dabei.','Ruf vorher an, ob Bahn und Wege offen sind. Bei starkem Wind steht die Gondel.'], ruhe:'weite', tel:['Bergbahnen Splügen','bahn'] },
  { id:'kehren', ger:['frag'], g:'klein', grp:'niemet', steil:18, haupt:1, name:'Zu den Kehren im Val Niemet', art:'wald', wx:'inn', ort:'inn', gpx:'kehren', zeit:'1 h 40', km:3.3, hm:240,
   achtung:'Frag beim Frühstück, ob der Fahrweg gespurt ist.',
   kurz:'Ab Haustür auf dem Fahrweg hinauf, bis du über dem Dorf stehst.',
@@ -280,7 +316,18 @@ const WWK='https://map.geo.admin.ch/?layers=ch.astra.winterwanderwege', OFF = {
  dumagns:['Tour bei Graubünden Ferien'], cap:['Schneeschuhtour von Viamala Tourismus'], macsur:['Schneeschuhtour von Viamala Tourismus'],
  rappa:['Schneeschuhtour des SAC'], faller:['Schneeschuhtour des SAC'], suretta:['Schneeschuhtour des SAC'], flue:['Schneeschuhtour des SAC'], glaser:['Schneeschuhtour des SAC'], suossa:['Schneeschuhtour des SAC'], bles:['Schneeschuhtour des SAC'],
  grosshorn:['Skitour des SAC, Stufe L'], grimsla:['Skitour des SAC, Stufe L'], huereli:['Skitour des SAC, Stufe L'], hoejabuel:['Skitour des SAC, Stufe L'], boedagrat:['Skitour des SAC, Stufe L'], rappalohn:['Skitour des SAC, Stufe L'], wengahorn:['Skitour des SAC, Stufe WS'],
+ feldisrund:['Winterweg bei SchweizMobil'], sarnrund:['Winterweg bei Graubünden Ferien'], glaserrund:['Winterweg bei Graubünden Ferien'], tguma:['Skitour des SAC, Stufe L'], guggernuell:['Skitour des SAC, Stufe WS'], darlux:['Signalisierter Schneeschuhtrail'],
  schlitten:['Schlittelbahn'], rodel:['Schlittelbahn'], eis:['Kurs mit Bergführer'], schneeschuh:['Tour mit Bergführer'] };
+// Via Mia Pass: was je Aufenthalt einmal gratis ist. Quelle viamala.ch, daten/bahnen.md. [Name, Preis ohne Pass, Touren]
+const PASS = {
+ tan:['Gondel Tanatzhöhi, hin und zurück','Die einfache Fahrt kostet CHF 17',['tanatz','tanatzfrueh','guggernuell']],
+ mutta:['Sesselbahn Feldis, hin und zurück','Hin und zurück kostet sie CHF 19',['feldisrund','dreib']],
+ sarn:['Sesselbahn Sarn, hin und zurück','Hin und zurück kostet sie CHF 19',['sarnrund','tguma']],
+ darlux:['Sesselbahn Darlux bei Bergün, hin und zurück','Den Preis zu Fuss sagt dir die Bahn',['darlux']],
+ bad:['Zwei Stunden Mineralbad Andeer','Zwei Stunden kosten CHF 23',['bad','schams']],
+ schl:['Schlittenmiete bei Splügen Sport','Den Preis sagt dir Splügen Sport',['rodel']],
+ kino:['Ein Film im Kino Rätia in Thusis','Den Preis sagt dir das Kino',['kino']],
+ museum:['Museum Rheinwald in Splügen','Den Preis siehst du vor Ort',[]] };
 const ESSEN = [
  { id:'alp', p:[46.52107,9.44307], bild:'https://alpenroseferrera.ch/s3/b/wsw.website.8929/public/images/pages/20240209-190914-edit.jpeg', q:'alpenroseferrera.ch', name:'Gasthaus Alpenrose', ort:'Innerferrera, im Haus', tel:'alp', auf:{0:[9,17],3:[9,18],4:[9,18],5:[9,21],6:[9,21]}, extra:{'2026-12-31':'Silvestermenü ab 19 Uhr'},
    iss:'Steinbock-Cannelloni (26.50), Hirschburger mit Hirsch aus Innerferrera (30), Rindsragout mit Steinpilzen (35.50). Vegetarisch: Randenrisotto (25.50).', gut:'Fleisch und Käse kommen aus dem Tal, das Brot ruht 48 Stunden.', satz:'Warme Küche 11.30 bis 19.30 Uhr, abends mit Reservation.', url:'https://alpenroseferrera.ch' },
@@ -370,6 +417,13 @@ const PLAN = {
  rappaSo:[{ziel:['mat_hin','08:00']},['+5','Aufstieg, rund 3 Stunden. Bist du um 13:15 nicht oben, geh denselben Weg zurück. Ab Mathon fährt der Bus um 15:40'],['13:20','Vom Gipfel hinunter nach Lohn, 1½ bis 2 Stunden'],{ziel:['loh_rueck','15:30'],dazu:'Beim Umsteigen in Andeer bleibt gut eine Stunde. Iss dort warm in der Beiz der Post.'}],
  faller:[{bus:['inn','juf','07:00']},['+10','Aufstieg, rund 3 Stunden'],['11:15','Am Pass. Spätestens um 12 Uhr umkehren'],{bus:['juf','inn','14:45']}],
  fallerSo:[{bus:['inn','juf','09:00']},['+10','Aufstieg, rund 3 Stunden. Um 12 Uhr drehst du um, wo du auch bist'],{bus:['juf','inn','15:45']}],
+ feldisrund:[{ziel:['fed_hin','08:45']},['+15','Mit der Sesselbahn auf die Mutta'],['12:55','Panoramaweg über die Alp dil Plaun, 1 Stunde 40'],['14:40','Mit Sesselbahn oder Schlitten hinunter. Die letzte Bahn fährt um 16 Uhr'],{ziel:['fed_rueck','15:10']}],
+ sarnrund:[{ziel:['sar_hin','08:45']},['+10','Mit der Sesselbahn nach Dultschinas'],['12:15','Über Parsiras zur Sarneralp, 2 Stunden 20'],['14:45','Zurück in Dultschinas, etwas Warmes. Die letzte Bahn fährt um 15:50'],{ziel:['sar_rueck','16:00']}],
+ tguma:[{ziel:['sar_hin','08:45']},['+10','Mit der Sesselbahn nach Dultschinas'],['12:15','Aufstieg, gut 1½ Stunden'],['14:00','Gipfel, 2162 m. Bist du um 14:15 nicht oben, kehr um'],['15:20','Zurück in Dultschinas. Die letzte Bahn fährt um 15:50'],{ziel:['sar_rueck','16:00']}],
+ guggernuell:[{ziel:['spl_hin','07:00']},['+17','Mit der ersten Gondel zur Tanatzhöhi. Die Schneeschuhe hast du am Vortag geholt'],['08:50','Über die Tamboalp und in den Südosthang, gut 3 Stunden'],['12:00','Gipfel, 2886 m. Bist du um 12:30 nicht oben, kehr um'],['14:15','Zurück auf der Tanatzhöhi, mit der Gondel ins Tal'],{ziel:['spl_rueck','16:30']}],
+ darlux:[{ziel:['bgn_hin','07:00']},['+15','Schneeschuhe bei Mark Sport holen, dann mit der Sesselbahn hinauf'],['10:30','Am Grat entlang, 1½ Stunden'],['12:00','Piz Darlux, 2642 m'],['13:40','Mit der Bahn hinunter, Schneeschuhe zurückgeben'],{ziel:['bgn_rueck','14:30']}],
+ darluxSo:[{ziel:['bgn_hin','08:00']},['+15','Schneeschuhe bei Mark Sport holen, dann mit der Sesselbahn hinauf'],['11:30','Am Grat entlang, 1½ Stunden'],['13:00','Piz Darlux, 2642 m. Spätestens um 13:45 umkehren'],['14:40','Mit der Bahn hinunter, Schneeschuhe zurückgeben'],{ziel:['bgn_rueck','15:30']}],
+ glaserrund:[{ziel:['gla_hin','08:45']},['+5','Auf die grün ausgeschilderte Runde'],['14:40','Zurück am Glaspass, aufwärmen im Berggasthaus, falls es offen ist'],{ziel:['gla_rueck','15:45']}],
  grosshorn:[{bus:['inn','pue','08:45']},['+10','Über den Averser Rhein und in die Aufstiegsspur, rund 3 Stunden'],['12:45','Gipfel, 2780 m. Bist du um 13:15 nicht oben, kehr um'],['14:50','Zurück in Pürt'],{bus:['pue','inn','14:55']}],
  grimsla:[{bus:['inn','cre','08:45']},['+15','Ab Underplatta den Südhang hinauf, gut 2½ Stunden'],['12:25','Gipfel, 2651 m. Bist du um 13:15 nicht oben, kehr um'],['14:10','Zurück in Cresta, etwas Warmes im Hotel Capetta'],{bus:['cre','inn','14:55']}],
  huereli:[{bus:['inn','cre','08:45']},['+10','Gleich über dem Dorf hinauf, knapp 3 Stunden'],['12:30','Gipfel, 2761 m. Bist du um 13:15 nicht oben, kehr um'],['14:20','Zurück in Cresta, etwas Warmes im Hotel Capetta'],{bus:['cre','inn','14:55']}],
@@ -422,6 +476,7 @@ const VERLEIH = [
  ['Lumbreida Sport, San Bernardino','lumbreida','Gegenüber von Fullski, verleiht auch Schneeschuhe. Zeiten und Preise am Telefon.'],
  ['Pesko Fadail, Lenzerheide','pesko','Für die Trails 521, 523 und 524. Preise und Zeiten am Telefon.'],
  ['AIS-Sportschule, Brambrüesch','brambus','Im Brambus Center beim Skilift oben, für den Spundis Trail. Preise und Zeiten am Telefon.'],
+ ['Mark Sport, Bergün','mark','Für den Trail auf den Piz Darlux. Preise und Zeiten am Telefon.'],
  ['Dettli-Sport, Juppa','dettli','Verkauft Spikes und verleiht Schlitten. Frag, ob es auch Schneeschuhe gibt. Täglich 9 bis 11.30 und 13 bis 17 Uhr.'],
  ['Bergsportschule Grischa','guide','Guide, Eisklettern, LVS, Schaufel und Sonde.']
 ];
@@ -429,6 +484,7 @@ const VERLEIH = [
 const GER = { schuhe:['Schneeschuhe nötig','voll'], spikes:['Spikes reichen',''], lvs:['Lawinenset üblich',''], schlitten:['Schlitten',''], eis:['Steigeisen und Pickel','voll'], frag:['Spikes, nach Neuschnee vorher fragen',''], nichts:['Keine Ausrüstung',''] };
 // Woher die Schneeschuhe für eine Tour kommen: Feld leih in WEGE. [Text, Kurzform, Telefon]
 const LEIHE = {
+ mark:['Schneeschuhe mietest du vor Ort bei Mark Sport in Bergün. Den Preis sagt dir das Telefon.','vor Ort in Bergün','mark'],
  mutta:['Schneeschuhe mietest du vor Ort bei Mutta Sport an der Sesselbahn: CHF 15, mit Stöcken CHF 20.','vor Ort, CHF 20 mit Stöcken','mutta'],
  sbe:['Schneeschuhe mietest du vor Ort bei Fullski oder gegenüber bei Lumbreida Sport: CHF 20, mit Stöcken CHF 30.','vor Ort, CHF 30 mit Stöcken','fullski'],
  spl:['Schneeschuhe mietest du vor Ort bei Splügen Sport: CHF 21.','vor Ort, CHF 21','splsport'],

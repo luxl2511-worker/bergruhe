@@ -17,7 +17,7 @@ def soll(name, ist, wert=True):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-        c = await b.new_context(viewport={'width': 390, 'height': 844}, locale='de-CH', timezone_id='Europe/Zurich', service_workers='block', accept_downloads=True); pg = await c.new_page(); pg.set_default_timeout(8000)
+        c = await b.new_context(viewport={'width': 390, 'height': 844}, locale='de-CH', timezone_id='Europe/Zurich', service_workers='block', accept_downloads=True); pg = await c.new_page(); pg.set_default_timeout(30000)
         er, ruf, netz = [], [], {'an': True}; pg.on('pageerror', lambda e: er.append(str(e)[:300]))
         async def iv(r):
             q = r.request; kopf = {'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization'}

@@ -13,8 +13,8 @@ async def main():
         await c.set_offline(True); await pg.reload(); await pg.wait_for_timeout(1500)
         print('offline titel:', await pg.text_content('h1'), '| tagebuch:', await pg.input_value('#buch'))
         await pg.click('[data-tab=heute]'); print('plan:', await pg.text_content('.schild b'), '|', (await pg.locator('.rand:last-child p.klein').last.text_content())[-90:], '| Titelbild', await pg.evaluate("document.querySelector('.sz')?.dataset.bild||document.querySelector('.buehne').className"))
-        await pg.click('[data-tag="2026-12-30"]'); await pg.click('[data-anders]'); print('andere:', await pg.eval_on_selector_all('#blatt .schild b','x=>x.map(y=>y.textContent)')); await pg.click('[data-zu]')
-        await pg.click('[data-tab=raus]'); await pg.click('[data-fi=drin]'); print('drin:', await pg.eval_on_selector_all('.schild b','x=>x.map(y=>y.textContent)'))
+        await pg.click('[data-tag="2026-12-30"]'); assert await pg.locator('[data-alt]').count() == 1; await pg.click('[data-rangl]'); l = await pg.eval_on_selector_all('[data-rang] .schild b','x=>x.map(y=>y.textContent)'); print('alle Touren:', l); assert len(l) == 10
+        await pg.click('button[data-tab=raus]'); await pg.click('[data-fi=drin]'); print('drin:', await pg.eval_on_selector_all('.schild b','x=>x.map(y=>y.textContent)'))
         await pg.evaluate("wegblatt(['bad','cap'].find(i=>i!=vorschlag(S.tag)))"); await pg.click('[data-pin]'); print('eingeplant:', await pg.text_content('.schild b'))
         await pg.evaluate("wegblatt('libi')"); print('tour offline:', (await pg.inner_text('#blatt .hinweis'))[:60].replace('\n',' '), '|', await pg.locator('#blatt .ablauf li').count(), 'Schritte |', await pg.text_content('#proft')); await pg.click('[data-zu]')
         await pg.click('[data-tab=live]'); await pg.wait_for_timeout(700); print('tafel:', (await pg.inner_text('#tafel'))[:130].replace('\n',' '))

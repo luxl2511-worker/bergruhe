@@ -32,7 +32,7 @@ async def main():
             for z in '08:22 09:52 11:22 10:18 11:52 13:22 13:18 15:02'.split(): assert z in x, z
             assert await pg.locator('#app a[href="https://www.sbb.ch/de"]').count() == 1; await pg.screenshot(path=f'{OUT}/abreise.png', full_page=True)
             await pg.goto(URL+'?date=2026-12-29&time=12:00#live'); await pg.reload(); await pg.click('[data-pass]'); await pg.wait_for_timeout(500); x = await pg.inner_text('#blatt')
-            for z in ('zwei Stunden Mineralbad Andeer','Gondel zur Tanatzhöhi und zurück','Museum Rheinwald in Splügen','ein Film im Kino Rätia in Thusis'): assert z in x, z
+            for z in ('Zwei Stunden Mineralbad Andeer','Gondel Tanatzhöhi, hin und zurück','Sesselbahn Feldis','Sesselbahn Sarn','Sesselbahn Darlux','Museum Rheinwald in Splügen','Ein Film im Kino Rätia in Thusis'): assert z in x, z
             await pg.screenshot(path=f'{OUT}/pass.png'); await pg.click('[data-zu]'); await pg.wait_for_timeout(400)
             assert await pg.locator('#app a[href^="tel:"]').count() >= 1, 'Rufbus fehlt'
             # Telefonnummern: jede aus TEL ist noch antippbar. edel (Gasthaus Edelweiss, erst ab Januar offen) hatte nie einen Knopf

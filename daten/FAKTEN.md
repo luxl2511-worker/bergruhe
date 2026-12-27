@@ -8,6 +8,8 @@
 - Mini-Bäckerei: Brot mit 48 h Teigreife. Frühstücksbuffet im Zimmerpreis. Frühstück ab 08:00 (Lukas vor Ort, 27.12.2026). Bus vor dem Haus. Via Mia Pass inklusive.
 
 ## Via Mia Pass (viamiapass.com/fuer-gaeste, /highlights/...)
+- Bergbahnen im Pass, je 1x Berg- und Talfahrt pro Aufenthalt ab 2 Nächten: Splügen Tanatzhöhi, Feldis-Mutta, Sarn-Dultschinas, Bergün Darlux. Rhäzüns-Feldis unbegrenzt als ÖV. Nicht im Pass: Zug Thusis-Bergün, Avers, San Bernardino, Brambrüesch, Lenzerheide, Savognin, Tschappina. Quelle: viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html, 27.12.2026. Zeiten, Preise, Regeln auf Pisten: daten/bahnen.md
+- Eigene Annahme der App, keine Betreiberangabe: Ab Böen von 60 km/h oben schlägt sie keine Bahn vor.
 - Ab 1. Nacht ÖV gratis (Rhäzüns bis San Bernardino, Chiavenna, Seitentäler). Ab 2 Nächten "Viamala Inklusiv": je 1x Mineralbad Andeer 2 h, Retourfahrt Tanatzhöhi (Splügen), Museum Rheinwald Splügen, ein Film Kino Rätia Thusis. App: app.viamiapass.com
 
 ## Wege (graubuenden.ch/de/touren, schweizmobil.ch)

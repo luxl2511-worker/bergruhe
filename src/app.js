@@ -26,11 +26,11 @@ async function lawine(){
     const r=await hol('https://aws.slf.ch/api/bulletin/caaml/de/json',25000,{cache:'no-cache'}), f=id=>r.bulletins.find(b=>b.regions.some(x=>x.regionID==id));
     const b=f('CH-5233'); if(!b) throw 0;
     const n={low:1,moderate:2,considerable:3,high:4,very_high:5}, stf=b=>Math.max(0,...(b?.dangerRatings||[]).map(x=>n[x.mainValue]||0)), st=stf(b), sub=b.dangerRatings?.find(x=>n[x.mainValue]==st)?.customData?.CH?.subdivision;
-    L={stand:Date.now(),aus:b.publicationTime,neu:b.nextUpdate,reg:{av:st,sch:stf(f('CH-5222')),rh:stf(f('CH-5223')),dr:Math.max(stf(f('CH-5122')),stf(f('CH-5221'))),sb:stf(f('CH-6211')),br:stf(f('CH-5122')),lz:stf(f('CH-5221')),sv:stf(f('CH-5232')),sf:stf(f('CH-5214')),gl:f('CH-5214')&&f('CH-5222')?Math.max(stf(f('CH-5214')),stf(f('CH-5222'))):0},bis:b.validTime.endTime,stufe:st,fein:{minus:'−',plus:'+'}[sub]||'',tend:b.tendency?.[0]?.comment||'',kern:Object.fromEntries(Object.entries({av:'CH-5233',sch:'CH-5222',rh:'CH-5223',dr:'CH-5122',sb:'CH-6211',br:'CH-5122',lz:'CH-5221',sv:'CH-5232',sf:'CH-5214',gl:'CH-5214'}).map(([k,i])=>[k,(t=>t?.match(/ (an .*?)\.?$/)?.[1]||'')(f(i)?.avalancheProblems?.map(p=>p.customData?.CH?.coreZoneText).find(Boolean))])),probleme:(b.avalancheProblems||[]).map(p=>({t:p.problemType,h:p.elevation?.lowerBound,k:p.comment}))}; LS.set('lawine',L); fehler.l=0 }catch(e){fehler.l=1}
+    L={stand:Date.now(),aus:b.publicationTime,neu:b.nextUpdate,reg:{av:st,sch:stf(f('CH-5222')),rh:stf(f('CH-5223')),dr:Math.max(stf(f('CH-5122')),stf(f('CH-5221'))),sb:stf(f('CH-6211')),br:stf(f('CH-5122')),lz:stf(f('CH-5221')),sv:stf(f('CH-5232')),sf:stf(f('CH-5214')),al:stf(f('CH-5231')),gl:f('CH-5214')&&f('CH-5222')?Math.max(stf(f('CH-5214')),stf(f('CH-5222'))):0},bis:b.validTime.endTime,stufe:st,fein:{minus:'−',plus:'+'}[sub]||'',tend:b.tendency?.[0]?.comment||'',kern:Object.fromEntries(Object.entries({av:'CH-5233',sch:'CH-5222',rh:'CH-5223',dr:'CH-5122',sb:'CH-6211',br:'CH-5122',lz:'CH-5221',sv:'CH-5232',sf:'CH-5214',gl:'CH-5214',al:'CH-5231'}).map(([k,i])=>[k,(t=>t?.match(/ (an .*?)\.?$/)?.[1]||'')(f(i)?.avalancheProblems?.map(p=>p.customData?.CH?.coreZoneText).find(Boolean))])),probleme:(b.avalancheProblems||[]).map(p=>({t:p.problemType,h:p.elevation?.lowerBound,k:p.comment}))}; LS.set('lawine',L); fehler.l=0 }catch(e){fehler.l=1}
 }
 // Neu holen: nach jeder angekündigten Ausgabe (8 und 17 Uhr), nach einem Fehler, sonst alle 30 Minuten
 const ms=t=>Date.parse(t)||0, lAlt=()=>!L||ms(L.bis)<Date.now();
-const lFaellig=()=>!L||!L.aus||L.reg?.gl==null||!L.kern||fehler.l||lAlt()||Date.now()-L.stand>18e5||ms(L.neu)<=Date.now();
+const lFaellig=()=>!L||!L.aus||L.reg?.al==null||!L.kern||fehler.l||lAlt()||Date.now()-L.stand>18e5||ms(L.neu)<=Date.now();
 const zeitWort=t=>{ if(!ms(t)) return '?'; const o={timeZone:'Europe/Zurich'},x=new Date(t),d=x.toLocaleDateString('en-CA',o),n=jetzt().tag,k=(Date.parse(d)-Date.parse(n))/864e5,z=x.toLocaleTimeString('de-CH',{...o,hour:'2-digit',minute:'2-digit'}).replace(/^0/,'').replace(':00',''); return `${k==0?'heute':k==1?'morgen':k==-1?'gestern':`${WT[wtag(d)]}, ${+d.slice(8)}.${+d.slice(5,7)}.,`} ${z} Uhr`; };
 const lStand=()=>!L?(fehler.l?'Das Bulletin lädt gerade nicht. Die App versucht es weiter.':'Das Bulletin lädt.'):`${L.aus?`Ausgabe ${zeitWort(L.aus)}, gilt`:'Gilt'} bis ${zeitWort(L.bis)}. `+(lAlt()?'Abgelaufen, die App sucht die neue Ausgabe.':fehler.l?'Eine neue Ausgabe lädt gerade nicht.':ms(L.neu)>Date.now()?`Nächste Ausgabe ${zeitWort(L.neu)}.`:'Die nächste Ausgabe kommt jeden Moment.');
 const stand=t=>{const m=Math.round((Date.now()-t)/6e4);return m<2?'gerade eben':m<90?`vor ${m} Minuten`:m<2880?`vor ${Math.round(m/60)} Stunden`:`vor ${Math.round(m/1440)} Tagen`};
@@ -48,7 +48,7 @@ function lage(w){ if(!w) return 'leer'; if(w.snow>=1) return 'schnee'; if(w.rain
 const WORT={klar:'Klarer Himmel',wechsel:'Sonne und Wolken',grau:'Grau und still',schnee:'Es schneit',regen:'Regen im Tal',leer:'Ruhe im Tal'};
 
 /* ---------- Lawinen je Tour ---------- */
-const REG={av:'im Avers',sch:'im Schams',rh:'im Rheinwald',dr:'am Dreibündenstein',sb:'am San Bernardino',br:'bei Chur',lz:'um die Lenzerheide',sv:'im Oberhalbstein',sf:'im Safiental',gl:'am Glaspass'};
+const REG={av:'im Avers',sch:'im Schams',rh:'im Rheinwald',dr:'am Dreibündenstein',sb:'am San Bernardino',br:'bei Chur',lz:'um die Lenzerheide',sv:'im Oberhalbstein',sf:'im Safiental',gl:'am Heinzenberg',al:'im Albulatal'};
 const skala=s=>`<div class="skl s${s}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=s?' class="an"':''}></i>`).join('')}</div>`;
 const lstufe=a=>L?.reg?.[a.reg||'av']??L?.stufe??0;
 // Offizielle Touren sind beschrieben, nicht täglich kontrolliert. Die Lage steht als Auskunft dabei, gesperrt wird erst ab Stufe 4
@@ -79,15 +79,20 @@ const neu48=(o,d)=>in48(o,d,'snowfall').reduce((p,q)=>p+q,0);
 const steigt=(a,d)=>{ const n=neu48(a.wx,d); return n>=30||n>=15&&Math.max(...in48(a.wx,d,'wind_gusts_10m'))>=50; };
 const lGilt=d=>!lAlt()&&new Date(L.bis).toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'})>=d;
 const eigen=()=>LS.get('schuhe',false);
+// Bahn steht: selbst gemeldet für diesen Tag, oder Böen ab 60 km/h oben (eigene Grenze)
+const bahnSteht=(a,d)=>!!BAHN[a.id]&&((LS.get('steht',{})[d]||[]).includes(BAHN[a.id])||(tagw(a.wx,d)?.gust||0)>=60);
+// Satzanfang klein, ausser es ist ein Hauptwort
+const klein1=t=>/^(Sonne|Regen|Ruhe|Schnee|Wind|Sturm|Nebel|Wolken)/.test(t)?t:t[0].toLowerCase()+t.slice(1);
 // Harte Regeln: was hier false ist, schlägt die App nie von selbst vor. Nur offizielle Touren, amtliche Sperren und Wildruhezonen gelten immer
 function planbar(a,d){ if(a.art=='drin') return true; if(!offi(a)||a.id=='eis'||a.id=='schneeschuh'||a.zone) return false; const s=lstufe(a);
   if(nurFrueh(a.id,d)&&!wach(d)) return false;
+  if(bahnSteht(a,d)) return false;
   if(s>=4) return false; if(a.frei){ if(lAlt()||!s||steigt(a,d)||!ortOk(a,d)) return false; const w=tagw(a.wx,d); if(a.g=='gipfel'&&(!w||w.cloud>60||w.gust>45||w.snow>=2)) return false; } // Bergtouren ohne Tafeln nur mit Bulletin und bei gutem Wetter
-  if(mitSchuh(a)&&!eigen()&&!['mutta','spl','sbe'].includes(a.leih)) return false; return true; }
+  if(mitSchuh(a)&&!eigen()&&!['mutta','spl','sbe','mark'].includes(a.leih)) return false; return true; }
 
 /* ---------- Vorschlag ---------- */
 function punkte(a,d){
-  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,furestin:3.8,eravedra:3.9,sporz:3.4,spundis:3.3,roggi:3.4,tenna:3,grosshorn:4.4,huereli:4,grimsla:3.9,hoejabuel:3.7,boedagrat:3.6,rappalohn:4,faller:3.6,dumagns:3.3,meltger:3.5,glaser:3.8,suossa:3.3,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
+  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,furestin:3.8,eravedra:3.9,sporz:3.4,spundis:3.3,roggi:3.4,tenna:3,feldisrund:3.8,sarnrund:3.8,glaserrund:3.6,tguma:3.8,guggernuell:3.8,darlux:3.9,grosshorn:4.4,huereli:4,grimsla:3.9,hoejabuel:3.7,boedagrat:3.6,rappalohn:4,faller:3.6,dumagns:3.3,meltger:3.5,glaser:3.8,suossa:3.3,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
   if(a.lang&&d=='2026-12-31') p-=.6;
   const ruhetag=[1,2].includes(wtag(d)); if(a.id=='schlitten'&&typ(d)=='wk') p-=1.2; if(a.id=='wald'&&ruhetag) p-=1; if(a.id=='bad'&&d=='2026-12-31') p-=.6;
   if(!w) return p; const s=1-w.cloud/100;
@@ -106,7 +111,7 @@ function punkte(a,d){
 }
 const nah=(d,n)=>TAGE[TAGE.indexOf(d)+n], weg=id=>WEGE.find(w=>w.id==id);
 let vm={};
-function verteile(){ const k=JSON.stringify([jetzt().tag,LS.get('pin',{}),LS.get('gemerkt',{}),W?.stand,L?.stand,lAlt(),auto(),LS.get('fruehT',{}),eigen()]); if(vm.k!=k) vm={k,r:verteile1()}; return vm.r; }
+function verteile(){ const k=JSON.stringify([jetzt().tag,LS.get('pin',{}),LS.get('gemerkt',{}),W?.stand,L?.stand,lAlt(),auto(),LS.get('fruehT',{}),eigen(),LS.get('steht',{})]); if(vm.k!=k) vm={k,r:verteile1()}; return vm.r; }
 function verteile1(){
   const voll=TAGE.slice(1,6), pin={...LS.get('pin',{})}, j=jetzt().tag, H=WEGE.filter(w=>w.haupt), gemerkt=LS.get('gemerkt',{});
   voll.forEach(d=>{ if(d<=j&&gemerkt[d]&&!pin[d]&&weg(gemerkt[d])&&(d<j||jetzt().min>=960||planbar(weg(gemerkt[d]),d))) pin[d]=gemerkt[d] });
@@ -114,9 +119,10 @@ function verteile1(){
   // Der Vorschlag für morgen springt nicht wegen Kleinigkeiten um. Der Avers-Tag am 28.12. ist mit dem Nutzer abgesprochen
   const zul=LS.get('zuletzt',{'2026-12-28':{id:'avers'}}), mo=nah(j,1);
   const P=Object.fromEntries(frei.map(d=>[d,Object.fromEntries(H.map(a=>[a.id,punkte(a,d)+(zul[d]?.id==a.id?1:0)]))]));
-  // je Tag nur die zehn besten durchspielen, sonst rechnet ein Handy zu lange
-  const C=Object.fromEntries(frei.map(d=>{ const x=H.filter(a=>(a.mehrfach||!da.has(a.id))&&!(a.grp&&grp.has(a.grp))&&planbar(a,d)).sort((a,b)=>P[d][b.id]-P[d][a.id]); return [d,x.filter((a,i)=>i<8||a.mehrfach||mitSchuh(a)&&x.filter(mitSchuh).indexOf(a)<4)]; })), schuhDa=[...da].some(x=>weg(x)&&mitSchuh(weg(x)));
-  (function geh(i,ges,m){ if(i==frei.length){ if(ges>best){best=ges;erg={...m}} return }
+  // je Tag nur die besten durchspielen, dazu immer drei kürzere, sonst rechnet ein Handy zu lange
+  const C=Object.fromEntries(frei.map(d=>{ const x=H.filter(a=>(a.mehrfach||!da.has(a.id))&&!(a.grp&&grp.has(a.grp))&&planbar(a,d)).sort((a,b)=>P[d][b.id]-P[d][a.id]); return [d,x.filter((a,i)=>i<6||a.mehrfach||mitSchuh(a)&&x.filter(mitSchuh).indexOf(a)<4||!a.lang&&x.filter(b=>!b.lang).indexOf(a)<3)]; })), schuhDa=[...da].some(x=>weg(x)&&mitSchuh(weg(x)));
+  const rest=frei.map((_,i)=>frei.slice(i).reduce((p,d)=>p+Math.max(0,...C[d].map(a=>P[d][a.id])),2.5)); // mehr ist ab hier nicht zu holen
+  (function geh(i,ges,m){ if(i<frei.length&&ges+rest[i]<=best) return; if(i==frei.length){ if(ges>best){best=ges;erg={...m}} return }
     const d=frei[i],vor=m[nah(d,-1)]||pin[nah(d,-1)],nach=pin[nah(d,1)],mg=Object.values(m);
     for(const a of C[d]){ if(mg.includes(a.id)&&!a.mehrfach||a.grp&&mg.some(x=>weg(x).grp==a.grp)) continue;
       const v=weg(vor)?.lang, n=weg(nach)?.lang, hart=a.lang?(v?1:0)+(n?1:0)+(v&&(n||weg(m[nah(d,-2)]||pin[nah(d,-2)])?.lang)?4:0):0; m[d]=a.id; const neu=mitSchuh(a)&&!schuhDa&&!mg.some(x=>mitSchuh(weg(x)))?Math.max(0,Math.min(2.5,(P[d][a.id]-3)*.4)):0; geh(i+1,ges+P[d][a.id]-hart+neu,m); // einmal Schneeschuhe gehört zur Reise, wenn der Tag passt
@@ -125,8 +131,25 @@ function verteile1(){
   if(mo&&r[mo]&&W&&zul[mo]?.id!=r[mo]) LS.set('zuletzt',{...zul,[mo]:{id:r[mo],von:zul[mo]?.id}});
   return r;
 }
+// Zweite Empfehlung je Tag: anderes Tal, kürzer oder im Schutz, nie an derselben Bahn, möglichst keine Tour, die an einem anderen Tag oben steht
+const BAHN={tanatz:'tan',tanatzfrueh:'tan',rodel:'tan',guggernuell:'tan',dreib:'mutta',feldisrund:'mutta',sarnrund:'sarn',tguma:'sarn',darlux:'darlux',spundis:'bram',eravedra:'roth'};
+const TAL={av:'Avers',fe:'Val Ferrera',sch:'Schams',rh:'Rheinwald',dr:'Domleschg',sb:'San Bernardino',br:'Chur',lz:'Lenzerheide',sv:'Oberhalbstein',sf:'Safiental',gl:'Heinzenberg',al:'Albulatal'}, tal=a=>a.reg||(['inn','aus'].includes(a.ort)?'fe':a.ort=='and'?'sch':'av');
+const rau=(a,d)=>{const w=tagw(a.wx,d);return !!w&&(w.gust>=40||w.cloud>=75||w.snow>=2)};
+function anders(t,a,d){ if(a.id==t.id||a.grp&&a.grp==t.grp||BAHN[a.id]&&BAHN[a.id]==BAHN[t.id]) return '';
+  if(t.art=='offen'&&rau(t,d)&&a.art!='offen') return a.art=='drin'?'Drinnen, falls es oben zu rau ist.':'Im Wald, falls es oben zu rau ist.';
+  if(tal(a)!=tal(t)) return `Anderes Tal: ${TAL[tal(a)]} statt ${TAL[tal(t)]}.`;
+  if(t.lang&&!a.lang) return `Kürzer: ${a.zeit} statt ${t.zeit}.`;
+  return t.art=='drin'&&a.art=='drin'&&a.ort!=t.ort?'Auch bei jedem Wetter möglich.':''; }
+const geht=(a,d)=>{ if(!PLAN[a.id]) return a.art=='drin'; const n=jetzt(),p=plan(a.id,d),b=p.S.find(x=>x.z); return p.ok&&(d!=n.tag||a.art=='drin'&&a.ort=='inn'||!!b&&zuMin(b.z)>=n.min); };
+let am={};
+function alternativen(){ const V=verteile(), n=jetzt(), k=JSON.stringify([vm.k,n.tag,n.min/10|0]); if(am.k==k) return am.r; const r={}, oben=Object.values(V);
+  for(const d of TAGE.slice(1,6)){ const t=weg(V[d]); if(!t) continue; const weit=Object.values(r).map(x=>x.id);
+    const X=WEGE.filter(a=>a.id!='kino'&&a.id!=t.id&&planbar(a,d)).map(a=>{const g=anders(t,a,d); return {id:a.id,g,p:punkte(a,d)+(a.haupt?1:0)-(oben.includes(a.id)?4:0)-(weit.includes(a.id)?2:0)-(a.lang&&weg(V[nah(d,-1)])?.lang?.5:0)-(g?0:50)-(geht(a,d)?0:100)}}).sort((x,y)=>y.p-x.p);
+    if(X[0]) r[d]={id:X[0].id,g:X[0].g||'Passt heute auch.'}; }
+  am={k,r}; return r; }
+const zweite=d=>d==TAGE[6]?{id:'bad',g:'Liegt auf dem Heimweg und geht bei jedem Wetter.'}:alternativen()[d];
 function warum(a,d){ const w=tagw(a.wx,d); if(!w) return 'Ohne Wetterdaten ist das der ruhigste Standardplan.';
-  const ort={juf:'auf 2000 m',tan:'oben',inn:'im Dorf',and:'in Andeer',mat:'am Libi-See',rhw:'im Rheinwald',drb:'am Dreibündenstein',sbe:'auf dem Pass',sbd:'in San Bernardino',lzh:'um die Lenzerheide',sav:'über Parsonz',saf:'über dem Safiental'}[a.wx], t=[], n=neu48(a.wx,d), s=lstufe(a);
+  const ort={juf:'auf 2000 m',tan:'oben',inn:'im Dorf',and:'in Andeer',mat:'am Libi-See',rhw:'im Rheinwald',drb:'am Dreibündenstein',sbe:'auf dem Pass',sbd:'in San Bernardino',lzh:'um die Lenzerheide',sav:'über Parsonz',saf:'zwischen Heinzenberg und Safiental',dar:'am Piz Darlux'}[a.wx], t=[], n=neu48(a.wx,d), s=lstufe(a);
   t.push(w.cloud<35?`klarer Himmel ${ort}`:w.cloud<70?`Sonne und Wolken ${ort}`:`dichte Wolken ${ort}`);
   if(w.snow>=.5) t.push(`${R(w.snow)||1} cm Neuschnee tagsüber`); if(w.rain>=1) t.push(`${R(w.rain)} mm Regen`);
   t.push(w.gust<30?'wenig Wind':`Böen bis ${R(w.gust)} km/h`);
@@ -142,7 +165,7 @@ const ziel=(k,ab,d)=>ZIELE[d][k].find(x=>x[0]>=ab), dz=d=>auto()&&typ(d)=='so'?'
 // Frühstück gibt es ab 08:00, darum startet jeder Tag frühestens um 08:45. Früh los geht nur, wenn es für diesen Tag gewählt ist (br.fruehT, der alte Schalter br.spaet zählt nicht mehr)
 const AB='08:45', wach=d=>!!LS.get('fruehT',{})[d], frueh=d=>wach(d)&&typ(dz(d))=='wk'?1:0, setzFrueh=(d,v)=>LS.set('fruehT',{...LS.get('fruehT',{}),[d]:v});
 // Diese Touren reichen mit dem Bus nach dem Frühstück nicht mehr bis vor die Dämmerung
-const nurFrueh=(id,d)=>!auto()&&(['dreib','sanb','rhein','rappa','suretta'].includes(id)||id=='libi'&&typ(d)=='so');
+const nurFrueh=(id,d)=>!auto()&&(['dreib','sanb','rhein','rappa','suretta','guggernuell','darlux'].includes(id)||id=='libi'&&typ(d)=='so');
 const fruehText=(id,d)=>(z=>!z?'':z<'08:00'?`Startet vor dem Frühstück, um ${z}`:`Startet um ${z}, das Frühstück ab 8 Uhr wird knapp`)(start(id,d));
 // Bus verpasst: der Rest des Tages verschiebt sich. so = späte Variante des Plans, z = frühestens ab
 const versatz=(id,d)=>{ const v=LS.get('versatz',{}); return v.d==d&&v.id==id?v:null };
@@ -157,8 +180,8 @@ function plan(id,d,v=versatz(id,d)){
     if(s.bus||s.ziel){ const soll=plus(s.bus?s.bus[2]:s.ziel[1],dt),ab=erst&&soll<los1?los1:soll>an?soll:an; let f=fahr(s,ab,D); if(f&&auto()&&erst&&ab==los1&&los1==AB) f=[AB,...f.slice(1)];
       if(erst&&v?.z&&f&&f[0]<v.z){ const g=fahr(s,v.z,D); if(g) dt=zuMin(g[1])-zuMin(f[1]); f=g }
       if(!f){ ok=false; const [x,y]=s.bus||(s.ziel[0].endsWith('hin')?['inn',s.ziel[0].split('_')[0]]:[s.ziel[0].split('_')[0],'inn']); S.push({z:'',t:`Kein Bus mehr von ${ORT[x]} nach ${ORT[y]}. Schau im SBB-Fahrplan.`}); continue }
-      const [los,ank,von,nach]=f,dau=s.ziel?{mat:35,suf:20,hin:35,spl:25,sbe:40,fed:60,loh:35,fur:45,era:55,spo:55,spu:75,rog:75,ten:80,dum:35,gla:55,mel:50}[s.ziel[0].slice(0,3)]:zuMin(ank)-zuMin(los); an=auto()?plus(los,dau):ank;
-      S.push({z:los,ank:an,erst,s,bus:1,t:auto()?`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`:`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.ziel?/^fed/.test(s.ziel[0])?', mehrmals umsteigen, das letzte grosse Stück mit der Seilbahn':/^spu/.test(s.ziel[0])?', mehrmals umsteigen, zuletzt mit der Bahn ab Chur':/^(fur|era|spo|rog|ten|dum|gla|mel)/.test(s.ziel[0])?', mit Umsteigen':', einmal umsteigen':''}${s.dazu?`<br><span class="leise">${s.dazu}</span>`:''}`}); erst=0 }
+      const [los,ank,von,nach]=f,dau=s.ziel?{mat:35,suf:20,hin:35,spl:25,sbe:40,fed:60,loh:35,fur:45,era:55,spo:55,spu:75,rog:75,ten:80,dum:35,gla:55,mel:50,sar:50,bgn:60}[s.ziel[0].slice(0,3)]:zuMin(ank)-zuMin(los); an=auto()?plus(los,dau):ank;
+      S.push({z:los,ank:an,erst,s,bus:1,t:auto()?`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`:`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.ziel?/^fed/.test(s.ziel[0])?', mehrmals umsteigen, das letzte grosse Stück mit der Seilbahn':/^spu/.test(s.ziel[0])?', mehrmals umsteigen, zuletzt mit der Bahn ab Chur':/^(fur|era|spo|rog|ten|dum|gla|mel|sar|bgn)/.test(s.ziel[0])?', mit Umsteigen':', einmal umsteigen':''}${s.dazu?`<br><span class="leise">${s.dazu}</span>`:''}`}); erst=0 }
     else { const rel=s[0][0]=='+',z=rel?plus(an,+s[0].slice(1)):plus(s[0],dt); if(z>an) an=z;
       if(dt&&(zuMin(z)>990&&(rel||zuMin(s[0])<=990)||[...s[1].matchAll(/um (\d{1,2})(?:[:.](\d\d)| Uhr)/g)].some(m=>+m[1]*60+ +(m[2]||0)<zuMin(z)+15))) ok=false;
       S.push({z,t:s[1]}) } }
@@ -224,7 +247,7 @@ function kacheln(){ const u=new Set(['karte/berg.js','karte/netz-1.json','karte/
   for(const [w,s,o,n] of GEBIET) for(let z=10;z<=15;z++){ const [a,b]=xy(n,w,z),[c,d]=xy(s,o,z); for(let i=a;i<=c;i++) for(let j=b;j<=d;j++){ const k=`${z}/${i}/${j}`; lage('ch.swisstopo.pixelkarte-farbe-winter',k,'jpeg'); if(z<15){ lage(EB.hang,k,'png'); lage(EB.wild,k,'png') } if(z==13) u.add(`${D}${k}.webp`) } }
   WEGE.filter(a=>a.gpx).forEach(a=>(TOUR[a.gpx]?.w||GPX[a.gpx]).forEach(([p,q])=>{ for(const z of [13,14,15]) for(const [e,f] of [[0,0],[.004,0],[-.004,0],[0,.006],[0,-.006]]){ const k=`${z}/${xy(p+e,q+f,z).join('/')}`; lage('ch.swisstopo.pixelkarte-farbe-winter',k,'jpeg') } }));
   return [...u]; }
-const GEBIET=[[9.38,46.38,9.67,46.57],[9.15,46.49,9.42,46.61],[9.14,46.43,9.25,46.55],[9.34,46.55,9.53,46.69],[9.42,46.76,9.57,46.84],[9.51,46.675,9.61,46.77],[9.53,46.575,9.62,46.64],[9.29,46.72,9.38,46.785],[9.3,46.655,9.41,46.71]], KARTENV=4;
+const GEBIET=[[9.38,46.38,9.67,46.57],[9.15,46.49,9.42,46.61],[9.14,46.43,9.25,46.55],[9.34,46.55,9.53,46.69],[9.42,46.76,9.57,46.84],[9.51,46.675,9.61,46.77],[9.53,46.575,9.62,46.64],[9.29,46.72,9.38,46.785],[9.3,46.655,9.41,46.71],[9.34,46.705,9.41,46.74],[9.76,46.61,9.82,46.64]], KARTENV=5;
 const kartenDa=()=>LS.get('karten',0)&&LS.get('kartenV',1)>=KARTENV;
 const ladText=()=>{ const t=LS.get('kartenP',0); return laedt?['Laden anhalten','Lädt.']:kartenDa()?['Karten neu prüfen','Das ganze Gebiet ist gespeichert und geht ohne Netz.']:t?['Karten weiter laden',`${t} % sind da. Es geht dort weiter, wo du angehalten hast.`]:LS.get('karten',0)?['Neues Kartenpaket laden','Neu ist das ganze Gebiet mit allen Wegen und den Schneeschuhtouren. Bis zu 150 MB, was schon da ist, bleibt. Am besten im WLAN.']:['Karten aufs Handy laden','Ganzes Gebiet: Avers, Val Ferrera, Schams, Rheinwald, Dreibündenstein, San Bernardino. Rund 150 MB und sechs Minuten, am besten im WLAN.']; };
 const ladZeile=()=>`<button class="zeile" data-speichern>${I('laed')}<span><b class="ladt">${ladText()[0]}</b><small class="ladmsg" role="status">${ladText()[1]}</small></span>${I('rechts')}</button>`;
