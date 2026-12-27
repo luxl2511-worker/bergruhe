@@ -16,7 +16,7 @@ Die App fasst in eigenen Worten zusammen (`LWISSEN`, `LSTUFEN` in src/lawine.js)
 | [SAC, Schneeschuhtouren](https://www.sac-cas.ch/de/ausbildung-und-sicherheit/sicher-unterwegs/sicher-unterwegs-auf-schneeschuhtouren/) | Weiterlesen |
 | [BFU, Abseits der Piste](https://www.bfu.ch/de/dossiers/wintersport-abseits-der-piste), [Suva](https://www.suva.ch/praevention/freizeit/verletzungen-beim-schneesport-vermeiden/lawinen-besser-einschaetzen) | Gegenprobe |
 
-White Risk ist eine App-Seite ohne lesbaren Text für die Abfrage. Sie steht nur unter «Weiterlesen», ihr Inhalt ist hier nicht geprüft. Von bergundsteigen ist nur die Themenseite geöffnet, kein Artikel ausgewertet.
+Im Browser gelesen: [White Risk](https://whiterisk.ch/de/conditions) zeigt frei das Bulletin und den AvaBlog, der Lernteil braucht ein Konto und ist hier nicht gelesen. Von bergundsteigen gelesen: [Lawinenwinter 2025/26](https://www.bergundsteigen.com/artikel/ein-winter-der-herausforderungen-was-machte-die-lawinensaison-2025-26-so-speziell/), stützt den Abschnitt Altschnee (Schwachschicht über Monate störanfällig). Die Auswertung «Kernzone und Schneebrett» im selben Magazin steht hinter einem Abo und ist nicht gelesen.
 
 ## Widersprüche
 
@@ -31,5 +31,5 @@ White Risk ist eine App-Seite ohne lesbaren Text für die Abfrage. Sie steht nur
 - `daten/hang.json` aus `tools/hang.py`: je 200 m Weg die Hänge von 30 bis 50 Grad, bis 30 m neben der Spur oder von oben hereinreichend (Neigung zur Spur über 28 Grad, bis 400 m entfernt), nach Exposition und Höhe. Höhenmodell swissALTI3D, 10 m.
 - «Berührt»: Exposition und Höhe eines solchen Hangs liegen im Bereich des SLF. «Am Rand»: bis 200 m oder ein Achtelkreis daneben. Sonst «ausserhalb», immer mit dem Satz, dass das nicht sicher heisst.
 - Grenzen: Grosse Lawinen kommen weiter als 400 m. `rodel` hat keine Spur, dort sagt die App das. `tanatz` nutzt die Spur von `tanatzfrueh`.
-- Die Warnregionen je Gebiet stehen in `RID`. Heinzenberg und Dreibündenstein liegen an der Grenze von zwei Regionen, die App zeigt beide.
+- Die Warnregion je Tour ist gerechnet (`r` in `daten/hang.json`, [amtliche Grenzen bei EAWS](https://regions.avalanches.org/)). Innerferrera, Ausserferrera und Cröt liegen in CH-5223 «Rheinwald» und nicht in CH-5233 «Avers». Der Heinzenberg gehört grösstenteils zu CH-5221. Führt eine Tour durch zwei Regionen, zeigt die App beide, und für die Planung zählt die höhere Stufe.
 - Der Vergleich ändert keine Planungsregel.

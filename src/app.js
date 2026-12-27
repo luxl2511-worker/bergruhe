@@ -26,11 +26,11 @@ async function lawine(){
     const r=await hol('https://aws.slf.ch/api/bulletin/caaml/de/json',25000,{cache:'no-cache'}), f=id=>r.bulletins.find(b=>b.regions.some(x=>x.regionID==id));
     const b=f('CH-5233'); if(!b) throw 0;
     const n={low:1,moderate:2,considerable:3,high:4,very_high:5}, stf=b=>Math.max(0,...(b?.dangerRatings||[]).map(x=>n[x.mainValue]||0)), st=stf(b), sub=b.dangerRatings?.find(x=>n[x.mainValue]==st)?.customData?.CH?.subdivision;
-    L={stand:Date.now(),aus:b.publicationTime,neu:b.nextUpdate,reg:{av:st,sch:stf(f('CH-5222')),rh:stf(f('CH-5223')),dr:Math.max(stf(f('CH-5122')),stf(f('CH-5221'))),sb:stf(f('CH-6211')),br:stf(f('CH-5122')),lz:stf(f('CH-5221')),sv:stf(f('CH-5232')),sf:stf(f('CH-5214')),al:stf(f('CH-5231')),gl:f('CH-5214')&&f('CH-5222')?Math.max(stf(f('CH-5214')),stf(f('CH-5222'))):0},bis:b.validTime.endTime,stufe:st,fein:{minus:'−',plus:'+'}[sub]||'',tend:b.tendency?.[0]?.comment||'',kern:Object.fromEntries(Object.entries({av:'CH-5233',sch:'CH-5222',rh:'CH-5223',dr:'CH-5122',sb:'CH-6211',br:'CH-5122',lz:'CH-5221',sv:'CH-5232',sf:'CH-5214',gl:'CH-5214',al:'CH-5231'}).map(([k,i])=>[k,(t=>t?.match(/ (an .*?)\.?$/)?.[1]||'')(f(i)?.avalancheProblems?.map(p=>p.customData?.CH?.coreZoneText).find(Boolean))])),b:bulAlle(r.bulletins)}; LS.set('lawine',L); fehler.l=0 }catch(e){fehler.l=1}
+    L={stand:Date.now(),aus:b.publicationTime,neu:b.nextUpdate,reg:{av:st,sch:stf(f('CH-5222')),rh:stf(f('CH-5223')),in:stf(f('CH-5223')),dr:Math.max(stf(f('CH-5122')),stf(f('CH-5221'))),sb:stf(f('CH-6211')),br:stf(f('CH-5122')),lz:stf(f('CH-5221')),sv:stf(f('CH-5232')),sf:stf(f('CH-5214')),al:stf(f('CH-5231')),gl:f('CH-5214')&&f('CH-5222')?Math.max(stf(f('CH-5214')),stf(f('CH-5222'))):0},bis:b.validTime.endTime,stufe:st,fein:{minus:'−',plus:'+'}[sub]||'',tend:b.tendency?.[0]?.comment||'',kern:Object.fromEntries(Object.entries({av:'CH-5233',sch:'CH-5222',rh:'CH-5223',in:'CH-5223',dr:'CH-5122',sb:'CH-6211',br:'CH-5122',lz:'CH-5221',sv:'CH-5232',sf:'CH-5214',gl:'CH-5214',al:'CH-5231'}).map(([k,i])=>[k,(t=>t?.match(/ (an .*?)\.?$/)?.[1]||'')(f(i)?.avalancheProblems?.map(p=>p.customData?.CH?.coreZoneText).find(Boolean))])),b:bulAlle(r.bulletins)}; LS.set('lawine',L); fehler.l=0 }catch(e){fehler.l=1}
 }
 // Neu holen: nach jeder angekündigten Ausgabe (8 und 17 Uhr), nach einem Fehler, sonst alle 30 Minuten
 const ms=t=>Date.parse(t)||0, lAlt=()=>!L||ms(L.bis)<Date.now();
-const lFaellig=()=>!L||!L.aus||L.reg?.al==null||!L.kern||!L.b||fehler.l||lAlt()||Date.now()-L.stand>18e5||ms(L.neu)<=Date.now();
+const lFaellig=()=>!L||!L.aus||L.reg?.in==null||!L.kern||!L.b||fehler.l||lAlt()||Date.now()-L.stand>18e5||ms(L.neu)<=Date.now();
 const zeitWort=t=>{ if(!ms(t)) return '?'; const o={timeZone:'Europe/Zurich'},x=new Date(t),d=x.toLocaleDateString('en-CA',o),n=jetzt().tag,k=(Date.parse(d)-Date.parse(n))/864e5,z=x.toLocaleTimeString('de-CH',{...o,hour:'2-digit',minute:'2-digit'}).replace(/^0/,'').replace(':00',''); return `${k==0?'heute':k==1?'morgen':k==-1?'gestern':`${WT[wtag(d)]}, ${+d.slice(8)}.${+d.slice(5,7)}.,`} ${z} Uhr`; };
 const lStand=()=>!L?(fehler.l?'Das Bulletin lädt gerade nicht. Die App versucht es weiter.':'Das Bulletin lädt.'):`${L.aus?`Ausgabe ${zeitWort(L.aus)}, gilt`:'Gilt'} bis ${zeitWort(L.bis)}. `+(lAlt()?'Abgelaufen, die App sucht die neue Ausgabe.':fehler.l?'Eine neue Ausgabe lädt gerade nicht.':ms(L.neu)>Date.now()?`Nächste Ausgabe ${zeitWort(L.neu)}.`:'Die nächste Ausgabe kommt jeden Moment.');
 const stand=t=>{const m=Math.round((Date.now()-t)/6e4);return m<2?'gerade eben':m<90?`vor ${m} Minuten`:m<2880?`vor ${Math.round(m/60)} Stunden`:`vor ${Math.round(m/1440)} Tagen`};
@@ -48,18 +48,19 @@ function lage(w){ if(!w) return 'leer'; if(w.snow>=1) return 'schnee'; if(w.rain
 const WORT={klar:'Klarer Himmel',wechsel:'Sonne und Wolken',grau:'Grau und still',schnee:'Es schneit',regen:'Regen im Tal',leer:'Ruhe im Tal'};
 
 /* ---------- Lawinen je Tour ---------- */
-const REG={av:'im Avers',sch:'im Schams',rh:'im Rheinwald',dr:'am Dreibündenstein',sb:'am San Bernardino',br:'bei Chur',lz:'um die Lenzerheide',sv:'im Oberhalbstein',sf:'im Safiental',gl:'am Heinzenberg',al:'im Albulatal'};
+const REG={av:'im Avers',sch:'im Schams',rh:'im Rheinwald',in:'in Innerferrera',dr:'am Dreibündenstein',sb:'am San Bernardino',br:'bei Chur',lz:'um die Lenzerheide',sv:'im Oberhalbstein',sf:'im Safiental',gl:'am Heinzenberg',al:'im Albulatal'};
 const skala=s=>`<div class="skl s${s}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=s?' class="an"':''}></i>`).join('')}</div>`;
-const lstufe=a=>L?.reg?.[a.reg||'av']??L?.stufe??0;
+// Die höchste Stufe aus Gebiet und genauen Warnregionen der Spur
+const lstufe=a=>Math.max(L?.reg?.[a.reg||'av']??L?.stufe??0,...bul(a).map(b=>b.st));
 // Offizielle Touren sind beschrieben, nicht täglich kontrolliert. Die Lage steht als Auskunft dabei, gesperrt wird erst ab Stufe 4
 const offi=a=>a.art=='drin'||!!OFF[a.id], lArt=s=>s?LW[s]:'';
-const kern=a=>L?.kern?.[a.reg||'av']||'';
+const kern=a=>bul(a).map(b=>b.k).find(Boolean)??L?.kern?.[a.reg||'av']??'';
 // Auskunft vor Ort: gilt nicht mehr, wenn die Stufe steigt oder seither viel Neuschnee fällt
 const seitSchnee=(o,von,d)=>{ const h=W?.o?.[o]?.h; return h?h.time.reduce((p,t,i)=>t>=von+'T20'&&t<=d+'T16'?p+(h.snowfall[i]||0):p,0):0; };
 const ortOk=(a,d)=>!a.vorort||!lAlt()&&lstufe(a)>0&&lstufe(a)<=a.vorort.stufe&&seitSchnee(a.wx,a.vorort.stand,d)<20;
 const DREI='<svg class="drei" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 22 20.500H2Z"/><path d="M12 10v5M12 17.600v.1"/></svg>';
 function ampel(a,d){
-  if(a.art=='drin'||a.id=='eis'||a.id=='schneeschuh') return ''; const s=lstufe(a),alt=lAlt(),wo=REG[a.reg||'av'],o=OFF[a.id],q=o&&(o[1]||a.link?.[1]);
+  if(a.art=='drin'||a.id=='eis'||a.id=='schneeschuh') return ''; const s=lstufe(a),alt=lAlt(),wo=s>(L?.reg?.[a.reg||'av']??s)?`in der Warnregion ${esc(bul(a).find(b=>b.st==s)?.name)}`:REG[a.reg||'av'],o=OFF[a.id],q=o&&(o[1]||a.link?.[1]);
   const st=a.st30!=null?`<p>${a.st30?`${String(a.st30).replace('.',',')} % der Spur sind steiler als 30 Grad.`:'Kein Stück der Spur ist steiler als 30 Grad.'}${a.ger.includes('lvs')?' Ein Lawinenset ist hier üblich.':''}</p>`:a.steil?`<p>${a.steil} % der Strecke liegen in Hängen über 30 Grad.</p>`:'';
   const zone=!alt&&s&&kern(a)&&(a.frei||!o)?`<p>Heikel sind laut SLF Hänge ${kern(a).replace(/^an /,'')}.</p>`:'';
   const ort=a.vorort?(ortOk(a,d)?`<p>Laut Auskunft vor Ort offen, Stand ${+a.vorort.stand.slice(8)}.${+a.vorort.stand.slice(5,7)}.</p>`:`<p><b>Frag neu nach.</b> Die Auskunft vom ${+a.vorort.stand.slice(8)}.${+a.vorort.stand.slice(5,7)}. gilt nicht mehr, ${!s||alt?'das Bulletin fehlt':s>a.vorort.stufe?'die Lawinenstufe ist gestiegen':'seither ist viel Schnee gefallen oder angesagt'}.</p>`):'';
@@ -139,7 +140,7 @@ function verteile1(){
 }
 // Zweite Empfehlung je Tag: anderes Tal, kürzer oder im Schutz, nie an derselben Bahn, möglichst keine Tour, die an einem anderen Tag oben steht
 const BAHN={grattguma:'sarn',tanatz:'tan',tanatzfrueh:'tan',rodel:'tan',guggernuell:'tan',dreib:'mutta',fulhorn:'mutta',feldisrund:'mutta',sarnrund:'sarn',tguma:'sarn',darlux:'darlux',spundis:'bram',eravedra:'roth'};
-const TAL={av:'Avers',fe:'Val Ferrera',sch:'Schams',rh:'Rheinwald',dr:'Domleschg',sb:'San Bernardino',br:'Chur',lz:'Lenzerheide',sv:'Oberhalbstein',sf:'Safiental',gl:'Heinzenberg',al:'Albulatal'}, tal=a=>a.reg||(['inn','aus'].includes(a.ort)?'fe':a.ort=='and'?'sch':'av');
+const TAL={av:'Avers',fe:'Val Ferrera',sch:'Schams',rh:'Rheinwald',dr:'Domleschg',sb:'San Bernardino',br:'Chur',lz:'Lenzerheide',sv:'Oberhalbstein',sf:'Safiental',gl:'Heinzenberg',al:'Albulatal'}, tal=a=>a.reg=='in'?'fe':a.reg||(['inn','aus'].includes(a.ort)?'fe':a.ort=='and'?'sch':'av');
 const rau=(a,d)=>{const w=tagw(a.wx,d);return !!w&&(w.gust>=40||w.cloud>=75||w.snow>=2)};
 function anders(t,a,d){ if(a.id==t.id||a.grp&&a.grp==t.grp||BAHN[a.id]&&BAHN[a.id]==BAHN[t.id]) return '';
   if(t.art=='offen'&&rau(t,d)&&a.art!='offen') return a.art=='drin'?'Drinnen, falls es oben zu rau ist.':'Im Wald, falls es oben zu rau ist.';
@@ -253,7 +254,7 @@ function kacheln(){ const u=new Set(['karte/berg.js','karte/netz-1.json','karte/
   for(const [w,s,o,n] of GEBIET) for(let z=10;z<=15;z++){ const [a,b]=xy(n,w,z),[c,d]=xy(s,o,z); for(let i=a;i<=c;i++) for(let j=b;j<=d;j++){ const k=`${z}/${i}/${j}`; lage('ch.swisstopo.pixelkarte-farbe-winter',k,'jpeg'); if(z<15){ lage(EB.hang,k,'png'); lage(EB.wild,k,'png') } if(z==13) u.add(`${D}${k}.webp`) } }
   WEGE.filter(a=>a.gpx).forEach(a=>(TOUR[a.gpx]?.w||GPX[a.gpx]).forEach(([p,q])=>{ for(const z of [13,14,15]) for(const [e,f] of [[0,0],[.004,0],[-.004,0],[0,.006],[0,-.006]]){ const k=`${z}/${xy(p+e,q+f,z).join('/')}`; lage('ch.swisstopo.pixelkarte-farbe-winter',k,'jpeg') } }));
   return [...u]; }
-const GEBIET=[[9.38,46.38,9.67,46.57],[9.15,46.49,9.42,46.61],[9.14,46.43,9.25,46.55],[9.34,46.55,9.53,46.69],[9.42,46.76,9.57,46.84],[9.51,46.675,9.61,46.77],[9.53,46.575,9.62,46.64],[9.29,46.72,9.38,46.785],[9.3,46.655,9.41,46.71],[9.34,46.705,9.41,46.74],[9.76,46.61,9.82,46.64]], KARTENV=5;
+const GEBIET=[[9.38,46.38,9.67,46.57],[9.15,46.49,9.42,46.61],[9.14,46.43,9.25,46.55],[9.34,46.55,9.53,46.69],[9.42,46.76,9.57,46.84],[9.51,46.675,9.61,46.77],[9.53,46.575,9.62,46.64],[9.29,46.72,9.38,46.785],[9.3,46.655,9.41,46.71],[9.34,46.705,9.41,46.74],[9.76,46.61,9.82,46.64]], KARTENV=6;
 const kartenDa=()=>LS.get('karten',0)&&LS.get('kartenV',1)>=KARTENV;
 const ladText=()=>{ const t=LS.get('kartenP',0); return laedt?['Laden anhalten','Lädt.']:kartenDa()?['Karten neu prüfen','Das ganze Gebiet ist gespeichert und geht ohne Netz.']:t?['Karten weiter laden',`${t} % sind da. Es geht dort weiter, wo du angehalten hast.`]:LS.get('karten',0)?['Neues Kartenpaket laden','Neu ist das ganze Gebiet mit allen Wegen und den Schneeschuhtouren. Bis zu 150 MB, was schon da ist, bleibt. Am besten im WLAN.']:['Karten aufs Handy laden','Ganzes Gebiet: Avers, Val Ferrera, Schams, Rheinwald, Dreibündenstein, San Bernardino. Rund 150 MB und sechs Minuten, am besten im WLAN.']; };
 const ladZeile=()=>`<button class="zeile" data-speichern>${I('laed')}<span><b class="ladt">${ladText()[0]}</b><small class="ladmsg" role="status">${ladText()[1]}</small></span>${I('rechts')}</button>`;
@@ -267,6 +268,9 @@ async function speichern(){ if(!('caches' in window)) return; if(laedt){ halten=
   }catch{ weg=weg||1 } wach?.release?.(); laedt=0;
   if(!weg){ LS.set('karten',Date.now()); LS.set('kartenV',KARTENV); LS.set('kartenP',0); sag('Fertig. Das ganze Gebiet geht jetzt auch ohne Netz.') }
   else { LS.set('kartenP',Math.floor(f/n*100)); sag(voll?'Der Speicher des Handys reicht nicht. Mach Platz und tipp noch einmal.':sperr?'Der Kartendienst macht gerade Pause. Versuch es in einer Stunde noch einmal.':halten?`Angehalten bei ${Math.floor(f/n*100)} %. Tipp noch einmal, dann geht es weiter.`:`${weg} von ${n} Teilen fehlen. Tipp noch einmal, dann lädt der Rest.`,'Karten weiter laden') } }
+
+// Paket 5 fehlen nur die neuen Vorschaubilder und wenige Kacheln. Fehlt mehr, hat das Handy aufgeräumt, dann fragt der Knopf
+async function nachladen(){ if(!LS.get('karten',0)||LS.get('kartenV',1)!=5||!navigator.onLine||laedt||!('caches' in window)) return; const da=new Set((await (await caches.open(KSP)).keys()).map(r=>r.url)); if(kacheln().filter(u=>!da.has(new URL(u,location.href).href)).length<=60) await speichern(); }
 
 /* ---------- Detailblatt ---------- */
 function karte(pts){
