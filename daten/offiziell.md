@@ -290,7 +290,61 @@ Frühbus 7.03 ab Innerferrera (nur 28. bis 31.12., siehe `FAKTEN.md`): Mathon 8.
 - Farcletta digl Lai Pintg, 2585 m, WT3, Sufers über Alp Anarosa nach Wergenstein. Rund 11 km und 1300 Hm (eigene Rechnung). [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/3180/schneeschuhtouren/2287) Kein Bustag.
 - Tguma ab Obertschappina über den Glaser Grat nach Sarn, WT3-, 800 Hm, 4:30 h. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/6232/schneeschuhtouren/2286) Quert 200 m die Wildruhezone Tschappina, und dort ist kein erlaubter Weg eingetragen (eigene Abfrage, [Ebene](https://map.geo.admin.ch/?layers=ch.bafu.wrz-wildruhezonen_portal)). Nicht aufnehmen. Dasselbe gilt für das Ende der SAC-Skitour Glaser Grat ab Ober Tschappina.
 - Muttner Horn, 2400 m, WT4, 550 Hm, 3 h, ab Obermutten. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/6127/schneeschuhtouren/2285) Ankunft erst 12.33 Uhr. [Fahrplan](https://transport.opendata.ch/v1/connections)
-- Sascelpass, siehe 2c.
+- Sascelpass: seit 28.12. in der App, siehe 3b.
+
+## 3b) Plan 17: Sascelpass und Skitouren L bis WS+ (28.12.2026)
+
+Masse je Weg hinauf, eigene Messung am Höhenmodell (daten/skitouren.json). Keine der Spuren berührt eine Wildruhezone oder ein Jagdbanngebiet (swisstopo-Ebenen). Den Routentext lesen beim SAC nur Mitglieder, frei ist er nur bei der Präzer Höhi. Ungeklärt bleibt darum, ob oben Steigeisen nötig sind. Mittaghorn und Fulhorn beschreibt zusätzlich Viamala Tourismus frei.
+
+| Kürzel | Tour | SAC | Messung |
+| :- | :- | :- | :- |
+| `sascel` | Sascelpass, 2779 m, Avers Juppa durch das Bergalgatal | WT4 | 7.0 km, 819 Hm, 1,0 % über 30°, steilste 36°, 34 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/4223/schneeschuhtouren/4359) |
+| `wissberg` | Wissberg (GR), 2979 m, Juppa | WS | 7.9 km, 1039 Hm, 3,2 % über 30°, steilste 36°, 32 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/5075/skitouren/5824) |
+| `maerc` | Piz dal Märc, 2947 m, Juppa | WS | 9.3 km, 1038 Hm, 1,8 % über 30°, steilste 36°, 48 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/1113/skitouren/5817) |
+| `tscheisch` | Tscheischhorn, 3018 m, Juppa | WS | 5.6 km, 1081 Hm, 4,4 % über 30°, steilste 38°, 11 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/2046/skitouren/5822) |
+| `juferhorn` | Juferhorn, 2965 m, Juf | WS+ | 3.8 km, 850 Hm, 7,9 % über 30°, steilste 41°, 38 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/5084/skitouren/5833) |
+| `mittlerwiss` | Mittler Wissberg, Nordgipfel, 2980 m, Cresta | WS+ | 5.3 km, 1013 Hm, 5,6 % über 30°, steilste 40°, 58 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/9476/skitouren/5796) |
+| `surpare` | Piz Surparé, 3077 m, Juf | WS+ | 4.0 km, 964 Hm, 5,0 % über 30°, steilste 40°, 80 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/5035/skitouren/5839) |
+| `wannagrat` | Wannagrat, 2430 m, Nufenen | WS | 3.7 km, 946 Hm, 4,3 % über 30°, steilste 39°, 45 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/8637/skitouren/3193) |
+| `valserberg` | Valserbärg / Valserberg, 2502 m, Hinterrhein | WS- | 3.3 km, 884 Hm, 4,0 % über 30°, steilste 38°, 43 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/3065/skitouren/4870) |
+| `wenglis` | Wenglispitz, 2841 m, Hinterrhein | WS- | 3.8 km, 1214 Hm, 1,1 % über 30°, steilste 37°, 11 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/5933/skitouren/5660) |
+| `safierberg` | Safierberg, 2482 m, Splügen | WS | 5.9 km, 1043 Hm, 3,6 % über 30°, steilste 37°, 65 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/3038/skitouren/4876) |
+| `mittaghorn` | Mittaghorn (Suretta, GR), 2561 m, Splügen | WS | 6.2 km, 1089 Hm, 12,1 % über 30°, steilste 45°, 22 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/9342/skitouren/5668) |
+| `praezer` | Mutta / Präzer Höhi, 2119 m, Dalin | L | 2.7 km, 876 Hm, 0,0 % über 30°, steilste 29°, 0 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/1449/skitouren/2562) |
+| `schluechtli` | Schlüechtli, 2282 m, Tenna | L | 2.0 km, 634 Hm, 4,1 % über 30°, steilste 35°, 3 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/6179/skitouren/3575) |
+| `fulhorn` | Fulhorn, 2528 m, Feldis (Bergstation Mutta) | WS | 5.7 km, 636 Hm, 1,2 % über 30°, steilste 34°, 0 % unter Steilhängen. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/7676/skitouren/3560) |
+
+Nach dem Frühstück reichen `juferhorn`, `surpare` und `mittlerwiss` (knapp). Alle anderen gehen nur mit dem Frühbus an Werktagen und stehen in `nurFrueh()`. Von selbst vorschlagen kann die App nur `praezer` (L).
+
+### Die SAC-Seite Sascelpass, jede Route
+
+| Reiter | Route | Ergebnis |
+| :- | :- | :- |
+| Schneeschuh | Ab Juppa durchs Bergalga, WT4 | In der App als `sascel`. `bergalga` bleibt der leichte Winterweg bis Nüwa Stofel, `sascel` geht dort weiter |
+| Ski | Keine aktuelle Route. Freitext: bequem von Osten, aus der Val Madris kaum begangen, Zugang zum Wissberg | Als Hinweis im Tourblatt |
+| Archiv 1994 | Durch die Val Madris, BG- | Weggelassen: Grad nach alter Skala, Text im PDF nur mit Login, der SAC nennt die Seite im Winter kaum begangen |
+| Archiv 1994 | Über Bergalga, EB | Weggelassen als eigene Route: gleiches Tal wie `sascel`, Text ungelesen |
+| Verlinkt: Wissberg, Ski | Ab Juppa, WS | In der App als `wissberg` |
+| Wissberg, Schneeschuh | Keine Route | Nichts aufzunehmen. swisstopo hat eine namenlose Linie Pass bis Gipfel ohne Angaben |
+| Wissberg, Archiv 1994 | Nordrücken EB, Südgrat WS | Weggelassen: alte Angaben, Text ungelesen, nicht als aktuell belegt |
+
+### Skitouren, bewusst weggelassen
+
+Grundlage ist die Ebene der SAC-Skitouren bei swisstopo, gefiltert auf L bis WS+.
+
+| Tour | Grund |
+| :- | :- |
+| Bärgglafurgga ab Juppa und Pürt | 150 m Aufstieg mit 45° |
+| Piz Piot | 110 m mit 47°, Viamala nennt sie nur bei sehr sicheren Verhältnissen |
+| Piz Spadolazzo | 7,9 h, 49° |
+| Cufercalhütte | 39 % über 30°, bis 63° |
+| Schönawang | Ankunft zu spät, 44° |
+| Glaser Grat ab Ober Tschappina | Quert die Wildruhezone Tschappina |
+| Parpeinahorn, Runal, Tarantschun, Piz Tuf | Jagdbanngebiet Beverin ohne erlaubte Route, 7,1 bis 7,8 h |
+| Valser Horn Ostgipfel, Schollahorn, Sovräna, Marscholhorn, Piz Vignun, Bärenhorn, Chilchalphorn, Lorenzhorn, Zapporthorn, Zapporthütte | Mit Schneeschuhen über 7 h, der Tag reicht nicht |
+| Muttner Horn | Nur mit Rufbus |
+| Fulhorn ab Churwalden | Doppelt, `fulhorn` ab Feldis ist kürzer |
+| Weitere um Tenna, Safiental, Bivio, Savognin, Lenzerheide, Vals, Maloja, Arosa, Bergün, dazu Feil ab Stierva | Ausserhalb des Kartengebiets, über 3 h Anreise oder Bahn unbelegt |
 
 ## 4) Rangfolge: die besten fehlenden für diesen Gast
 
@@ -305,7 +359,7 @@ Die Rangfolge ist mein Urteil. Zeiten sind eigene Rechnung ohne Pausen.
 7. (entfällt, siehe `ideen.md`) **Parpeinahorn ab Mathon, 2602 m (WS).** Schönster langer Gipfel am Schamserberg, 1080 Hm, rund 6 h. Nur mit Frühbus. In der Rechnung nichts unter hohen Steilhängen, aber die letzten 200 Hm über 2400 m.
 8. **Guggernüll bis zum Vorgipfel (WS).** Gondel einmal gratis mit dem Pass ([Liste](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html)). Nur mit Frühbus und nur bis zum Vorgipfel. Beliebt, also meist gespurt (Schluss).
 
-Schon eingebaut und offiziell gedeckt: `grosshorn`, `grimsla`, `huereli`, `hoejabuel`, `boedagrat`, `rappalohn`, `wengahorn`, dazu seit 27.12. `tguma`, `guggernuell`, `zwoelfi`, `chlin`, `juferalp`, `sufersee`, `dorfwald`.
+Schon eingebaut und offiziell gedeckt: `grosshorn`, `grimsla`, `huereli`, `hoejabuel`, `boedagrat`, `rappalohn`, `wengahorn`, dazu seit 27.12. `tguma`, `guggernuell`, `zwoelfi`, `chlin`, `juferalp`, `sufersee`, `dorfwald`. Seit 28.12. auch die Touren aus 3b.
 
 ## Offen
 

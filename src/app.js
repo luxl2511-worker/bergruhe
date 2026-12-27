@@ -98,7 +98,7 @@ function planbar(a,d){ if(a.art=='drin') return true; if(!offi(a)||a.id=='eis'||
 
 /* ---------- Vorschlag ---------- */
 function punkte(a,d){
-  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,furestin:3.8,eravedra:3.9,sporz:3.4,spundis:3.3,roggi:3.4,tenna:3,feldisrund:3.8,sarnrund:3.8,glaserrund:3.6,tguma:3.8,guggernuell:3.8,darlux:3.9,grosshorn:4.4,huereli:4,grimsla:3.9,hoejabuel:3.7,boedagrat:3.6,rappalohn:4,zwoelfi:4.1,chlin:3.7,juferalp:3.1,sufersee:3.3,dorfwald:2.4,faller:3.6,dumagns:3.3,meltger:3.5,glaser:3.8,suossa:3.3,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
+  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,furestin:3.8,eravedra:3.9,sporz:3.4,spundis:3.3,roggi:3.4,tenna:3,feldisrund:3.8,sarnrund:3.8,glaserrund:3.6,tguma:3.8,guggernuell:3.8,darlux:3.9,grosshorn:4.4,huereli:4,grimsla:3.9,hoejabuel:3.7,boedagrat:3.6,rappalohn:4,zwoelfi:4.1,chlin:3.7,praezer:3.9,juferalp:3.1,sufersee:3.3,dorfwald:2.4,faller:3.6,dumagns:3.3,meltger:3.5,glaser:3.8,suossa:3.3,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
   if(a.lang&&d=='2026-12-31') p-=.6;
   const ruhetag=[1,2].includes(wtag(d)); if(a.id=='schlitten'&&typ(d)=='wk') p-=1.2; if(a.id=='wald'&&ruhetag) p-=1; if(a.id=='bad'&&d=='2026-12-31') p-=.6;
   if(!w) return p; const s=1-w.cloud/100;
@@ -138,7 +138,7 @@ function verteile1(){
   return r;
 }
 // Zweite Empfehlung je Tag: anderes Tal, kürzer oder im Schutz, nie an derselben Bahn, möglichst keine Tour, die an einem anderen Tag oben steht
-const BAHN={grattguma:'sarn',tanatz:'tan',tanatzfrueh:'tan',rodel:'tan',guggernuell:'tan',dreib:'mutta',feldisrund:'mutta',sarnrund:'sarn',tguma:'sarn',darlux:'darlux',spundis:'bram',eravedra:'roth'};
+const BAHN={grattguma:'sarn',tanatz:'tan',tanatzfrueh:'tan',rodel:'tan',guggernuell:'tan',dreib:'mutta',fulhorn:'mutta',feldisrund:'mutta',sarnrund:'sarn',tguma:'sarn',darlux:'darlux',spundis:'bram',eravedra:'roth'};
 const TAL={av:'Avers',fe:'Val Ferrera',sch:'Schams',rh:'Rheinwald',dr:'Domleschg',sb:'San Bernardino',br:'Chur',lz:'Lenzerheide',sv:'Oberhalbstein',sf:'Safiental',gl:'Heinzenberg',al:'Albulatal'}, tal=a=>a.reg||(['inn','aus'].includes(a.ort)?'fe':a.ort=='and'?'sch':'av');
 const rau=(a,d)=>{const w=tagw(a.wx,d);return !!w&&(w.gust>=40||w.cloud>=75||w.snow>=2)};
 function anders(t,a,d){ if(a.id==t.id||a.grp&&a.grp==t.grp||BAHN[a.id]&&BAHN[a.id]==BAHN[t.id]) return '';
@@ -171,7 +171,7 @@ const ziel=(k,ab,d)=>ZIELE[d][k].find(x=>x[0]>=ab), dz=d=>auto()&&typ(d)=='so'?'
 // Frühstück gibt es ab 08:00, darum startet jeder Tag frühestens um 08:45. Früh los geht nur, wenn es für diesen Tag gewählt ist (br.fruehT, der alte Schalter br.spaet zählt nicht mehr)
 const AB='08:45', wach=d=>!!LS.get('fruehT',{})[d], frueh=d=>wach(d)&&typ(dz(d))=='wk'?1:0, setzFrueh=(d,v)=>LS.set('fruehT',{...LS.get('fruehT',{}),[d]:v});
 // Diese Touren reichen mit dem Bus nach dem Frühstück nicht mehr bis vor die Dämmerung
-const nurFrueh=(id,d)=>!auto()&&(['dreib','sanb','rhein','rappa','suretta','guggernuell','darlux'].includes(id)||id=='libi'&&typ(d)=='so');
+const nurFrueh=(id,d)=>!auto()&&(['dreib','sanb','rhein','rappa','suretta','guggernuell','darlux','sascel','wissberg','maerc','tscheisch','wannagrat','valserberg','wenglis','safierberg','mittaghorn','praezer','schluechtli','fulhorn'].includes(id)||id=='libi'&&typ(d)=='so');
 const fruehText=(id,d)=>(z=>!z?'':z<'08:00'?`Startet vor dem Frühstück, um ${z}`:`Startet um ${z}, das Frühstück ab 8 Uhr wird knapp`)(start(id,d));
 // Bus verpasst: der Rest des Tages verschiebt sich. so = späte Variante des Plans, z = frühestens ab
 const versatz=(id,d)=>{ const v=LS.get('versatz',{}); return v.d==d&&v.id==id?v:null };
@@ -186,8 +186,8 @@ function plan(id,d,v=versatz(id,d)){
     if(s.bus||s.ziel){ const soll=plus(s.bus?s.bus[2]:s.ziel[1],dt),ab=erst&&soll<los1?los1:soll>an?soll:an; let f=fahr(s,ab,D); if(f&&auto()&&erst&&ab==los1&&los1==AB) f=[AB,...f.slice(1)];
       if(erst&&v?.z&&f&&f[0]<v.z){ const g=fahr(s,v.z,D); if(g) dt=zuMin(g[1])-zuMin(f[1]); f=g }
       if(!f){ ok=false; const [x,y]=s.bus||(s.ziel[0].endsWith('hin')?['inn',s.ziel[0].split('_')[0]]:[s.ziel[0].split('_')[0],'inn']); S.push({z:'',t:`Kein Bus mehr von ${ORT[x]} nach ${ORT[y]}. Schau im SBB-Fahrplan.`}); continue }
-      const [los,ank,von,nach]=f,dau=s.ziel?{mat:35,suf:20,hin:35,spl:25,sbe:40,fed:60,loh:35,fur:45,era:55,spo:55,spu:75,rog:75,ten:80,dum:35,gla:55,mel:50,sar:50,bgn:60}[s.ziel[0].slice(0,3)]:zuMin(ank)-zuMin(los); an=auto()?plus(los,dau):ank;
-      S.push({z:los,ank:an,erst,s,bus:1,t:auto()?`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`:`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.ziel?/^fed/.test(s.ziel[0])?', mehrmals umsteigen, das letzte grosse Stück mit der Seilbahn':/^spu/.test(s.ziel[0])?', mehrmals umsteigen, zuletzt mit der Bahn ab Chur':/^(fur|era|spo|rog|ten|dum|gla|mel|sar|bgn)/.test(s.ziel[0])?', mit Umsteigen':', einmal umsteigen':''}${s.dazu?`<br><span class="leise">${s.dazu}</span>`:''}`}); erst=0 }
+      const [los,ank,von,nach]=f,dau=s.ziel?{mat:35,suf:20,hin:35,spl:25,sbe:40,fed:60,loh:35,fur:45,era:55,spo:55,spu:75,rog:75,ten:80,dum:35,gla:55,mel:50,sar:50,bgn:60,nuf:30,dal:50,tem:80}[s.ziel[0].slice(0,3)]:zuMin(ank)-zuMin(los); an=auto()?plus(los,dau):ank;
+      S.push({z:los,ank:an,erst,s,bus:1,t:auto()?`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`:`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.ziel?/^fed/.test(s.ziel[0])?', mehrmals umsteigen, das letzte grosse Stück mit der Seilbahn':/^spu/.test(s.ziel[0])?', mehrmals umsteigen, zuletzt mit der Bahn ab Chur':/^(fur|era|spo|rog|ten|dum|gla|mel|sar|bgn|dal|tem)/.test(s.ziel[0])?', mit Umsteigen':', einmal umsteigen':''}${s.dazu?`<br><span class="leise">${s.dazu}</span>`:''}`}); erst=0 }
     else { const rel=s[0][0]=='+',z0=rel?plus(an,+s[0].slice(1)):plus(s[0],dt),z=z0<an?an:z0; if(z0<an||s[2]&&zuMin(z)<zuMin(an)+s[2]) ok=false; an=z; // s[2]: so viele Minuten braucht es seit dem Schritt davor
       if(dt&&(zuMin(z)>990&&(rel||zuMin(s[0])<=990)||[...s[1].matchAll(/um (\d{1,2})(?:[:.](\d\d)| Uhr)/g)].some(m=>+m[1]*60+ +(m[2]||0)<zuMin(z)+15))) ok=false;
       S.push({z,t:s[1]}) } }

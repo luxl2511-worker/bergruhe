@@ -31,7 +31,7 @@ def laeufe(v):
         if r and t-r[-1][1] <= 4: r[-1][1] = t
         else: r.append([t, t])
     return [x for x in r if x[1]-x[0] >= 10]
-T.update({k: [k] for k in [*RW, *SS]}); AST = {k for k, v in json.load(open(R/'daten/skitouren.json')).items() if 'astra' in v}; T.update({k: [k] if k in AST else [k, '-'+k] for k in SK if k not in ('praezer','fulhorn','tschappina')}); T.update({k: [k] if v['rund'] else [k, '-'+k] for k, v in ID.items()})
+T.update({k: [k] for k in [*RW, *SS]}); AST = {k for k, v in json.load(open(R/'daten/skitouren.json')).items() if 'astra' in v}; T.update({k: [k] if k in AST else [k, '-'+k] for k in SK if k != 'tschappina'}); T.update({k: [k] if v['rund'] else [k, '-'+k] for k, v in ID.items()})
 out = json.load(open(R/'daten/touren.json')) if NUR else {}
 for k, teile in T.items():
     if NUR and k not in NUR: continue
