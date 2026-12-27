@@ -5,7 +5,7 @@
 - Mi/Do 9-18, Fr/Sa 9-21, So 9-17, **Mo+Di Ruhetag**. Abendessen am 27. bis 30.12. deshalb unklar. Regel für Hausgäste und Feiertage unbekannt: anrufen.
 - 31.12. Silvestermenü ab 19 Uhr, CHF 73: Fondue Chinoise mit Hirsch aus Innerferrera und Steinbock aus Juf, Reservation nötig. 1.1. (Fr) und 2.1. (Sa) 9-21.
 - Warme Küche 11.30-19.30, ab 18 Uhr mit Reservation. Karte: Hirschburger 30, Steinbock-Cannelloni 26.50, Rindsragout 35.50, Hirschentrecôte 44.50, Cordon bleu 38.50, Tatar 22/31, Geiss-Salsiz 14, Bergkäse 13, Tagessuppe 8.50, Randenrisotto 25.50
-- Mini-Bäckerei: Brot mit 48 h Teigreife. Frühstücksbuffet im Zimmerpreis. Frühstück ab 08:00 (Lukas vor Ort, 27.12.2026). Bus vor dem Haus. Via Mia Pass inklusive.
+- Mini-Bäckerei: Brot mit 48 h Teigreife. Frühstücksbuffet im Zimmerpreis. Frühstück ab 08:00 (Auskunft vor Ort, 27.12.2026). Bus vor dem Haus. Via Mia Pass inklusive.
 
 ## Via Mia Pass (viamiapass.com/fuer-gaeste, /highlights/...)
 - Bergbahnen im Pass, je 1x Berg- und Talfahrt pro Aufenthalt ab 2 Nächten: Splügen Tanatzhöhi, Feldis-Mutta, Sarn-Dultschinas, Bergün Darlux. Rhäzüns-Feldis unbegrenzt als ÖV. Nicht im Pass: Zug Thusis-Bergün, Avers, San Bernardino, Brambrüesch, Lenzerheide, Savognin, Tschappina. Quelle: viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html, 27.12.2026. Zeiten, Preise, Regeln auf Pisten: daten/bahnen.md
@@ -161,9 +161,9 @@
   - meltger: https://www.graubuenden.ch/de/touren/val-meltger-schneeschuhtrail
 
 ## Neue Regel und offizielle Skitouren (27.12.2026)
-- Regel von Lukas: offiziell ist, was SAC, SchweizMobil, Graubünden/Viamala Tourismus oder swisstopo als Winter-, Schneeschuh- oder Skiroute führen (OFF in src/inhalt.js). Keine Sperre bis Stufe 3, ab Stufe 4 rot. Alles andere ist "nicht bestätigt" und wird nie von selbst vorgeschlagen.
+- Regel der App: offiziell ist, was SAC, SchweizMobil, Graubünden/Viamala Tourismus oder swisstopo als Winter-, Schneeschuh- oder Skiroute führen (OFF in src/inhalt.js). Keine Sperre bis Stufe 3, ab Stufe 4 rot. Alles andere ist "nicht bestätigt" und wird nie von selbst vorgeschlagen.
 - Skitouren: Verlauf aus ch.swisstopo-karto.skitouren, Hang aus swissALTI3D auf 10 m, je Tour in daten/skitouren.json (tools/skitour.py). Adressen beim SAC stehen dort als url.
-- Grosshorn ab Pürt: SAC L, 3 h, 900 Hm. 1,5 % der Spur über 30 Grad, steilste Stelle 42 Grad auf 20 m am Bach (1885 m), Hang NO, 6 % unter hohen Steilhängen, keine Wildruhezone. Offen laut Auskunft vor Ort an Lukas, 27.12.
+- Grosshorn ab Pürt: SAC L, 3 h, 900 Hm. 1,5 % der Spur über 30 Grad, steilste Stelle 42 Grad auf 20 m am Bach (1885 m), Hang NO, 6 % unter hohen Steilhängen, keine Wildruhezone. Offen laut Auskunft vor Ort, 27.12.
 - Auskunft verfällt in der App ab Stufe 4 oder bei 20 cm Neuschnee laut Modell seit 27.12., 20 Uhr (eigene Grenze, ortOk in src/app.js).
 - Weggelassen: Zwölfihorn (Jagdbanngebiet Beverin, Schneesport nur auf markierten Routen), Präzer Höhi ab Dalin (Bus erst 11:53, reicht nicht vor der Dämmerung).
 - Zeiten mit Schneeschuhen sind eigene Rechnung: rund 300 Höhenmeter je Stunde hinauf, 500 hinunter.
