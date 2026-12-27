@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 CH, URL, OUT = sys.argv[1:4]
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox','--disable-dev-shm-usage'])
         sem = asyncio.Semaphore(3)
         async def shot(name, q, tab='heute', full=True, act=None, dark=False, w=390):
             async with sem:

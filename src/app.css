@@ -142,3 +142,5 @@ dialog:focus{outline:0}dialog{border:0;padding:0;color:var(--tinte);background:v
 .mk.kopf3,.mk.ich{width:22px;height:22px;border-radius:50%;background:#c4165f;border:4px solid #fff;box-shadow:0 1px 6px #0b1d1d99}.mk.ich{background:#1f6fd0}
 #berg .maplibregl-ctrl-bottom-right{bottom:auto;top:calc(114px + env(safe-area-inset-top))}#berg .maplibregl-ctrl-attrib{font-size:.75rem;color:#10202b}
 #berg .sonne{display:flex;align-items:center;gap:12px;margin:0 14px 10px;padding:6px 14px 6px 8px;background:var(--blatt);border-radius:16px}#berg .sonne[hidden]{display:none}#berg .sonne .knopf{margin:0;flex:none;min-height:44px}#berg .sonne input{flex:1;min-width:0;height:44px;accent-color:rgb(var(--sonne))}.ebenen [data-sonne]{box-shadow:inset 0 -4px #f2b632}
+
+.law .skl{flex:none;width:30px;margin:0;gap:2px}.law .skl i{height:16px;border-radius:2px}.werte.law tr:first-child th:first-child{text-align:left}

@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 CH, URL, OUT = sys.argv[1:4]
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox'])
+        b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox','--disable-dev-shm-usage'])
         c = await b.new_context(viewport={'width':390,'height':844}, timezone_id='Europe/Zurich'); pg = await c.new_page(); er = []
         pg.on('pageerror', lambda e: er.append(str(e)))
         await pg.goto(URL+'?date=2026-12-29&time=09:00'); await pg.wait_for_function("localStorage['br.lawine']&&localStorage['br.wetter']", timeout=25000)
