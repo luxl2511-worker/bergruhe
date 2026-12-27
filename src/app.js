@@ -71,6 +71,11 @@ function ampel(a,d){
   return `<div class="hinweis ${k}" data-amp>${s&&!alt?skala(s):''}${t}${ort}${o?`<p class="leise">Offiziell: ${q?`<a href="${q}" target="_blank" rel="noopener">${o[0]}</a>`:o[0]}.${a.frei?' Ohne Tafeln am Weg.':''}</p>`:''}${L&&!alt&&d>bis?`<p class="leise">Das Bulletin gilt noch nicht für ${WTL[wtag(d)]}. Schau am Vorabend nach 17 Uhr wieder hier.</p>`:''}</div>`;
 }
 
+// gast:1 = so genannt, gast:2 = nur vermutlich gemeint
+const gastTipp=a=>a.gast==1?'Tipp der Gastgeberin':'Vermutlich Tipp der Gastgeberin';
+// Kurzfassung für die 3D-Karte: nur Einordnung und Lawinenstufe. <p[ >], weil <p allein auch <path im Dreieck trifft
+const ampelKurz=(a,d)=>ampel(a,d).replace(/<p[ >].*?<\/p>/g,m=>/Lawinen(stufe|bulletin)/.test(m)?m:'');
+
 /* ---------- Schnee und Lawinen je Tag ---------- */
 // Neuschnee der 48 Stunden bis zum Abend des Tages, am Ort der Tour
 function in48(o,d,k){ const h=W?.o?.[o]?.h; if(!h) return []; const e=h.time.findIndex(t=>t.startsWith(d+'T16')); return e<0?[]:h[k].slice(Math.max(0,e-47),e+1).map(v=>v||0); }
