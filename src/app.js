@@ -55,6 +55,7 @@ function ampel(a,d){
   if(a.art=='drin'||a.id=='eis') return ''; const s=lstufe(a),alt=lAlt(),wo=REG[a.reg||'av'];
   let k,t; if(!s||alt){k='gelb';t=`<b>Kein aktuelles Lawinenbulletin</b><p>${a.frei?'Ohne Bulletin gehst du diese Route nicht.':'Die App sucht danach, sobald du Netz hast. Frag sonst im Haus, bevor du gehst.'}</p>`}
   else if(a.frei) [k,t]=s>=3?['rot',`<b>Lawinenstufe ${s} ${wo}: nur mit Guide</b><p>Die Route ist nicht signalisiert. Nimm heute einen signalisierten Weg oder ruf die Bergsportschule an.</p>`]:['gelb',`<b>Lawinenstufe ${s} ${wo}: mit Erfahrung möglich</b><p>Die Route ist nicht signalisiert. Meide Hänge über 30 Grad und alles, was darunter liegt. Geh zu zweit, mit LVS, Schaufel und Sonde.</p>`];
+  else if(a.grenze) [k,t]=s>a.grenze?['rot',`<b>Lawinenstufe ${s} ${wo}: heute nicht</b><p>Der Weg ist im Winter weder signalisiert noch gesichert.${a.steil?` ${a.steil} % der Strecke liegen in Hängen über 30 Grad, und darüber stehen weitere.`:' Darüber stehen steile Hänge.'}</p>`]:['gelb',`<b>Lawinenstufe ${s} ${wo}: mit Vorsicht</b><p>Der Weg ist im Winter weder signalisiert noch gesichert. Frag, ob er gespurt ist, und dreh bei Eis um.</p>`];
   else [k,t]=s>=4?['rot',`<b>Lawinenstufe ${s} ${wo}: heute nicht</b><p>Auch signalisierte Wege können dann gesperrt oder gefährdet sein.</p>`]:s==3?['gelb',`<b>Lawinenstufe 3 ${wo}, erheblich</b><p>Dieser Weg ist signalisiert. Bleib auf der Spur und frag vor dem Start, ob er offen ist.</p>`]:['ok',`<b>Lawinenstufe ${s} ${wo}, ${LW[s]}</b><p>Dieser Weg ist signalisiert. Bleib auf der Spur.</p>`];
   const bis=L&&new Date(L.bis).toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'});
   return `<div class="hinweis ${k}" data-amp>${s&&!alt?skala(s):''}${t}${L&&!alt&&d>bis?`<p class="leise">Das Bulletin gilt noch nicht für ${WTL[wtag(d)]}. Schau am Vorabend nach 17 Uhr wieder hier.</p>`:''}</div>`;
@@ -70,13 +71,14 @@ const lGilt=d=>!lAlt()&&new Date(L.bis).toLocaleDateString('en-CA',{timeZone:'Eu
 const eigen=()=>LS.get('schuhe',false);
 // Harte Regeln: was hier false ist, schlägt die App nie von selbst vor
 function planbar(a,d){ if(a.art=='drin') return true; if(a.id=='eis'||a.zone) return false; const s=lstufe(a);
-  if(s>=4) return false; if(a.frei&&(!lGilt(d)||!s||s>=3||steigt(a,d)||a.wild)) return false;
+  if(nurFrueh(a.id,d)&&!wach(d)) return false;
+  if(s>=4||a.grenze&&(lAlt()||!s||s>2||steigt(a,d))) return false; if(a.frei&&(!lGilt(d)||!s||s>=3||steigt(a,d)||a.wild)) return false;
   if(mitSchuh(a)&&!eigen()&&!['mutta','spl','sbe'].includes(a.leih)) return false; return true; }
 
 /* ---------- Vorschlag ---------- */
 function punkte(a,d){
-  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,bad:2.4,schlitten:2.1}[a.id]??1;
-  if(a.lang&&frueh(d)==0&&PLAN[a.id+'So']) p-=.8; if(a.lang&&d=='2026-12-31') p-=.6;
+  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
+  if(a.lang&&d=='2026-12-31') p-=.6;
   const ruhetag=[1,2].includes(wtag(d)); if(a.id=='schlitten'&&typ(d)=='wk') p-=1.2; if(a.id=='wald'&&ruhetag) p-=1; if(a.id=='bad'&&d=='2026-12-31') p-=.6;
   if(!w) return p; const s=1-w.cloud/100;
   if(a.art=='offen') p+=(a.lang?6:a.id=='bergalga'?5:4)*s-Math.max(0,w.gust-28)/(a.id=='bergalga'?4:5)-w.snow*.5-w.rain*.8-Math.max(0,-14-w.feel)*.25;
@@ -93,7 +95,7 @@ function punkte(a,d){
 }
 const nah=(d,n)=>TAGE[TAGE.indexOf(d)+n], weg=id=>WEGE.find(w=>w.id==id);
 let vm={};
-function verteile(){ const k=JSON.stringify([jetzt().tag,LS.get('pin',{}),LS.get('gemerkt',{}),W?.stand,L?.stand,lAlt(),auto(),LS.get('spaet',false),eigen()]); if(vm.k!=k) vm={k,r:verteile1()}; return vm.r; }
+function verteile(){ const k=JSON.stringify([jetzt().tag,LS.get('pin',{}),LS.get('gemerkt',{}),W?.stand,L?.stand,lAlt(),auto(),LS.get('fruehT',{}),eigen()]); if(vm.k!=k) vm={k,r:verteile1()}; return vm.r; }
 function verteile1(){
   const voll=TAGE.slice(1,6), pin={...LS.get('pin',{})}, j=jetzt().tag, H=WEGE.filter(w=>w.haupt), gemerkt=LS.get('gemerkt',{});
   voll.forEach(d=>{ if(d<=j&&gemerkt[d]&&!pin[d]&&weg(gemerkt[d])&&(d<j||jetzt().min>=960||planbar(weg(gemerkt[d]),d))) pin[d]=gemerkt[d] });
@@ -119,24 +121,29 @@ function warum(a,d){ const w=tagw(a.wx,d); if(!w) return 'Ohne Wetterdaten ist d
   t.push(w.gust<30?'wenig Wind':`Böen bis ${R(w.gust)} km/h`);
   if(a.art!='drin'){ t.push(`gefühlt bis ${T(w.feel)}`); if(w.depth>=.1) t.push(`laut Modell rund ${Math.round(w.depth*10)*10} cm Schnee`);
     if(steigt(a,d)) t.push(`mit ${R(n)} cm Neuschnee in zwei Tagen kann die Lawinengefahr steigen`);
-    t.push(!s||lAlt()?'Lawinenstufe gerade unbekannt':(lGilt(d)?`Lawinenstufe ${s}`:`Lawinenstufe zuletzt ${s}, für ${WTL[wtag(d)]} noch offen`)+(a.frei?', ohne Signalisation':a.ger.includes('frag')?'':', der Weg ist signalisiert')); }
+    t.push(!s||lAlt()?'Lawinenstufe gerade unbekannt':(lGilt(d)?`Lawinenstufe ${s}`:`Lawinenstufe zuletzt ${s}, für ${WTL[wtag(d)]} noch offen`)+(a.frei?', ohne Signalisation':a.grenze?', im Winter nicht signalisiert':', der Weg ist signalisiert')); }
   else if(!lAlt()&&L.stufe>=4) t.unshift(`Lawinenstufe ${L.stufe} im Avers`);
   const x=t.join(', '); return x[0].toUpperCase()+x.slice(1)+'.'; }
 const FOLGE=['and','aus','inn','cro','cre','pue','jup','juf'];
 function bus(v,n,ab,d){ const r=FOLGE.indexOf(n)>FOLGE.indexOf(v)?'up':'down'; return BUS[typ(d)][r].find(t=>!t.r&&t[v]&&t[n]&&t[v]>=ab); }
 // Bus zu den Tagestouren, je Reisetag abgefragt. Mit Auto gilt auch an Feiertagen der frühe Ablauf.
-const ziel=(k,ab,d)=>ZIELE[d][k].find(x=>x[0]>=ab), dz=d=>auto()&&typ(d)=='so'?'2026-12-28':d, frueh=d=>LS.get('spaet',false)||typ(dz(d))=='so'?0:1;
+const ziel=(k,ab,d)=>ZIELE[d][k].find(x=>x[0]>=ab), dz=d=>auto()&&typ(d)=='so'?'2026-12-28':d;
+// Frühstück gibt es ab 08:00, darum startet jeder Tag frühestens um 08:45. Früh los geht nur, wenn es für diesen Tag gewählt ist (br.fruehT, der alte Schalter br.spaet zählt nicht mehr)
+const AB='08:45', wach=d=>!!LS.get('fruehT',{})[d], frueh=d=>wach(d)&&typ(dz(d))=='wk'?1:0, setzFrueh=(d,v)=>LS.set('fruehT',{...LS.get('fruehT',{}),[d]:v});
+// Diese Touren reichen mit dem Bus nach dem Frühstück nicht mehr bis vor die Dämmerung
+const nurFrueh=(id,d)=>!auto()&&(['dreib','sanb','rhein','rappa','suretta','faller','flue'].includes(id)||id=='libi'&&typ(d)=='so');
+const fruehText=(id,d)=>(z=>!z?'':z<'08:00'?`Startet vor dem Frühstück, um ${z}`:`Startet um ${z}, das Frühstück ab 8 Uhr wird knapp`)(start(id,d));
 // Bus verpasst: der Rest des Tages verschiebt sich. so = späte Variante des Plans, z = frühestens ab
 const versatz=(id,d)=>{ const v=LS.get('versatz',{}); return v.d==d&&v.id==id?v:null };
-const schritte=(id,d,v=versatz(id,d))=>PLAN[(!frueh(d)||v?.so)&&PLAN[id+'So']?id+'So':id=='wald'&&[1,2].includes(wtag(d))?'waldRuhetag':id]||[];
-function start(id,d){ const s=schritte(id,d)[0]; if(!s) return; const x=dz(d); return s.bus?bus(s.bus[0],s.bus[1],s.bus[2],x)?.[s.bus[0]]:s.ziel?ziel(s.ziel[0],s.ziel[1],x)?.[0]:s[0]; }
+const schritte=(id,d,v=versatz(id,d))=>{ const f=!v?.so&&(wach(d)||nurFrueh(id,d)), so=typ(dz(d))=='so'; return PLAN[v?.so||f&&so?PLAN[id+'So']?id+'So':id:f?id:PLAN[id+'Sp']?id+'Sp':PLAN[id+'So']?id+'So':id=='wald'&&[1,2].includes(wtag(d))?'waldRuhetag':id]||[]; };
+const start=(id,d)=>schritte(id,d).length?plan(id,d).S.find(x=>x.z)?.z:undefined;
 const plus=(z,m)=>uhr(Math.min(1439,zuMin(z)+m));
 const fahr=(s,ab,D)=>{ if(s.bus){ const b=bus(s.bus[0],s.bus[1],ab,D); return b&&[b[s.bus[0]],b[s.bus[1]],s.bus[0],s.bus[1]] } const [o,h]=s.ziel[0].split('_'),z=ziel(s.ziel[0],ab,D); return z&&[z[0],z[1],...(h=='hin'?['inn',o]:[o,'inn'])] };
 // Schritte mit Uhrzeit. ok=false: mit dem späteren Bus reicht der Tag nicht (Rückfahrt, Dunkelheit oder Umkehrzeit)
 function plan(id,d,v=versatz(id,d)){
-  const D=dz(d),S=[]; let an='06:00',erst=1,dt=0,ok=true;
+  const D=dz(d),S=[]; let an='06:00',erst=1,dt=0,ok=true; const los1=wach(d)||nurFrueh(id,d)?'06:00':AB;
   for(const s of schritte(id,d,v)){
-    if(s.bus||s.ziel){ const soll=plus(s.bus?s.bus[2]:s.ziel[1],dt),ab=soll>an?soll:an; let f=fahr(s,ab,D);
+    if(s.bus||s.ziel){ const soll=plus(s.bus?s.bus[2]:s.ziel[1],dt),ab=erst&&soll<los1?los1:soll>an?soll:an; let f=fahr(s,ab,D); if(f&&auto()&&erst&&ab==los1&&los1==AB) f=[AB,...f.slice(1)];
       if(erst&&v?.z&&f&&f[0]<v.z){ const g=fahr(s,v.z,D); if(g) dt=zuMin(g[1])-zuMin(f[1]); f=g }
       if(!f){ ok=false; const [x,y]=s.bus||(s.ziel[0].endsWith('hin')?['inn',s.ziel[0].split('_')[0]]:[s.ziel[0].split('_')[0],'inn']); S.push({z:'',t:`Kein Bus mehr von ${ORT[x]} nach ${ORT[y]}. Schau im SBB-Fahrplan.`}); continue }
       const [los,ank,von,nach]=f,dau=s.ziel?{mat:35,suf:20,hin:35,spl:25,sbe:40,fed:60,loh:35}[s.ziel[0].slice(0,3)]:zuMin(ank)-zuMin(los); an=auto()?plus(los,dau):ank;
@@ -193,24 +200,34 @@ const vorBild=a=>{ const o=a.art=='drin'&&(HALTE[a.id]||[]).map(k=>ORTE[k]).find
 const poster=a=>hat3d(a.id)?`<button class="poster" ${kann3d()?`data-berg="tour:${a.id}"`:`data-weg="${a.id}"`} aria-label="${a.name}${kann3d()?' in 3D ansehen':''}"><img src="${vorBild(a)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='karte/vorschau/${a.id}.jpg'">${kann3d()?'<span>In 3D ansehen</span>':''}</button>`:'';
 const route=p=>`https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`;
 const esBild=e=>e.bild?`<img class="esb" src="${e.bild}" alt="${e.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:e.f?`<img class="esb" src="karte/fotos/${e.f}.jpg" alt="${esc(FOTO[e.f].t)}" loading="lazy" onerror="this.remove()">`:'';
-const nachweis=()=>`<details><summary>Bilder und Karten: wer sie gemacht hat</summary><p class="klein">Schneebild vom 16.12.2026: enthält veränderte Copernicus-Sentinel-Daten 2026. Gelände: Mapterhorn, swisstopo. Karten: swisstopo, BAFU. Orte: © OpenStreetMap-Mitwirkende. Bilder der Gasthäuser kommen direkt von deren Websites. 3D-Karte: MapLibre.</p><ul class="punkte klein">${Object.values(FOTO).map(f=>`<li><a href="${esc(f.q)}" target="_blank" rel="noopener">${esc(f.t)}</a>: ${esc(f.a)}, ${f.lu?`<a href="${esc(f.lu)}" target="_blank" rel="noopener">${esc(f.l)}</a>`:esc(f.l)}, verkleinert</li>`).join('')}</ul></details>`;
+const nachweis=()=>`<details><summary>Bilder und Karten: wer sie gemacht hat</summary><p class="klein">Schneebild vom 16.12.2026: enthält veränderte Copernicus-Sentinel-Daten 2026. Gelände: Mapterhorn, swisstopo. Karten: swisstopo, BAFU. Wegenetz: swisstopo, ASTRA. Orte und kleine Wege: © OpenStreetMap-Mitwirkende. Bilder der Gasthäuser kommen direkt von deren Websites. 3D-Karte: MapLibre.</p><ul class="punkte klein">${Object.values(FOTO).map(f=>`<li><a href="${esc(f.q)}" target="_blank" rel="noopener">${esc(f.t)}</a>: ${esc(f.a)}, ${f.lu?`<a href="${esc(f.lu)}" target="_blank" rel="noopener">${esc(f.l)}</a>`:esc(f.l)}, verkleinert</li>`).join('')}</ul></details>`;
 async function berg(was){ if($('#berg').open&&!window.bergKarte) return; try{ (await import('./karte/berg.js')).oeffne(was) }catch(e){ console.warn(e); $('#berg').open&&$('#berg').close(); const id=was.split(':')[1]; if(was.startsWith('tour')&&weg(id)?.gpx){ if(!$('#blatt').open||S.blatt!=id) wegblatt(id); const p=$('#blatt .poster'); if(p){p.outerHTML='<p class="leise">Die 3D-Karte lädt gerade nicht. Hier ist die flache Karte.</p>'+karte(TOUR[weg(id).gpx]?.w||GPX[weg(id).gpx]);lagenAn(weg(id))} } else zeig('<h1>Kein Netz für die 3D-Karte</h1><p>Lade die Karten im WLAN einmal aufs Handy, der Knopf steht unter Touren. Dann gehen sie auch ohne Netz.</p>') } }
 /* Kacheln rund um die Spuren in den Speicher legen, den auch sw.js liest */
 const KSP='bergruhe-karten-1';
-function kacheln(){ const u=new Set(['karte/berg.js','karte/maplibre-gl.mjs','karte/maplibre-gl-worker.mjs','karte/maplibre-gl.css']), xy=(a,o,z)=>{const n=2**z,r=a*Math.PI/180;return [Math.floor((o+180)/360*n),Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)]};
+function kacheln(){ const u=new Set(['karte/berg.js','karte/netz-1.json','karte/maplibre-gl.mjs','karte/maplibre-gl-worker.mjs','karte/maplibre-gl.css']), xy=(a,o,z)=>{const n=2**z,r=a*Math.PI/180;return [Math.floor((o+180)/360*n),Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)]};
   for(let z=10;z<=13;z++){const [a,b]=xy(46.84,9.16,z),[c,d]=xy(46.38,9.66,z);for(let i=a;i<=c;i++)for(let j=b;j<=d;j++)u.add(`karte/schnee/${z}/${i}/${j}.jpg`)}
   for(const z of [10,11]){const [a,b]=xy(46.90,9.05,z),[c,d]=xy(46.15,10,z);for(let i=a;i<=c;i++)for(let j=b;j<=d;j++)u.add(`karte/weit/${z}/${i}/${j}.jpg`)}
   Object.keys(FOTO).forEach(k=>u.add(`karte/fotos/${k}.jpg`)); WEGE.filter(a=>hat3d(a.id)).forEach(a=>u.add(`karte/vorschau/${a.id}.jpg`));
   const D='https://tiles.mapterhorn.com/',G='https://wmts.geo.admin.ch/1.0.0/'; for(let z=5;z<=12;z++){const [a,b]=xy(z<12?47.05:46.93,z<12?8.8:9.1,z),[c,d]=xy(z<12?46.05:46.32,z<12?10.2:9.74,z);for(let i=a;i<=c;i++)for(let j=b;j<=d;j++)u.add(`${D}${z}/${i}/${j}.webp`)}
-  WEGE.filter(a=>a.gpx).forEach(a=>(TOUR[a.gpx]?.w||GPX[a.gpx]).forEach(([p,q])=>{ for(const e of a.id=='dreib'?[-.056,-.042,-.028,-.014,0,.014,.028,.042,.056]:[-.028,-.014,0,.014,.028]) for(const f of [-.04,-.02,0,.02,.04]) u.add(`${D}13/${xy(p+e,q+f,13).join('/')}.webp`);
-    if(a.frei||a.wild) for(const z of [11,12,13,14]) for(const e of [-.03,-.015,0,.015,.03]) for(const f of [-.045,-.03,-.015,0,.015,.03,.045]){const k=xy(p+e,q+f,z).join('/'); // breit, damit neben der Route kein Hang harmlos aussieht
-      if(a.frei)u.add(`${G}ch.swisstopo.hangneigung-ueber_30/default/current/3857/${z}/${k}.png`); if(a.wild)u.add(`${G}ch.bafu.wrz-wildruhezonen_portal/default/current/3857/${z}/${k}.png`)}
-    for(const z of [13,14,15]) for(const [e,f] of [[0,0],[.004,0],[-.004,0],[0,.006],[0,-.006]]){const k=xy(p+e,q+f,z).join('/');u.add(`${G}ch.swisstopo.pixelkarte-farbe-winter/default/current/3857/${z}/${k}.jpeg`);} }));
+  const lage=(e,k,x)=>u.add(`${G}${e}/default/current/3857/${k}.${x}`);
+  // Ganzes Gebiet, nicht nur Streifen um die Touren. Grenzen und Messung: daten/netz.md
+  for(const [w,s,o,n] of GEBIET) for(let z=10;z<=15;z++){ const [a,b]=xy(n,w,z),[c,d]=xy(s,o,z); for(let i=a;i<=c;i++) for(let j=b;j<=d;j++){ const k=`${z}/${i}/${j}`; lage('ch.swisstopo.pixelkarte-farbe-winter',k,'jpeg'); if(z<15){ lage(EB.hang,k,'png'); lage(EB.wild,k,'png') } if(z==13) u.add(`${D}${k}.webp`) } }
+  WEGE.filter(a=>a.gpx).forEach(a=>(TOUR[a.gpx]?.w||GPX[a.gpx]).forEach(([p,q])=>{ for(const z of [13,14,15]) for(const [e,f] of [[0,0],[.004,0],[-.004,0],[0,.006],[0,-.006]]){ const k=`${z}/${xy(p+e,q+f,z).join('/')}`; lage('ch.swisstopo.pixelkarte-farbe-winter',k,'jpeg') } }));
   return [...u]; }
-let laedt=0;
-async function speichern(b){ if(laedt||!('caches' in window)) return; laedt=1; b.disabled=true; const m=$('#ladmsg'), sag=t=>{const x=$('#ladmsg');if(x)x.textContent=t}; navigator.storage?.persist?.(); const c=await caches.open(KSP), l=kacheln(), n=l.length; let f=0,weg=0,by=0;
-  await Promise.all(Array.from({length:8},async()=>{ while(l.length){ const u=l.pop(); try{ if(/\/(berg\.js|maplibre[^/]*)$/.test(u)||!await c.match(u)){ const r=await fetch(u); if(r.ok){ const k=r.clone(); by+=(await r.arrayBuffer()).byteLength; await c.put(u,k) } else if(r.status!=404) weg++; } }catch{weg++} f++; if(f%15==0) sag(`${R(f/n*100)} % geladen, ${R(by/1e6)} MB`); } }));
-  laedt=0; b.disabled=false; if(!weg){ LS.set('karten',Date.now()); LS.set('kartenV',2) } sag(weg?`${weg} von ${n} Teilen fehlen. Tipp noch einmal, dann lädt der Rest.`:'Fertig. Die 3D-Karten gehen jetzt auch ohne Netz.'); }
+const GEBIET=[[9.38,46.38,9.67,46.57],[9.15,46.49,9.42,46.61],[9.14,46.43,9.25,46.55],[9.34,46.55,9.53,46.69],[9.42,46.76,9.57,46.84]], KARTENV=3;
+const kartenDa=()=>LS.get('karten',0)&&LS.get('kartenV',1)>=KARTENV;
+const ladText=()=>{ const t=LS.get('kartenP',0); return laedt?['Laden anhalten','Lädt.']:kartenDa()?['Karten neu prüfen','Das ganze Gebiet ist gespeichert und geht ohne Netz.']:t?['Karten weiter laden',`${t} % sind da. Es geht dort weiter, wo du angehalten hast.`]:LS.get('karten',0)?['Neues Kartenpaket laden','Neu ist das ganze Gebiet mit allen Wegen, nicht nur deine Touren. Bis zu 110 MB, Vorhandenes bleibt. Am besten im WLAN.']:['Karten aufs Handy laden','Ganzes Gebiet: Avers, Val Ferrera, Schams, Rheinwald, Dreibündenstein, San Bernardino. Rund 110 MB und fünf Minuten, am besten im WLAN.']; };
+const ladZeile=()=>`<button class="zeile" data-speichern>${I('laed')}<span><b class="ladt">${ladText()[0]}</b><small class="ladmsg" role="status">${ladText()[1]}</small></span>${I('rechts')}</button>`;
+let laedt=0, halten=0;
+async function speichern(){ if(!('caches' in window)) return; if(laedt){ halten=1; return } laedt=1; halten=0; const sag=(t,k)=>{ document.querySelectorAll('.ladmsg').forEach(e=>e.textContent=t); document.querySelectorAll('.ladt').forEach(e=>e.textContent=k||ladText()[0]) }; sag('Prüfe, was schon da ist.');
+  navigator.storage?.persist?.(); let wach; try{ wach=await navigator.wakeLock?.request('screen') }catch{}
+  let weg=0,by=0,f=0,n=1,voll=0,sperr=0,slot=0; const takt=async()=>{ slot=Math.max(slot+65,Date.now()); await new Promise(r=>setTimeout(r,slot-Date.now())) }; // geo.admin.ch erlaubt 1200 Anfragen je Minute, hier sind es höchstens 920
+  try{ const c=await caches.open(KSP), da=new Set((await c.keys()).map(r=>r.url)), alle=kacheln(), l=alle.filter(u=>/\/(berg\.js|maplibre[^/]*)$/.test(u)||!da.has(new URL(u,location.href).href)); n=alle.length; f=n-l.length; const stand=()=>sag(`${Math.floor(f/n*100)} % geladen, ${R(by/1e6)} MB neu. Lass die App offen.`); stand();
+    await Promise.all(Array.from({length:8},async()=>{ while(l.length&&!halten&&!voll&&!sperr){ const u=l.pop(), g=u.includes('geo.admin.ch'); try{ if(g) await takt(); let r=await fetch(u,{signal:AbortSignal.timeout(25000)}); if(r.status==429){ slot=Date.now()+30000; await takt(); r=await fetch(u) } if(r.status==403&&g) sperr=1;
+        if(r.ok){ const k=r.clone(); by+=(await r.arrayBuffer()).byteLength; try{ await c.put(u,k); f++ }catch{ voll=1; weg++ } } else if(r.status==404&&!g) f++; else weg++; }catch{ weg++ } if((f+weg)%12==0) stand(); if(weg>60&&!navigator.onLine) halten=1; } })); weg+=l.length;
+  }catch{ weg=weg||1 } wach?.release?.(); laedt=0;
+  if(!weg){ LS.set('karten',Date.now()); LS.set('kartenV',KARTENV); LS.set('kartenP',0); sag('Fertig. Das ganze Gebiet geht jetzt auch ohne Netz.') }
+  else { LS.set('kartenP',Math.floor(f/n*100)); sag(voll?'Der Speicher des Handys reicht nicht. Mach Platz und tipp noch einmal.':sperr?'Der Kartendienst macht gerade Pause. Versuch es in einer Stunde noch einmal.':halten?`Angehalten bei ${Math.floor(f/n*100)} %. Tipp noch einmal, dann geht es weiter.`:`${weg} von ${n} Teilen fehlen. Tipp noch einmal, dann lädt der Rest.`,'Karten weiter laden') } }
 
 /* ---------- Detailblatt ---------- */
 function karte(pts){
@@ -221,6 +238,10 @@ function karte(pts){
   return `<div class="karte" role="img" aria-label="Karte mit dem Verlauf des Wegs">${kach('ch.swisstopo.pixelkarte-farbe-winter','jpeg')}<div class="lage" id="lage"></div><svg><polyline points="${l}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><polyline points="${l}" fill="none" stroke="#c4165f" stroke-width="4" stroke-linejoin="round"/><circle cx="${sx}" cy="${sy}" r="7" fill="#fff" stroke="#142a2d" stroke-width="3"/><circle id="ich" r="8" cx="-50" fill="#1f6fd0" stroke="#fff" stroke-width="3"/></svg><small>© swisstopo, BAFU</small></div><div class="wahl" style="margin:0 0 4px"><button data-lage="hang" aria-pressed="false">Hänge über 30°</button><button data-lage="wild" aria-pressed="false">Wildruhezonen</button></div><button class="knopf" data-ort>Meinen Standort zeigen</button><p class="klein leise" id="ortmsg" role="status"></p>`;
 }
 let K2;
+// Ohne 3D: flache Karte rund um den Standort, mit denselben Wegen
+async function flachOrt(){ zeig('<h1>Wo bin ich</h1><p>Suche deinen Standort.</p>'); S.blatt=null; const [n,p]=await Promise.all([fetch('karte/netz-1.json').then(r=>r.json()).catch(()=>null),new Promise(f=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>f([p.coords.latitude,p.coords.longitude]),()=>f(null),{enableHighAccuracy:true,timeout:15000}):f(null))]), o=p||LS.get('ort',null)?.p||ORTE.inn.p, k=karte([[o[0]-.006,o[1]-.009],[o[0]+.006,o[1]+.009]]);
+  if(!$('#blatt').open) return; $('#blatt .in').innerHTML=`<h1>Wo bin ich</h1><p>${p?'Der blaue Punkt bist du.':'Kein Standort. Die Karte zeigt den letzten bekannten Ort oder Innerferrera.'}</p>${k}<p class="klein leise">Grün: Winterwanderweg. Violett: Schneeschuhe, gestrichelt ohne Signalisation. Braun gestrichelt: Sommerweg, Zustand unbekannt.</p>`; $('.karte [data-ort]')?.remove();
+  const s=$('#blatt .karte svg'), xy=(a,b)=>{const q=K2.z0(a,b,K2.z);return [q[0]-K2.ox,q[1]-K2.oy]}; s.querySelectorAll('polyline,circle:not(#ich)').forEach(e=>e.remove()); let t=''; for(const f of n?.features||[]) for(const l of f.geometry.type=='LineString'?[f.geometry.coordinates]:f.geometry.coordinates) if(l.some(q=>Math.abs(q[1]-o[0])<.02&&Math.abs(q[0]-o[1])<.03)) t+=`<polyline points="${l.map(q=>xy(q[1],q[0]).map(v=>v.toFixed(1)).join()).join(' ')}" fill="none" stroke="${{s:'#6a4a2c',w:'#0a7a4b'}[f.properties.a]||'#7a2fb0'}" stroke-width="3"${'sr'.includes(f.properties.a)?' stroke-dasharray="7 4"':''}/>`; s.insertAdjacentHTML('afterbegin',t); if(p){const q=xy(...p);$('#ich').setAttribute('cx',q[0]);$('#ich').setAttribute('cy',q[1])} }
 const EB={hang:'ch.swisstopo.hangneigung-ueber_30',wild:'ch.bafu.wrz-wildruhezonen_portal'};
 function lagen(){ $('#lage').innerHTML=[...document.querySelectorAll('[data-lage][aria-pressed=true]')].map(b=>K2.kach(EB[b.dataset.lage],'png')).join(''); }
 /* Höhenprofil mit Sonne zur gewählten Uhrzeit */

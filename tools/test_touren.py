@@ -3,12 +3,14 @@ import asyncio, sys
 from playwright.async_api import async_playwright
 CH, URL, OUT = sys.argv[1:4]
 PRUEF = """()=>{const out=[],min=z=>+z.slice(0,2)*60+ +z.slice(3);
- for(const au of [false,true]) for(const sp of [false,true]){ LS.set('auto',au);LS.set('spaet',sp);
+ for(const au of [false,true]) for(const sp of [false,true]){ LS.set('auto',au);LS.set('fruehT',Object.fromEntries(TAGE.map(d=>[d,!sp])));
   for(const d of TAGE.slice(1,6)) for(const a of WEGE.filter(a=>PLAN[a.id])){ const x=document.createElement('div'); x.innerHTML=ablauf(a.id,d); x.querySelectorAll('.res').forEach(e=>e.remove()); const t=[...x.querySelectorAll('time')].map(e=>e.textContent), k=[d,a.id,au?'auto':'bus',sp?'spaet':'frueh'].join(' ');
    if(/Kein Bus|undefined|NaN/.test(x.innerHTML)) out.push(k+' TEXT '+x.innerText.slice(0,200)); if(t.some(z=>!/^\\d\\d:\\d\\d$/.test(z))||t.some((z,i)=>i&&min(z)<min(t[i-1]))) out.push(k+' ZEIT '+t.join(' '));
    x.querySelectorAll('li').forEach((l,i,L)=>{const m=l.textContent.match(/an (\\d\\d:\\d\\d)/); if(m&&L[i+1]&&min(L[i+1].querySelector('time').textContent)<min(m[1])) out.push(k+' ANKUNFT '+m[1]+' vor '+L[i+1].textContent)});
    if(!au) for(const h of [420,480,540,600,660]){ const v={so:0,z:uhr(h)},p=plan(a.id,d,v),e=p.S; if(p.ok&&(e.some((s,i)=>i&&s.z<e[i-1].z)||e.some(s=>!s.z))) out.push(k+' SPAETER '+uhr(h)+' '+e.map(s=>s.z)) } } }
- LS.set('auto',false);LS.set('spaet',false); return out}"""
+ LS.set('auto',false);LS.set('fruehT',{});
+ // Ohne eigene Wahl startet nichts vor dem Frühstück, und alles endet vor der Dämmerung oder im Bus
+ LS.set('spaet',false); for(const d of TAGE.slice(1,6)) for(const a of WEGE.filter(a=>PLAN[a.id]&&planbar(a,d))){ const p=plan(a.id,d); if(!p.ok||start(a.id,d)<'08:45') out.push(d+' '+a.id+' FRÜHSTÜCK '+start(a.id,d)); const e=p.S.filter(x=>x.z&&!x.bus).at(-1); if(p.S.length>2&&p.S.at(-1).bus&&e?.z>'16:30') out.push(d+' '+a.id+' DUNKEL '+e.z) } localStorage.removeItem('br.spaet'); return out}"""
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox','--disable-dev-shm-usage']); c = await b.new_context(viewport={'width':390,'height':844}, locale='de-CH', timezone_id='Europe/Zurich', service_workers='block'); pg = await c.new_page(); er = []; pg.set_default_timeout(8000)

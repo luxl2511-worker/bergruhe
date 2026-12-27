@@ -5,7 +5,7 @@
 - Mi/Do 9-18, Fr/Sa 9-21, So 9-17, **Mo+Di Ruhetag**. Abendessen am 27. bis 30.12. deshalb unklar. Regel für Hausgäste und Feiertage unbekannt: anrufen.
 - 31.12. Silvestermenü ab 19 Uhr, CHF 73: Fondue Chinoise mit Hirsch aus Innerferrera und Steinbock aus Juf, Reservation nötig. 1.1. (Fr) und 2.1. (Sa) 9-21.
 - Warme Küche 11.30-19.30, ab 18 Uhr mit Reservation. Karte: Hirschburger 30, Steinbock-Cannelloni 26.50, Rindsragout 35.50, Hirschentrecôte 44.50, Cordon bleu 38.50, Tatar 22/31, Geiss-Salsiz 14, Bergkäse 13, Tagessuppe 8.50, Randenrisotto 25.50
-- Mini-Bäckerei: Brot mit 48 h Teigreife. Frühstücksbuffet im Zimmerpreis. Bus vor dem Haus. Via Mia Pass inklusive.
+- Mini-Bäckerei: Brot mit 48 h Teigreife. Frühstücksbuffet im Zimmerpreis. Frühstück ab 08:00 (Lukas vor Ort, 27.12.2026). Bus vor dem Haus. Via Mia Pass inklusive.
 
 ## Via Mia Pass (viamiapass.com/fuer-gaeste, /highlights/...)
 - Ab 1. Nacht ÖV gratis (Rhäzüns bis San Bernardino, Chiavenna, Seitentäler). Ab 2 Nächten "Viamala Inklusiv": je 1x Mineralbad Andeer 2 h, Retourfahrt Tanatzhöhi (Splügen), Museum Rheinwald Splügen, ein Film Kino Rätia Thusis. App: app.viamiapass.com
@@ -125,3 +125,16 @@
 - Buchung im Web: https://publicar.postauto.ch/products/publicarthusis/?locale=de
 - Andeer nach Innerferrera laut Fahrplan 21:47, 22:47, 23:47, Fahrt acht Minuten. Ins Avers fährt er nicht.
 - Ab Splügen Dorf am 27.12.: 18:53 (letzter normaler Kurs, an 19:33), 21:09 (an 21:55, ab Andeer Rufbus). Der Fahrplan nennt auch 22:17 an 22:23, das kann als Fahrzeit nicht stimmen, darum nicht in der App. Linie 541 ab Hinterrhein Richtung Thusis: Anmeldung zwei Stunden vorher.
+
+# Nachtrag Lawinen, Rundwege und Wegenetz, 27.12.2026
+- SLF-Bulletin (aws.slf.ch, CAAML): Felder publicationTime, nextUpdate, validTime. Ausgaben um 8 und 17 Uhr. Am 27.12. um 17 Uhr Stufe 3− in Avers, Gefahrenstellen oberhalb 2400 m, Ausblick: nimmt langsam ab.
+- Kleine Wege ab Innerferrera und Ausserferrera: alle Quellen, Hanganteile und Grenzen in daten/rundwege.md, Spuren (OpenStreetMap, ODbL) in daten/rundwege.json. Keiner ist im Winter signalisiert (ch.astra.winterwanderwege, ch.astra.schneeschuhwanderwege). Grenze Stufe 2 ist eine eigene Einschätzung.
+- Alte Averserstrasse Roffla bis Starlera im Winter geschlossen (https://aast.ch/wegzustand.html). Betrifft den Rückweg von `wald`, das Westufer von `ausser`, dazu `aua` und `schmelzi`.
+- `wald`: 35 % der Spur über 30 Grad. Darum jetzt Grenze Stufe 2 statt 3.
+- Wegenetz (daten/netz.geojson, tools/netz.py): Sommerwege swisstopo swissTLM3D, Winterwege und Schneeschuhtrails ASTRA, SAC-Routen swisstopo. Frei nutzbar mit Quellenangabe. Mehr in daten/netz.md.
+- Offline-Paket: Gebiet, gemessene Grösse und Nutzungsregeln in daten/netz.md. Höchstens 1200 Anfragen je Minute an geo.admin.ch, die App bleibt darunter.
+
+## Später Start (27.12.2026)
+- Annahme: Abfahrt oder Bus frühestens 08:45, 45 Minuten nach Beginn des Frühstücks. In der App AB in src/app.js.
+- Erste Busse danach laut daten/ziele.json: werktags 09:15 Richtung Avers, 10:18 Richtung Andeer (Splügen an 11:06, Mathon 11:22, Feldis 12:33).
+- Mit dem Bus nur mit frühem Start: Dreibündenstein, San Bernardino, Rheinwald der Länge nach, Rappakopf, Surettaseen, Fallerfurgga, Uf da Flüe, an Feiertagen auch der Libi-See. Nach dem Frühstück reicht das Tageslicht oder der letzte Bus nicht. Mit dem Auto entfällt diese Grenze.

@@ -1,11 +1,14 @@
 """Verkettet Wegspuren zu Touren, mit Profil und Sonnenfenstern.
 Aufruf: uv run --no-project --with tifffile,imagecodecs,numpy python tools/touren.py dem.tif
 dem.tif: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N46_00_E009_00_DEM/Copernicus_DSM_COG_10_N46_00_E009_00_DEM.tif"""
-import json, math, pathlib, re
+import json, math, pathlib, re, sys
 import sonne
 R = pathlib.Path(__file__).resolve().parent.parent
 W = {str(w['nr']): [(b, a) for l in w['g']['coordinates'] for a, b, *_ in l] for w in json.load(open(R/'daten/wege.json'))}
 for k in ('cap','macsur'): W[k] = [(float(a), float(b)) for a, b in re.findall(r'<trkpt lat="([\d.]+)" lon="([\d.]+)"', (R/f'daten/gpx/{k}.gpx').read_text())]
+RW = {r['id']: [tuple(p) for p in r['w']] for r in json.load(open(R/'daten/rundwege.json'))}
+i = min(range(len(RW['niemet'])//2), key=lambda i: math.dist(RW['niemet'][i], (46.5190, 9.4335))); RW['kehren'] = RW.get('kehren') or RW['niemet'][:i+1]+RW['niemet'][:i][::-1]  # kurze Variante, Umkehr an den Kehren
+W.update(RW); NUR = sys.argv[4:]  # Aufruf: dem.tif wege 2026-12-29 id ..., mit Kuerzeln nur diese Touren rechnen, der Rest bleibt
 # '-' davor: Weg rueckwaerts
 T = {'obergada':['GR-W_730'],'avers':['GR-W_730','375','GR-W_732'],'rhein':['-376','377'],'libi':['370'],'tanatzfrueh':['GR-W_728','GR-W_727'],'panell':['591'],'schams':['GR-W_719','-GR-W_718'],
      'bles':['SAC-bles','-SAC-bles'],'flue':['SAC-flue','-SAC-flue'],'cap':['cap'],'macsur':['macsur'],
@@ -25,8 +28,10 @@ def laeufe(v):
         if r and t-r[-1][1] <= 4: r[-1][1] = t
         else: r.append([t, t])
     return [x for x in r if x[1]-x[0] >= 10]
-out = {}
+T.update({k: [k] for k in RW})
+out = json.load(open(R/'daten/touren.json')) if NUR else {}
 for k, teile in T.items():
+    if NUR and k not in NUR: continue
     P = []
     for t in teile:
         q = W[t.lstrip('-')]; q = q[::-1] if t[0] == '-' else q

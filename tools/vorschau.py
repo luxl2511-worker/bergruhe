@@ -18,7 +18,7 @@ async def main():
         for i in ids:
             try:
                 await pg.evaluate("i=>berg(i=='alle'?'alle':'tour:'+i)", i); await ruhe(pg)
-                if i != 'alle': await pg.evaluate("()=>{const k=bergKarte;for(const e of ['hang','wild'])k.setLayoutProperty(e,'visibility','none')}"); await ruhe(pg)
+                if i != 'alle': await pg.evaluate("()=>{const k=bergKarte;for(const e of ['hang','wild','netz-rand','netz-s','netz-r','netz-w','netz-t'])k.setLayoutProperty(e,'visibility','none')}"); await ruhe(pg)
                 im = Image.open(io.BytesIO(await pg.screenshot(timeout=90000))).convert('RGB'); im.save(Z/f'{i}.jpg', quality=76, optimize=True, progressive=True); print(i, end=' ', flush=True)
             except Exception as e: print('\n', i, str(e)[:200])
         await b.close(); print(sum(f.stat().st_size for f in Z.glob('*.jpg'))//1024, 'kB')

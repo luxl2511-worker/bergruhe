@@ -97,7 +97,7 @@ def wege():
             roh[a] += g.length; rein(a, verbinde([g]), n=r['NameR'], nr=r['NrR'], km=zahl(r['LaengeR']), hm=r['HoeheAufR'], min=r['ZeitStZiR'], k=r['TechnikR'] if a == 't' else None)
     for r, g in lies(next(d for d in hole('ch.swisstopo-karto.schneeschuhrouten') if 'routes' in d.name), 'snowshoe_routes_2056'):
         if r['discipline'] != 'snowshoe_tour': print('andere Disziplin:', r['discipline'])
-        roh['r'] += g.length; rein('r', verbinde([g]), n=r['name'], nr=r['route_nr'], km=zahl(g.length/1000), hm=r['ascent_altitude'], min=r['ascent_time'], k=r['difficulty_de'])
+        roh['r'] += g.length; rein('r', verbinde([g]), n=None if (r['name'] or '').startswith('Keine Routeninfo') else r['name'], nr=r['route_nr'], km=zahl(g.length/1000), hm=r['ascent_altitude'], min=r['ascent_time'], k=r['difficulty_de'])
     kl = collections.defaultdict(list)
     for r, g in lies(hole('ch.swisstopo.swisstlm3d-wanderwege')[0], 'tlm_strassen_strasse'): kl[r['wanderwege']].append(g); roh['s'] += g.length
     for k, v in kl.items(): rein('s', verbinde(v), k={'Wanderweg': 'wander', 'Bergwanderweg': 'berg', 'Alpinwanderweg': 'alpin'}[k])
@@ -115,7 +115,7 @@ def pruefen():
     s = collections.defaultdict(float); so = {}
     for f in F:
         p = f['properties']
-        if p['a'] in 'wtr': s[p['a'], p.get('nr'), p['n']] += lg(f); so[p['a'], p.get('nr'), p['n']] = p['km']
+        if p['a'] in 'wt': s[p['a'], p.get('nr'), p.get('n')] += lg(f); so[p['a'], p.get('nr'), p.get('n')] = p['km']
     for k in s:
         if k[1] in ('370', '371', '375', '376', '377', '591', '556', '557') or (k[0] != 'r' and abs(s[k]-so[k]) > .15*so[k]+.2): print('  ', *k, f'{s[k]:.1f} km gezeichnet, {so[k]} km angegeben')
     fehlt = [k for k in (('w', '370'), ('w', '371'), ('w', '375'), ('w', '376'), ('w', '377'), ('t', '591')) if not any(q[:2] == k for q in s)]; print('fehlt:', fehlt or 'nichts')
