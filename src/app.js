@@ -153,7 +153,7 @@ function warum(a,d){ const w=tagw(a.wx,d); if(!w) return 'Ohne Wetterdaten ist d
   t.push(w.cloud<35?`klarer Himmel ${ort}`:w.cloud<70?`Sonne und Wolken ${ort}`:`dichte Wolken ${ort}`);
   if(w.snow>=.5) t.push(`${R(w.snow)||1} cm Neuschnee tagsüber`); if(w.rain>=1) t.push(`${R(w.rain)} mm Regen`);
   t.push(w.gust<30?'wenig Wind':`Böen bis ${R(w.gust)} km/h`);
-  if(a.art!='drin'){ t.push(`gefühlt bis ${T(w.feel)}`); if(w.depth>=.1) t.push(`laut Modell rund ${Math.round(w.depth*10)*10} cm Schnee`);
+  if(a.art!='drin'){ t.push(`gefühlt bis ${T(w.feel)}`); if(w.depth>=.1&&a.wx!='juf') t.push(`laut Modell rund ${Math.round(w.depth*10)*10} cm Schnee`);
     if(steigt(a,d)) t.push(`mit ${R(n)} cm Neuschnee in zwei Tagen kann die Lawinengefahr steigen`);
     t.push(!s||lAlt()?'Lawinenstufe gerade unbekannt':(lGilt(d)?`Lawinenstufe ${s}`:`Lawinenstufe zuletzt ${s}, für ${WTL[wtag(d)]} noch offen`)+(!offi(a)?', nicht bestätigt':a.frei?', offizielle Route ohne Tafeln':', offizieller Weg')); }
   else if(!lAlt()&&L.stufe>=4) t.unshift(`Lawinenstufe ${L.stufe} im Avers`);
