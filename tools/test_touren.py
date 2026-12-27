@@ -43,5 +43,5 @@ async def main():
         await pg.click('[data-zu]')
         for t in ('morgen','schnee'):
             await pg.click(f'[data-fi={t}]'); await pg.wait_for_timeout(300); await pg.screenshot(path=f'{OUT}/raus_{t}.png', full_page=True)
-        print('Breite', await pg.evaluate("document.documentElement.scrollWidth-innerWidth"), 'Fehler', er); await b.close()
-asyncio.run(main())
+        print('Breite', await pg.evaluate("document.documentElement.scrollWidth-innerWidth"), 'Fehler', er); await b.close(); return f or er
+f = asyncio.run(main()); sys.exit(bool(f))

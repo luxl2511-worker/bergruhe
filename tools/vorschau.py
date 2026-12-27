@@ -11,7 +11,7 @@ async def ruhe(pg):  # dreimal hintereinander alles geladen
         await pg.wait_for_timeout(300)
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+        b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
         c = await b.new_context(viewport={'width':800,'height':500}, reduced_motion='reduce', service_workers='block'); pg = await c.new_page(); pg.on('pageerror', lambda e: print('FEHLER', e)); await pg.goto(URL+'?date=2026-12-28#ruhe')
         ids = sys.argv[3:] or ['alle']+await pg.evaluate("WEGE.filter(a=>hat3d(a.id)).map(a=>a.id)")
         await pg.add_style_tag(content='#berg .oben,#berg .ebenen,#berg .unten,#berg .maplibregl-ctrl,.mk.ha{display:none!important}.mk.gi{font-size:17px!important}.mk.gi small{font-size:14px!important}')

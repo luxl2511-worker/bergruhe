@@ -86,13 +86,14 @@ const klein1=t=>/^(Sonne|Regen|Ruhe|Schnee|Wind|Sturm|Nebel|Wolken)/.test(t)?t:t
 // Harte Regeln: was hier false ist, schlägt die App nie von selbst vor. Nur offizielle Touren, amtliche Sperren und Wildruhezonen gelten immer
 function planbar(a,d){ if(a.art=='drin') return true; if(!offi(a)||a.id=='eis'||a.id=='schneeschuh'||a.zone) return false; const s=lstufe(a);
   if(nurFrueh(a.id,d)&&!wach(d)) return false;
+  if(PLAN[a.id]&&!plan(a.id,d,null).ok) return false; // die Zeit reicht an diesem Tag nicht
   if(bahnSteht(a,d)) return false;
   if(s>=4) return false; if(a.frei){ if(lAlt()||!s||steigt(a,d)||!ortOk(a,d)) return false; const w=tagw(a.wx,d); if(a.g=='gipfel'&&(!w||w.cloud>60||w.gust>45||w.snow>=2)) return false; } // Bergtouren ohne Tafeln nur mit Bulletin und bei gutem Wetter
   if(mitSchuh(a)&&!eigen()&&!['mutta','spl','sbe','mark'].includes(a.leih)) return false; return true; }
 
 /* ---------- Vorschlag ---------- */
 function punkte(a,d){
-  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,furestin:3.8,eravedra:3.9,sporz:3.4,spundis:3.3,roggi:3.4,tenna:3,feldisrund:3.8,sarnrund:3.8,glaserrund:3.6,tguma:3.8,guggernuell:3.8,darlux:3.9,grosshorn:4.4,huereli:4,grimsla:3.9,hoejabuel:3.7,boedagrat:3.6,rappalohn:4,faller:3.6,dumagns:3.3,meltger:3.5,glaser:3.8,suossa:3.3,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
+  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,furestin:3.8,eravedra:3.9,sporz:3.4,spundis:3.3,roggi:3.4,tenna:3,feldisrund:3.8,sarnrund:3.8,glaserrund:3.6,tguma:3.8,guggernuell:3.8,darlux:3.9,grosshorn:4.4,huereli:4,grimsla:3.9,hoejabuel:3.7,boedagrat:3.6,rappalohn:4,zwoelfi:4.1,chlin:3.7,juferalp:3.1,sufersee:3.3,dorfwald:2.4,faller:3.6,dumagns:3.3,meltger:3.5,glaser:3.8,suossa:3.3,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
   if(a.lang&&d=='2026-12-31') p-=.6;
   const ruhetag=[1,2].includes(wtag(d)); if(a.id=='schlitten'&&typ(d)=='wk') p-=1.2; if(a.id=='wald'&&ruhetag) p-=1; if(a.id=='bad'&&d=='2026-12-31') p-=.6;
   if(!w) return p; const s=1-w.cloud/100;
@@ -132,7 +133,7 @@ function verteile1(){
   return r;
 }
 // Zweite Empfehlung je Tag: anderes Tal, kürzer oder im Schutz, nie an derselben Bahn, möglichst keine Tour, die an einem anderen Tag oben steht
-const BAHN={tanatz:'tan',tanatzfrueh:'tan',rodel:'tan',guggernuell:'tan',dreib:'mutta',feldisrund:'mutta',sarnrund:'sarn',tguma:'sarn',darlux:'darlux',spundis:'bram',eravedra:'roth'};
+const BAHN={grattguma:'sarn',tanatz:'tan',tanatzfrueh:'tan',rodel:'tan',guggernuell:'tan',dreib:'mutta',feldisrund:'mutta',sarnrund:'sarn',tguma:'sarn',darlux:'darlux',spundis:'bram',eravedra:'roth'};
 const TAL={av:'Avers',fe:'Val Ferrera',sch:'Schams',rh:'Rheinwald',dr:'Domleschg',sb:'San Bernardino',br:'Chur',lz:'Lenzerheide',sv:'Oberhalbstein',sf:'Safiental',gl:'Heinzenberg',al:'Albulatal'}, tal=a=>a.reg||(['inn','aus'].includes(a.ort)?'fe':a.ort=='and'?'sch':'av');
 const rau=(a,d)=>{const w=tagw(a.wx,d);return !!w&&(w.gust>=40||w.cloud>=75||w.snow>=2)};
 function anders(t,a,d){ if(a.id==t.id||a.grp&&a.grp==t.grp||BAHN[a.id]&&BAHN[a.id]==BAHN[t.id]) return '';
@@ -182,7 +183,7 @@ function plan(id,d,v=versatz(id,d)){
       if(!f){ ok=false; const [x,y]=s.bus||(s.ziel[0].endsWith('hin')?['inn',s.ziel[0].split('_')[0]]:[s.ziel[0].split('_')[0],'inn']); S.push({z:'',t:`Kein Bus mehr von ${ORT[x]} nach ${ORT[y]}. Schau im SBB-Fahrplan.`}); continue }
       const [los,ank,von,nach]=f,dau=s.ziel?{mat:35,suf:20,hin:35,spl:25,sbe:40,fed:60,loh:35,fur:45,era:55,spo:55,spu:75,rog:75,ten:80,dum:35,gla:55,mel:50,sar:50,bgn:60}[s.ziel[0].slice(0,3)]:zuMin(ank)-zuMin(los); an=auto()?plus(los,dau):ank;
       S.push({z:los,ank:an,erst,s,bus:1,t:auto()?`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`:`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.ziel?/^fed/.test(s.ziel[0])?', mehrmals umsteigen, das letzte grosse Stück mit der Seilbahn':/^spu/.test(s.ziel[0])?', mehrmals umsteigen, zuletzt mit der Bahn ab Chur':/^(fur|era|spo|rog|ten|dum|gla|mel|sar|bgn)/.test(s.ziel[0])?', mit Umsteigen':', einmal umsteigen':''}${s.dazu?`<br><span class="leise">${s.dazu}</span>`:''}`}); erst=0 }
-    else { const rel=s[0][0]=='+',z=rel?plus(an,+s[0].slice(1)):plus(s[0],dt); if(z>an) an=z;
+    else { const rel=s[0][0]=='+',z0=rel?plus(an,+s[0].slice(1)):plus(s[0],dt),z=z0<an?an:z0; if(z0<an||s[2]&&zuMin(z)<zuMin(an)+s[2]) ok=false; an=z; // s[2]: so viele Minuten braucht es seit dem Schritt davor
       if(dt&&(zuMin(z)>990&&(rel||zuMin(s[0])<=990)||[...s[1].matchAll(/um (\d{1,2})(?:[:.](\d\d)| Uhr)/g)].some(m=>+m[1]*60+ +(m[2]||0)<zuMin(z)+15))) ok=false;
       S.push({z,t:s[1]}) } }
   return {S,ok}; }
@@ -190,8 +191,8 @@ function spaeter(id,d){ const n=uhr(jetzt().min),v=versatz(id,d); for(const o of
 // Letzter normaler Kurs nach dem geplanten Heimweg
 function letzter(s,z,d){ let l=null,x=fahr(s,plus(z,1),d); while(x&&(!l||x[0]>l[0])){ l=x; x=fahr(s,plus(x[0],1),d) } return l; }
 function ablauf(id,d){
-  const {S}=plan(id,d), n=jetzt(), heut=d==n.tag, um=heut?S.reduce((a,x,i)=>x.z&&zuMin(x.z)<=n.min?i:a,-1):-1, v=versatz(id,d), ende=S.at(-1), l=!auto()&&ende?.s&&ende.z?letzter(ende.s,ende.z,d):null;
-  return '<ol class="ablauf">'+S.map((x,i)=>{ const nun=i==um&&(i<S.length-1||x.bus&&n.min<zuMin(x.ank)); let q='';
+  const {S,ok}=plan(id,d), n=jetzt(), heut=d==n.tag, um=heut?S.reduce((a,x,i)=>x.z&&zuMin(x.z)<=n.min?i:a,-1):-1, v=versatz(id,d), ende=S.at(-1), l=!auto()&&ende?.s&&ende.z?letzter(ende.s,ende.z,d):null;
+  return (ok?'':'<p class="acht">An diesem Tag reicht die Zeit für diese Tour nicht. Wähl einen anderen Tag oder eine kürzere Tour.</p>')+'<ol class="ablauf">'+S.map((x,i)=>{ const nun=i==um&&(i<S.length-1||x.bus&&n.min<zuMin(x.ank)); let q='';
     if(x.erst&&heut&&!auto()){ if(zuMin(x.z)<n.min&&n.min<zuMin(x.z)+90){ const p=spaeter(id,d); q=p?`<div class="verp">Bus verpasst? Um ${p.ab} fährt der nächste.<button class="knopf" data-spaeter="${p.z}" data-so="${p.so?1:''}">Tag anpassen</button></div>`:'<div class="verp">Bus verpasst? Für diese Tour reicht der Tag dann nicht mehr.<button class="knopf" data-anders>Andere Tour wählen</button></div>' }
       else if(v&&n.min<=zuMin(x.z)) q='<div class="verp">Die Zeiten sind angepasst. Umkehrzeiten gelten weiter.<button class="knopf" data-spaeter="">Zurück zum ersten Plan</button></div>' }
     return `<li class="${nun?'nun':i<=um?'rum':''}"${nun?' aria-current="step"':''}><time>${x.z}</time><div class="${x.bus?'bus':''}">${x.t}${q}</div></li>` }).join('')+(l?`<li class="res"><time>${l[0]}</time><div><b>Letzter normaler Bus</b>, an ${l[1]}</div></li>`:'')+'</ol>'+(!auto()&&ende?.s&&!l?'<p class="klein leise">Der letzte Bus im Plan ist auch der letzte des Tages. Sei eine halbe Stunde früher dort.</p>':''); }
