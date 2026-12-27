@@ -189,12 +189,12 @@ const WEGE = [
   text:'Du steigst auf der Ostseite in Kehren hinauf, 300 Meter über das Dorf. Um 1920 wurde hier zum letzten Mal Mangan abgebaut.',
   wissen:['Der heikelste der kleinen Wege, stellenweise mit Fels darüber.','Ob das Strässchen geräumt wird, sagt keine Quelle.'], ruhe:'weite', link:['Über Innerferrera','https://ferrera.ch/portrait/fraktion-innerferrera/'] },
  { id:'lavenzug', ger:['frag'], g:'klein', grenze:2, haupt:1, steil:15, name:'Runde über Lavenzug und Tscheppa', art:'wald', wx:'inn', ort:'aus', gpx:'lavenzug', zeit:'2 h 10', km:4.7, hm:290,
-  achtung:'Frag vorher in der Alpenrose, ob die Fahrwege gespurt sind.',
+  achtung:'Frag beim Frühstück, ob die Fahrwege gespurt sind.',
   kurz:'Die sanfteste Runde über Ausserferrera, meist auf Fahrwegen.',
   text:'Südlich vom Dorf zweigt der Fahrweg bei der alten Mühle ab. Er steigt durch den Wald zu den Wiesen von Lavenzug und Tscheppa und kommt auf dem Crestaweg zurück.',
   wissen:['Kein signalisierter Winterweg. Die Gemeinde hat ihn 2026 als Schneeschuhroute diskutiert, eine Markierung ist nicht belegt.','340 Meter gehst du im Dorf auf der Kantonsstrasse.','Steile Hänge stehen über dem Weg.'], ruhe:'gehen', link:['Wandern in Ferrera','https://ferrera.ch/tourismus/aktivitaeten/'] },
  { id:'kirchlein', ger:['frag'], g:'klein', grenze:2, steil:24, name:'Zum Kirchlein von Cresta', art:'wald', wx:'inn', ort:'aus', gpx:'kirchlein', zeit:'2 h 45', km:6.2, hm:365,
-  achtung:'Frag vorher in der Alpenrose, ob der Fahrweg gespurt ist.',
+  achtung:'Frag beim Frühstück, ob der Fahrweg gespurt ist.',
   kurz:'Hinauf zur ältesten Kirche im Tal, um 1200 gebaut, auf einer Terrasse über Ausserferrera.',
   text:'Cresta ist seit dem 18. Jahrhundert nur im Sommer bewohnt. Die Glocke von 1468 läutet man bis heute von Hand.',
   wissen:['Ob die Kirche im Winter offen ist, ist nicht belegt.','Der Fahrweg quert unten mehrmals steile Hänge.','Gemeint ist Cresta über Ausserferrera, nicht Cresta im Avers.'], ruhe:'schauen', link:['Kirchen in Ferrera','https://ferrera.ch/gesellschaft/kirchen/'] },
@@ -206,7 +206,7 @@ const WEGE = [
  { id:'wald', ger:['frag'], g:'klein', grenze:2, steil:35, achtung:'Sommerweg: Frag beim Frühstück, ob er gespurt ist. Der Rückweg auf der alten Averserstrasse gilt im Winter als geschlossen.', name:'Schneespaziergang ab Haustür', art:'wald', haupt:1, wx:'inn', ort:'inn', gpx:'wald', zeit:'45 min', km:2, hm:126, sonne:'inn',
    kurz:'Durch den Wald zur 70 m langen Hängebrücke über den Ragn da Ferrera.',
    text:'Der Rundweg beginnt am südlichen Dorfausgang beim alten Zollamt. Er führt über Wiesen und durch moosigen Wald zur Hängebrücke und auf der alten Averserstrasse zurück.',
-   wissen:['Das ist ein Sommerweg. Ob er gespurt ist, weiss die Alpenrose. Frag beim Frühstück.','Bei Eis, viel Neuschnee oder ab Lawinenstufe 3 bleibst du im Dorf und auf geräumten Wegen.','Schuh-Spikes helfen. Es gibt sie bei Dettli-Sport.'], ruhe:'wasser' },
+   wissen:['Das ist ein Sommerweg. Frag beim Frühstück, ob er gespurt ist.','Bei Eis, viel Neuschnee oder ab Lawinenstufe 3 bleibst du im Dorf und auf geräumten Wegen.','Schuh-Spikes helfen. Es gibt sie bei Dettli-Sport.'], ruhe:'wasser' },
  { id:'bad', ger:['nichts'], g:'drin', name:'34 Grad, Schnee auf dem Kopf', art:'drin', haupt:1, wx:'and', ort:'and', zeit:'2 bis 3 h', sonne:'and',
    kurz:'Mineralbad Andeer: draussen im warmen Quellwasser liegen, während es schneit.',
    text:'Das Wasser kommt aus der eigenen Quelle. Innen- und Aussenbecken, Sprudelliegen, auf Wunsch Sauna und Dampfbad. Bis 11 Uhr ist das Bad nur für Erwachsene offen und am ruhigsten.',
@@ -225,7 +225,7 @@ const WEGE = [
    kurz:'Über Brücken durch den Wald, mit sechs Tafeln am Weg.', text:'Eine kleine Runde ab dem Gasthaus Edelweiss, zehn Busminuten talabwärts. Im Wald liegen die grossen Blöcke des Magic Wood, wo im Sommer die Boulderer hängen.',
    wissen:['Sommerweg, Zustand im Winter unbekannt. Das Westufer liegt auf der alten Averserstrasse, die im Winter als geschlossen gilt.','Das Gasthaus Edelweiss mischt Bündner und thailändische Küche. Gelistet ist es ab Januar, Freitag bis Montag.'], ruhe:'wasser' },
  { id:'dorftag', ger:['nichts'], g:'drin', haupt:1, mehrfach:1, name:'Ein Tag im Dorf', art:'drin', wx:'inn', ort:'inn', zeit:'so lang du magst', sonne:null,
-  kurz:'Draussen ist es heute nichts. Lies, schlaf, schau dem Schnee zu.', text:'Bei grosser Lawinengefahr oder Sturm ist das der beste Plan. Geh nur auf den geräumten Strassen im Dorf und frag die Alpenrose, wie es im Tal aussieht.',
+  kurz:'Draussen ist es heute nichts. Lies, schlaf, schau dem Schnee zu.', text:'Bei grosser Lawinengefahr oder Sturm ist das der beste Plan. Geh nur auf den geräumten Strassen im Dorf und frag beim Frühstück, wie es im Tal aussieht.',
   wissen:['Bei grosser Lawinengefahr kann die Strasse im Tal gesperrt sein. Frag, bevor du einen Bus einplanst.'], ruhe:'schauen' },
  { id:'zillis', ger:['nichts'], g:'drin', name:'Die Bilderdecke von Zillis', wo:'Zillis, hinter Andeer', art:'drin', wx:'and', ort:'and', zeit:'1 h', sonne:null,
    kurz:'153 bemalte Holztafeln aus dem 12. Jahrhundert. Leise, kühl, einmalig.', text:'In der Kirche St. Martin ist die romanische Holzdecke noch da, laut Graubünden Ferien als einziges Werk dieser Art weltweit. Am Rand Fabelwesen und Meer, innen das Leben Christi. Nimm dir einen Spiegel oder leg dich in Gedanken auf den Boden.',
@@ -235,7 +235,7 @@ const WEGE = [
    wissen:['Mit dem Postauto heimwärts zählt der letzte Kurs ab Thusis um 18:35. Danach fährt nur der Rufbus, den du vorher anmelden musst.'], ruhe:'schauen' }
 ];
 const ESSEN = [
- { id:'alp', p:[46.52107,9.44307], bild:'https://alpenroseferrera.ch/s3/b/wsw.website.8929/public/images/pages/20240209-190914-edit.jpeg', q:'alpenroseferrera.ch', name:'Gasthaus Alpenrose', ort:'Innerferrera, im Haus', tel:'alp', auf:{0:[9,17],3:[9,18],4:[9,18],5:[9,21],6:[9,21]}, extra:{'2026-12-31':'Silvestermenü ab 19 Uhr, nur mit Reservation'},
+ { id:'alp', p:[46.52107,9.44307], bild:'https://alpenroseferrera.ch/s3/b/wsw.website.8929/public/images/pages/20240209-190914-edit.jpeg', q:'alpenroseferrera.ch', name:'Gasthaus Alpenrose', ort:'Innerferrera, im Haus', tel:'alp', auf:{0:[9,17],3:[9,18],4:[9,18],5:[9,21],6:[9,21]}, extra:{'2026-12-31':'Silvestermenü ab 19 Uhr'},
    iss:'Steinbock-Cannelloni (26.50), Hirschburger mit Hirsch aus Innerferrera (30), Rindsragout mit Steinpilzen (35.50). Vegetarisch: Randenrisotto (25.50).', gut:'Fleisch und Käse kommen aus dem Tal, das Brot ruht 48 Stunden.', satz:'Warme Küche 11.30 bis 19.30 Uhr, abends mit Reservation.', url:'https://alpenroseferrera.ch' },
  { id:'avers', p:[46.45008,9.55343], bild:'https://static.wixstatic.com/media/846862_297e89ecc68a4754bb32450aef941880~mv2.jpg/v1/fill/w_800,h_534,al_c,q_80/avers.jpg', q:'hotel-avers.com', name:'Hotel Avers', ort:'Juppa, Avers', tel:'avers', auf:'tag', zeit:'durchgehend warme Küche', iss:'Durchgehend warme Küche, Sonnenterrasse.', gut:'Beste Adresse nach dem Bergalga oder Juf, auch am Montag und Dienstag.', url:'https://www.hotel-avers.com' },
  { id:'berg', p:[46.45,9.55381], bild:'https://bergalga.ch/data/files/_dsc1083_3000px.jpg', q:'bergalga.ch', name:'Hotel Bergalga', ort:'Juppa, Avers', tel:'bergalga', auf:'tag', zeit:'14 bis 17 Uhr Kuchen, 18 bis 20 Uhr Abendessen', iss:'Hausgemachter Kuchen und Sirup, abends Bündner Küche aus Bio-Zutaten.', gut:'Fürs Abendessen bis 14 Uhr anrufen. Der letzte Bus ab Juppa fährt aber um kurz nach 18 Uhr.', url:'https://bergalga.ch/restaurant' },
@@ -259,12 +259,12 @@ const LADEN = [
  { name:'Sennerei Splügen', wo:'Splügen', auf:{0:'10 bis 12, 14.30 bis 18',1:'8 bis 12, 14 bis 18',2:'8 bis 12, 14 bis 18',3:'8 bis 12, 14 bis 18',4:'8 bis 12, 14 bis 18',5:'8 bis 12, 14 bis 18',6:'8 bis 12, 13.30 bis 18'}, t:'Käse, auch am Sonntag. Bancomat im Dorf.', p:[46.55236,9.32354] }
 ];
 const ABEND = {
- '2026-12-27':['Heute schliesst die Alpenrose um 17 Uhr','Iss bis dahin warm im Haus, die Küche läuft ab 11.30 Uhr. Kommst du später an, ruf vorher an und frag nach einem Abendessen.'],
- '2026-12-28':['Ruhetag in der Alpenrose','Iss unterwegs früh warm und nimm Brot und Bergkäse mit aufs Zimmer. Frag am Vortag, ob es für Hausgäste etwas gibt.'],
+ '2026-12-27':['Heute schliesst die Alpenrose um 17 Uhr','Die warme Küche läuft ab 11.30 Uhr.'],
+ '2026-12-28':['Ruhetag in der Alpenrose','Iss unterwegs früh warm und nimm Brot und Bergkäse mit aufs Zimmer.'],
  '2026-12-29':['Ruhetag in der Alpenrose','Iss unterwegs früh warm. Für den Abend reichen Brot, Käse und Geiss-Salsiz.'],
  '2026-12-30':['Alpenrose bis 18 Uhr','Setz dich um 16.30 Uhr an den Tisch, dann bleibt Zeit für Cannelloni und Dessert.'],
- '2026-12-31':['Silvestermenü ab 19 Uhr','Fondue Chinoise mit Hirsch aus Innerferrera und Steinbock aus Juf, CHF 73. Nur mit Reservation.'],
- '2027-01-01':['Alpenrose bis 21 Uhr','Warme Küche bis 19.30 Uhr. Reservier ab 18 Uhr einen Tisch.'],
+ '2026-12-31':['Silvestermenü ab 19 Uhr','Fondue Chinoise mit Hirsch aus Innerferrera und Steinbock aus Juf, CHF 73.'],
+ '2027-01-01':['Alpenrose bis 21 Uhr','Warme Küche bis 19.30 Uhr.'],
  '2027-01-02':['Brot für daheim','Nimm vor der Abreise ein Brot aus der Mini-Bäckerei mit.']
 };
 const UEBUNG = {
@@ -281,23 +281,8 @@ const UEBUNG = {
 };
 const ABENDUEBUNG = { '2026-12-27':'ankommen','2026-12-28':'sterne','2026-12-29':'leer','2026-12-30':'sterne','2026-12-31':'jahr','2027-01-01':'leer','2027-01-02':'wasser' };
 const FRAGE = { '2026-12-27':'Was hast du heute hinter dir gelassen?','2026-12-28':'Welches Geräusch ist dir geblieben?','2026-12-29':'Was war heute langsamer als sonst?','2026-12-30':'Wo hast du am längsten hingeschaut?','2026-12-31':'Was bleibt in diesem Jahr, was kommt mit?','2027-01-01':'Womit soll das Jahr weitergehen?','2027-01-02':'Was nimmst du aus dem Tal mit nach Hause?' };
-const VORHER = [
- ['alp','Alpenrose anrufen','Frag, ob du am 27., 28. und 29.12. abends im Haus essen kannst, und reservier das Silvestermenü.','alp'],
- ['cirqa','Garmin Cirqa verbinden','Dann schreibt sich dein Tagebuch selbst: Wege, Puls und Schlaf. Das Einrichten geht am besten zu Hause im WLAN.',null],
- ['pass','Via Mia Pass installieren','Der Zugang kommt per Mail vor der Anreise. Nicht da? Frag die Alpenrose danach.',null,['App öffnen','https://app.viamiapass.com']],
- ['frueh','Nur für frühe Touren: Frühstück zum Mitnehmen','Frühstück gibt es ab 08:00, danach geht es los. Willst du zum Sonnenaufgang oder auf den Dreibündenstein, fährt dein Bus um 07:03 oder 07:20. Frag dann am Vorabend nach etwas zum Mitnehmen.','alp'],
- ['geraet','Schneeschuhe reservieren','Miete reicht für diese Reise. Splügen Sport hat auch am Sonntag, 27.12., von 8.30 bis 17 Uhr offen und nimmt Reservationen online an. Für den Dreibündenstein rufst du Mutta Sport in Feldis an.','splsport',['Online reservieren','https://spluegensport.ch/winter/skimiete/']],
- ['guide','Guide für einen Gipfel anfragen','Das ist der wichtigste Anruf für Bergtouren. Ab Lawinenstufe 3 gehen Uf da Flüe, Fallerfurgga und Rappakopf nur mit Guide. Die Stufe steht unter Heute. Frag nach dem 29. oder 30.12. und nach LVS, Schaufel und Sonde.','guide'],
- ['proviant','Proviant und Bargeld','In Innerferrera ist mir kein Laden bekannt. Der Volg Andeer liegt am Weg, hat aber am Sonntag, 27.12., zu. Bring für den ersten Tag etwas mit. Bargeld gibt es an den Bancomaten in Andeer und Splügen.',null],
- ['bergung','Bergung absichern','Viele Krankenkassen zahlen eine Rettung am Berg nur zum Teil. Schau in deine Police oder werde vor der Reise Gönner der Rega. Lade auch die Rega-App, sie schickt im Notfall deinen Standort mit.',null,['Rega-App','https://www.rega.ch/app']],
- ['roaming','Handytarif und Adapter prüfen','Die Schweiz gehört nicht zum EU-Roaming. Schau, ob dein Tarif sie einschliesst, sonst wird mobiles Internet teuer. Flache Eurostecker passen, runde Schukostecker brauchen einen Adapter (Typ J).',null],
- ['rueck','Rückreise am 2.1. festlegen','Ab Innerferrera um 08:22, an Chur 09:52, Zürich 11:22. Oder ab 10:18, an Chur 11:52, Zürich 13:22. Oder ab 13:18, an Chur 15:02.',null,['SBB-Fahrplan','https://www.sbb.ch/de']],
- ['strasse','Mit dem Auto: Strasse prüfen','Winterreifen aufziehen, Schneeketten einpacken. Nach viel Neuschnee kann die Strasse ins Avers zugehen. Den Zustand meldet der Kanton.',null,['Strassen Graubünden','https://strassen.gr.ch']],
- ['schuhe','Wasserfeste Schuhe und Spikes','Spikes zum Überziehen lohnen sich als Kauf, du brauchst sie fast jeden Tag. Dettli-Sport in Juppa verkauft sie, täglich 9 bis 11.30 und 13 bis 17 Uhr.','dettli'],
- ['pack','Einpacken','Kamera mit Ersatzakku und Speicherkarte, Fernglas, kleines Stativ, dichter Beutel gegen Beschlag. Stirnlampe, Thermosflasche, Spikes, winddichte Jacke, warme Schicht zum Warten, Mütze, zwei Paar Handschuhe, Sonnenbrille, Sonnencreme, Badesachen.',null],
- ['homescreen','App auf den Startbildschirm legen','Im Browser: Teilen, dann «Zum Home-Bildschirm». Öffne sie danach dort einmal mit Netz, dann geht vieles auch ohne.',null],
- ['funkloch','3D-Karten aufs Handy laden','In den Tälern fehlt oft das Netz. Lade die Karten vorher im WLAN, der Knopf steht unter Touren.',null]
-];
+// Rückreise am 2.1.: [ab Innerferrera, an Chur, an Zürich]
+const RUECK = [['08:22','09:52','11:22'],['10:18','11:52','13:22'],['13:18','15:02','']];
 const ZU = ['Viamala-Schlucht: bis Ende März','Rofflaschlucht mit Gasthaus: bis Ende März','Bergbau-Museum Innerferrera: bis Ende März','Ausstellung in Zillis: bis Ende März (die Kirche ist offen)','Gasthaus Alpenrose in Juf: bis 31. Dezember'];
 const CAMS = [['Juf, Dorf','https://webcam.jufferien.ch/current_links.jpg'],['Juf, zweite Kamera','https://webcam.jufferien.ch/current_rechts.jpg'],['Juppa, Blick ins Bergalga','https://www.avers.ch/webcam/skilift-avers-links.jpg'],['Juppa, zweite Kamera','https://www.avers.ch/webcam/skilift-avers-rechts.jpg']];
 
