@@ -312,3 +312,5 @@ Schon eingebaut und offiziell gedeckt: `grosshorn`, `grimsla`, `huereli`, `hoeja
 - SAC-Texte zu 45 Seiten: Zugang als Mitglied nötig.
 - Vergleich mit maps.viamala.ch: Karte war nicht abrufbar.
 - Schneelage an den Averser Gipfeln: nur ein Wert auf 2539 m belegt.
+- Datei wegen Serverumbau ohne Schlussprüfung abgegeben. Nicht nochmals geprüft: ob jeder Link antwortet, ob alle App-Kennungen noch stimmen.
+- Noch zu bestätigen, bis dahin nicht belegt: Telefonnummer im Abschnitt Lage, Anzahl der freien SAC-Seiten (54, 9, 45), Bus nach Sarn am 1.1., "meist gespurt" beim Guggernüll.
