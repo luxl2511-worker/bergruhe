@@ -138,3 +138,11 @@
 - Annahme: Abfahrt oder Bus frühestens 08:45, 45 Minuten nach Beginn des Frühstücks. In der App AB in src/app.js.
 - Erste Busse danach laut daten/ziele.json: werktags 09:15 Richtung Avers, 10:18 Richtung Andeer (Splügen an 11:06, Mathon 11:22, Feldis 12:33).
 - Mit dem Bus nur mit frühem Start: Dreibündenstein, San Bernardino, Rheinwald der Länge nach, Rappakopf, Surettaseen, Fallerfurgga, Uf da Flüe, an Feiertagen auch der Libi-See. Nach dem Frühstück reicht das Tageslicht oder der letzte Bus nicht. Mit dem Auto entfällt diese Grenze.
+
+## Schneeschuhtouren (27.12.2026)
+- Zehn Touren mit Spur, Zeiten, Hanganteil, Wildruhezonen, Verleih, Status und Quellen: daten/schneeschuh.md und schneeschuh.json. Fahrten je Reisetag in daten/ziele.json.
+- Bei Stufe 3 allein, weil signalisiert und ohne hohe Steilhänge darüber (höchstens 3 % der Spur): furestin 557, eravedra 521, sporz 523, spundis 534, roggi 574, tenna 543.
+- Höchstens Stufe 2: dumagns (nicht signalisiert), meltger 524 (signalisiert, 54 % unter hohen Steilhängen), glaser und suossa (nicht signalisiert, ab Stufe 3 nur mit Guide).
+- Ruhig laut Quelle: roggi und meltger. Bei dumagns und glaser ist das nur ein Schluss, die App sagt das auch so.
+- Offen: Einzelstatus von furestin, roggi, spundis; Preise und Zeiten von Pesko Fadail und AIS-Sportschule; Talfahrt ab Scharmoin.
+- Von selbst plant die App ohne eigene Schneeschuhe nur Touren mit bestätigtem Verleih am Ort (Splügen, San Bernardino, Feldis).

@@ -5,7 +5,7 @@ CH, URL, OUT = sys.argv[1:4]; NUR = sys.argv[4:] or ['390', '320', '3d']
 PRUEF = """()=>{const f=[];for(const a of WEGE){ if(!a.ger?.length||a.ger.some(k=>!GER[k])) {f.push(a.id+' ohne Angabe');continue}
   const s=a.ger.includes('schuhe'); if(s!=!!LEIHE[a.leih]) f.push(a.id+' Verleih');
   if(a.mit) for(const [k,w] of [['schuhe','Schneeschuhe'],['spikes','Spikes'],['lvs','LVS']]) if(a.ger.includes(k)!=a.mit.some(m=>m.includes(w))) f.push(a.id+' passt nicht zu Mitnehmen: '+k);
-  if(!!a.wt!=(s&&a.g=='gipfel')) f.push(a.id+' Gipfel ohne Schneeschuhe'); if(/^WT/.test(a.wt||'')&&!a.ger.includes('lvs')) f.push(a.id+' WT ohne Lawinenset');
+  if(!!a.wt!=(s&&a.g=='gipfel')&&!(a.wt&&a.frei&&s)) f.push(a.id+' Gipfel ohne Schneeschuhe'); if(/^WT/.test(a.wt||'')&&!a.ger.includes('lvs')) f.push(a.id+' WT ohne Lawinenset');
   wegblatt(a.id); const t=$('#blatt .ger')?.innerText||''; if(t.includes('Schneeschuhe nötig')!=s) f.push(a.id+' Blatt'); if(s!=$('#blatt').innerText.includes('Schneeschuhe holen')) f.push(a.id+' Blatt Verleih'); $('#blatt').close(); }
  return f}"""
 async def main():

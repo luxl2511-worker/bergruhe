@@ -8,6 +8,7 @@ W = {str(w['nr']): [(b, a) for l in w['g']['coordinates'] for a, b, *_ in l] for
 for k in ('cap','macsur'): W[k] = [(float(a), float(b)) for a, b in re.findall(r'<trkpt lat="([\d.]+)" lon="([\d.]+)"', (R/f'daten/gpx/{k}.gpx').read_text())]
 RW = {r['id']: [tuple(p) for p in r['w']] for r in json.load(open(R/'daten/rundwege.json'))}
 i = min(range(len(RW['niemet'])//2), key=lambda i: math.dist(RW['niemet'][i], (46.5190, 9.4335))); RW['kehren'] = RW.get('kehren') or RW['niemet'][:i+1]+RW['niemet'][:i][::-1]  # kurze Variante, Umkehr an den Kehren
+SS = {r['id']: [tuple(p) for p in r['w']] for r in json.load(open(R/'daten/schneeschuh.json'))}; W.update(SS)
 W.update(RW); NUR = sys.argv[4:]  # Aufruf: dem.tif wege 2026-12-29 id ..., mit Kuerzeln nur diese Touren rechnen, der Rest bleibt
 # '-' davor: Weg rueckwaerts
 T = {'obergada':['GR-W_730'],'avers':['GR-W_730','375','GR-W_732'],'rhein':['-376','377'],'libi':['370'],'tanatzfrueh':['GR-W_728','GR-W_727'],'panell':['591'],'schams':['GR-W_719','-GR-W_718'],
@@ -28,7 +29,7 @@ def laeufe(v):
         if r and t-r[-1][1] <= 4: r[-1][1] = t
         else: r.append([t, t])
     return [x for x in r if x[1]-x[0] >= 10]
-T.update({k: [k] for k in RW})
+T.update({k: [k] for k in [*RW, *SS]})
 out = json.load(open(R/'daten/touren.json')) if NUR else {}
 for k, teile in T.items():
     if NUR and k not in NUR: continue
