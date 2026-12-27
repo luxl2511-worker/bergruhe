@@ -157,3 +157,12 @@
   - suossa: https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/7675/schneeschuhtouren/224
   - glaser: https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/6232/schneeschuhtouren/2286
   - meltger: https://www.graubuenden.ch/de/touren/val-meltger-schneeschuhtrail
+
+## Neue Regel und offizielle Skitouren (27.12.2026)
+- Regel von Lukas: offiziell ist, was SAC, SchweizMobil, Graubünden/Viamala Tourismus oder swisstopo als Winter-, Schneeschuh- oder Skiroute führen (OFF in src/inhalt.js). Keine Sperre bis Stufe 3, ab Stufe 4 rot. Alles andere ist "nicht bestätigt" und wird nie von selbst vorgeschlagen.
+- Skitouren: Verlauf aus ch.swisstopo-karto.skitouren, Hang aus swissALTI3D auf 10 m, je Tour in daten/skitouren.json (tools/skitour.py). Adressen beim SAC stehen dort als url.
+- Grosshorn ab Pürt: SAC L, 3 h, 900 Hm. 1,5 % der Spur über 30 Grad, steilste Stelle 42 Grad auf 20 m am Bach (1885 m), Hang NO, 6 % unter hohen Steilhängen, keine Wildruhezone. Offen laut Auskunft vor Ort an Lukas, 27.12.
+- Auskunft verfällt in der App ab Stufe 4 oder bei 20 cm Neuschnee laut Modell seit 27.12., 20 Uhr (eigene Grenze, ortOk in src/app.js).
+- Weggelassen: Zwölfihorn (Jagdbanngebiet Beverin, Schneesport nur auf markierten Routen), Präzer Höhi ab Dalin (Bus erst 11:53, reicht nicht vor der Dämmerung).
+- Zeiten mit Schneeschuhen sind eigene Rechnung: rund 300 Höhenmeter je Stunde hinauf, 500 hinunter.
+- Kernzone: Text coreZoneText des SLF-Bulletins, je Region.

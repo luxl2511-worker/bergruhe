@@ -26,11 +26,11 @@ async function lawine(){
     const r=await hol('https://aws.slf.ch/api/bulletin/caaml/de/json',25000,{cache:'no-cache'}), f=id=>r.bulletins.find(b=>b.regions.some(x=>x.regionID==id));
     const b=f('CH-5233'); if(!b) throw 0;
     const n={low:1,moderate:2,considerable:3,high:4,very_high:5}, stf=b=>Math.max(0,...(b?.dangerRatings||[]).map(x=>n[x.mainValue]||0)), st=stf(b), sub=b.dangerRatings?.find(x=>n[x.mainValue]==st)?.customData?.CH?.subdivision;
-    L={stand:Date.now(),aus:b.publicationTime,neu:b.nextUpdate,reg:{av:st,sch:stf(f('CH-5222')),rh:stf(f('CH-5223')),dr:Math.max(stf(f('CH-5122')),stf(f('CH-5221'))),sb:stf(f('CH-6211')),br:stf(f('CH-5122')),lz:stf(f('CH-5221')),sv:stf(f('CH-5232')),sf:stf(f('CH-5214')),gl:f('CH-5214')&&f('CH-5222')?Math.max(stf(f('CH-5214')),stf(f('CH-5222'))):0},bis:b.validTime.endTime,stufe:st,fein:{minus:'−',plus:'+'}[sub]||'',tend:b.tendency?.[0]?.comment||'',probleme:(b.avalancheProblems||[]).map(p=>({t:p.problemType,h:p.elevation?.lowerBound,k:p.comment}))}; LS.set('lawine',L); fehler.l=0 }catch(e){fehler.l=1}
+    L={stand:Date.now(),aus:b.publicationTime,neu:b.nextUpdate,reg:{av:st,sch:stf(f('CH-5222')),rh:stf(f('CH-5223')),dr:Math.max(stf(f('CH-5122')),stf(f('CH-5221'))),sb:stf(f('CH-6211')),br:stf(f('CH-5122')),lz:stf(f('CH-5221')),sv:stf(f('CH-5232')),sf:stf(f('CH-5214')),gl:f('CH-5214')&&f('CH-5222')?Math.max(stf(f('CH-5214')),stf(f('CH-5222'))):0},bis:b.validTime.endTime,stufe:st,fein:{minus:'−',plus:'+'}[sub]||'',tend:b.tendency?.[0]?.comment||'',kern:Object.fromEntries(Object.entries({av:'CH-5233',sch:'CH-5222',rh:'CH-5223',dr:'CH-5122',sb:'CH-6211',br:'CH-5122',lz:'CH-5221',sv:'CH-5232',sf:'CH-5214',gl:'CH-5214'}).map(([k,i])=>[k,(t=>t?.match(/ (an .*?)\.?$/)?.[1]||'')(f(i)?.avalancheProblems?.map(p=>p.customData?.CH?.coreZoneText).find(Boolean))])),probleme:(b.avalancheProblems||[]).map(p=>({t:p.problemType,h:p.elevation?.lowerBound,k:p.comment}))}; LS.set('lawine',L); fehler.l=0 }catch(e){fehler.l=1}
 }
 // Neu holen: nach jeder angekündigten Ausgabe (8 und 17 Uhr), nach einem Fehler, sonst alle 30 Minuten
 const ms=t=>Date.parse(t)||0, lAlt=()=>!L||ms(L.bis)<Date.now();
-const lFaellig=()=>!L||!L.aus||L.reg?.gl==null||fehler.l||lAlt()||Date.now()-L.stand>18e5||ms(L.neu)<=Date.now();
+const lFaellig=()=>!L||!L.aus||L.reg?.gl==null||!L.kern||fehler.l||lAlt()||Date.now()-L.stand>18e5||ms(L.neu)<=Date.now();
 const zeitWort=t=>{ if(!ms(t)) return '?'; const o={timeZone:'Europe/Zurich'},x=new Date(t),d=x.toLocaleDateString('en-CA',o),n=jetzt().tag,k=(Date.parse(d)-Date.parse(n))/864e5,z=x.toLocaleTimeString('de-CH',{...o,hour:'2-digit',minute:'2-digit'}).replace(/^0/,'').replace(':00',''); return `${k==0?'heute':k==1?'morgen':k==-1?'gestern':`${WT[wtag(d)]}, ${+d.slice(8)}.${+d.slice(5,7)}.,`} ${z} Uhr`; };
 const lStand=()=>!L?(fehler.l?'Das Bulletin lädt gerade nicht. Die App versucht es weiter.':'Das Bulletin lädt.'):`${L.aus?`Ausgabe ${zeitWort(L.aus)}, gilt`:'Gilt'} bis ${zeitWort(L.bis)}. `+(lAlt()?'Abgelaufen, die App sucht die neue Ausgabe.':fehler.l?'Eine neue Ausgabe lädt gerade nicht.':ms(L.neu)>Date.now()?`Nächste Ausgabe ${zeitWort(L.neu)}.`:'Die nächste Ausgabe kommt jeden Moment.');
 const stand=t=>{const m=Math.round((Date.now()-t)/6e4);return m<2?'gerade eben':m<90?`vor ${m} Minuten`:m<2880?`vor ${Math.round(m/60)} Stunden`:`vor ${Math.round(m/1440)} Tagen`};
@@ -51,15 +51,24 @@ const WORT={klar:'Klarer Himmel',wechsel:'Sonne und Wolken',grau:'Grau und still
 const REG={av:'im Avers',sch:'im Schams',rh:'im Rheinwald',dr:'am Dreibündenstein',sb:'am San Bernardino',br:'bei Chur',lz:'um die Lenzerheide',sv:'im Oberhalbstein',sf:'im Safiental',gl:'am Glaspass'};
 const skala=s=>`<div class="skl s${s}" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i${i<=s?' class="an"':''}></i>`).join('')}</div>`;
 const lstufe=a=>L?.reg?.[a.reg||'av']??L?.stufe??0;
+// Offizielle Touren sind beschrieben, nicht täglich kontrolliert. Die Lage steht als Auskunft dabei, gesperrt wird erst ab Stufe 4
+const offi=a=>a.art=='drin'||!!OFF[a.id], lArt=s=>s?LW[s]:'';
+const kern=a=>L?.kern?.[a.reg||'av']||'';
+// Auskunft vor Ort: gilt nicht mehr, wenn die Stufe steigt oder seither viel Neuschnee fällt
+const seitSchnee=(o,von,d)=>{ const h=W?.o?.[o]?.h; return h?h.time.reduce((p,t,i)=>t>=von+'T20'&&t<=d+'T16'?p+(h.snowfall[i]||0):p,0):0; };
+const ortOk=(a,d)=>!a.vorort||!lAlt()&&lstufe(a)>0&&lstufe(a)<=a.vorort.stufe&&seitSchnee(a.wx,a.vorort.stand,d)<20;
+const DREI='<svg class="drei" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 22 20.500H2Z"/><path d="M12 10v5M12 17.600v.1"/></svg>';
 function ampel(a,d){
-  if(a.art=='drin'||a.id=='eis') return ''; const s=lstufe(a),alt=lAlt(),wo=REG[a.reg||'av'];
-  let k,t; if(!s||alt){k='gelb';t=`<b>Kein aktuelles Lawinenbulletin</b><p>${a.frei?'Ohne Bulletin gehst du diese Route nicht.':'Die App sucht danach, sobald du Netz hast. Frag sonst im Haus, bevor du gehst.'}</p>`}
-  else if(a.frei) [k,t]=s>=3?['rot',`<b>Lawinenstufe ${s} ${wo}: nur mit Guide</b><p>Die Route ist nicht signalisiert. Nimm heute einen signalisierten Weg oder ruf die Bergsportschule an.</p>`]:['gelb',`<b>Lawinenstufe ${s} ${wo}: mit Erfahrung möglich</b><p>Die Route ist nicht signalisiert. Meide Hänge über 30 Grad und alles, was darunter liegt. Geh zu zweit, mit LVS, Schaufel und Sonde.</p>`];
-  else if(a.grenze) [k,t]=s>a.grenze?['rot',`<b>Lawinenstufe ${s} ${wo}: heute nicht</b><p>Der Weg ist im Winter weder signalisiert noch gesichert.${a.sanft?' Hohe Steilhänge stehen keine darüber, trotzdem gilt hier die Grenze Stufe 2.':a.steil?` ${a.steil} % der Strecke liegen in Hängen über 30 Grad, und darüber stehen weitere.`:' Darüber stehen steile Hänge.'}</p>`]:['gelb',`<b>Lawinenstufe ${s} ${wo}: mit Vorsicht</b><p>Der Weg ist im Winter weder signalisiert noch gesichert. Frag, ob er gespurt ist, und dreh bei Eis um.</p>`];
-  else if(a.max&&s>a.max) [k,t]=['rot',`<b>Lawinenstufe ${s} ${wo}: heute nicht</b><p>Der Trail ist signalisiert, aber ${a.maxT[0].toLowerCase()+a.maxT.slice(1)} Geh ihn erst bei Stufe ${a.max} oder tiefer.</p>`];
-  else [k,t]=s>=4?['rot',`<b>Lawinenstufe ${s} ${wo}: heute nicht</b><p>Auch signalisierte Wege können dann gesperrt oder gefährdet sein.</p>`]:s==3?['gelb',`<b>Lawinenstufe 3 ${wo}, erheblich</b><p>Dieser Weg ist signalisiert. Bleib auf der Spur und frag vor dem Start, ob er offen ist.</p>`]:['ok',`<b>Lawinenstufe ${s} ${wo}, ${LW[s]}</b><p>Dieser Weg ist signalisiert. Bleib auf der Spur.</p>`];
+  if(a.art=='drin'||a.id=='eis'||a.id=='schneeschuh') return ''; const s=lstufe(a),alt=lAlt(),wo=REG[a.reg||'av'],o=OFF[a.id],q=o&&(o[1]||a.link?.[1]);
+  const st=a.st30!=null?`<p>${a.st30?`${String(a.st30).replace('.',',')} % der Spur sind steiler als 30 Grad.`:'Kein Stück der Spur ist steiler als 30 Grad.'}${a.ger.includes('lvs')?' Ein Lawinenset ist hier üblich.':''}</p>`:a.steil?`<p>${a.steil} % der Strecke liegen in Hängen über 30 Grad.</p>`:'';
+  const zone=!alt&&s&&kern(a)&&(a.frei||!o)?`<p>Heikel sind laut SLF Hänge ${kern(a).replace(/^an /,'')}.</p>`:'';
+  const ort=a.vorort?(ortOk(a,d)?`<p>Laut Auskunft vor Ort offen, Stand ${+a.vorort.stand.slice(8)}.${+a.vorort.stand.slice(5,7)}.</p>`:`<p><b>Frag neu nach.</b> Die Auskunft vom ${+a.vorort.stand.slice(8)}.${+a.vorort.stand.slice(5,7)}. gilt nicht mehr, ${!s||alt?'das Bulletin fehlt':s>a.vorort.stufe?'die Lawinenstufe ist gestiegen':'seither ist viel Schnee gefallen oder angesagt'}.</p>`):'';
+  let k,t; if(!s||alt){k='gelb';t='<b>Kein aktuelles Lawinenbulletin</b><p>Die App sucht danach, sobald du Netz hast. Frag sonst im Haus, bevor du gehst.</p>'+st}
+  else if(s>=4) [k,t]=['rot',`<b>Lawinenstufe ${s} ${wo}: heute nicht</b><p>Auch offizielle Wege können dann gesperrt oder gefährdet sein.</p>`];
+  else [k,t]=[o&&ortOk(a,d)?'still':'gelb',`<b>Lawinenstufe ${s} ${wo}, ${lArt(s)}</b>${zone}${st}`];
+  if(!o) t='<b class="wd">'+DREI+'Nicht bestätigt: vor Ort fragen oder mit Guide</b>'+t.replace(/^<b>(.*?)<\/b>/,'<p>$1.</p>');
   const bis=L&&new Date(L.bis).toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'});
-  return `<div class="hinweis ${k}" data-amp>${s&&!alt?skala(s):''}${t}${L&&!alt&&d>bis?`<p class="leise">Das Bulletin gilt noch nicht für ${WTL[wtag(d)]}. Schau am Vorabend nach 17 Uhr wieder hier.</p>`:''}</div>`;
+  return `<div class="hinweis ${k}" data-amp>${s&&!alt?skala(s):''}${t}${ort}${o?`<p class="leise">Offiziell: ${q?`<a href="${q}" target="_blank" rel="noopener">${o[0]}</a>`:o[0]}.${a.frei?' Ohne Tafeln am Weg.':''}</p>`:''}${L&&!alt&&d>bis?`<p class="leise">Das Bulletin gilt noch nicht für ${WTL[wtag(d)]}. Schau am Vorabend nach 17 Uhr wieder hier.</p>`:''}</div>`;
 }
 
 /* ---------- Schnee und Lawinen je Tag ---------- */
@@ -70,15 +79,15 @@ const neu48=(o,d)=>in48(o,d,'snowfall').reduce((p,q)=>p+q,0);
 const steigt=(a,d)=>{ const n=neu48(a.wx,d); return n>=30||n>=15&&Math.max(...in48(a.wx,d,'wind_gusts_10m'))>=50; };
 const lGilt=d=>!lAlt()&&new Date(L.bis).toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'})>=d;
 const eigen=()=>LS.get('schuhe',false);
-// Harte Regeln: was hier false ist, schlägt die App nie von selbst vor
-function planbar(a,d){ if(a.art=='drin') return true; if(a.id=='eis'||a.zone||a.ger.includes('lvs')) return false; const s=lstufe(a);
+// Harte Regeln: was hier false ist, schlägt die App nie von selbst vor. Nur offizielle Touren, amtliche Sperren und Wildruhezonen gelten immer
+function planbar(a,d){ if(a.art=='drin') return true; if(!offi(a)||a.id=='eis'||a.id=='schneeschuh'||a.zone) return false; const s=lstufe(a);
   if(nurFrueh(a.id,d)&&!wach(d)) return false;
-  if(s>=4||(a.grenze||a.max)&&(lAlt()||!s||s>2||steigt(a,d))) return false; if(a.frei&&(!lGilt(d)||!s||s>=3||steigt(a,d)||a.wild)) return false;
+  if(s>=4) return false; if(a.frei){ if(lAlt()||!s||steigt(a,d)||!ortOk(a,d)) return false; const w=tagw(a.wx,d); if(a.g=='gipfel'&&(!w||w.cloud>60||w.gust>45||w.snow>=2)) return false; } // Bergtouren ohne Tafeln nur mit Bulletin und bei gutem Wetter
   if(mitSchuh(a)&&!eigen()&&!['mutta','spl','sbe'].includes(a.leih)) return false; return true; }
 
 /* ---------- Vorschlag ---------- */
 function punkte(a,d){
-  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,furestin:3.8,eravedra:3.9,sporz:3.4,spundis:3.3,roggi:3.4,tenna:3,dumagns:3.3,meltger:3.5,glaser:3.8,suossa:3.3,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
+  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,furestin:3.8,eravedra:3.9,sporz:3.4,spundis:3.3,roggi:3.4,tenna:3,grosshorn:4.4,huereli:4,grimsla:3.9,hoejabuel:3.7,boedagrat:3.6,rappalohn:4,faller:3.6,dumagns:3.3,meltger:3.5,glaser:3.8,suossa:3.3,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
   if(a.lang&&d=='2026-12-31') p-=.6;
   const ruhetag=[1,2].includes(wtag(d)); if(a.id=='schlitten'&&typ(d)=='wk') p-=1.2; if(a.id=='wald'&&ruhetag) p-=1; if(a.id=='bad'&&d=='2026-12-31') p-=.6;
   if(!w) return p; const s=1-w.cloud/100;
@@ -90,6 +99,7 @@ function punkte(a,d){
     if(mitSchuh(a)&&!eigen()&&d=='2027-01-01') p-=1; // am Neujahrstag ist offen, ob der Verleih da ist
     if(mitSchuh(a)) p+=w.depth<.25?-5:Math.min(n,20)*.05; else p-=Math.min(Math.max(0,n-5),40)*.06; // frischer Schnee: gut für Schneeschuhe, Winterwege sind dann noch nicht gespurt
     if(a.id=='schlitten'&&w.depth<.2) p-=3; }
+  if(lstufe(a)>=3&&!lAlt()) p-=(a.st30||0)*.12+(a.id=='meltger'?1:0); // bei Stufe 3 gewinnt das flachere Gelände
   // Bergtouren nur bei gutem Wetter von selbst einplanen
   if(a.g=='gipfel') p-=Math.max(0,w.cloud-40)/12+Math.min(w.snow24,20)*.6;
   return p;
@@ -122,7 +132,7 @@ function warum(a,d){ const w=tagw(a.wx,d); if(!w) return 'Ohne Wetterdaten ist d
   t.push(w.gust<30?'wenig Wind':`Böen bis ${R(w.gust)} km/h`);
   if(a.art!='drin'){ t.push(`gefühlt bis ${T(w.feel)}`); if(w.depth>=.1) t.push(`laut Modell rund ${Math.round(w.depth*10)*10} cm Schnee`);
     if(steigt(a,d)) t.push(`mit ${R(n)} cm Neuschnee in zwei Tagen kann die Lawinengefahr steigen`);
-    t.push(!s||lAlt()?'Lawinenstufe gerade unbekannt':(lGilt(d)?`Lawinenstufe ${s}`:`Lawinenstufe zuletzt ${s}, für ${WTL[wtag(d)]} noch offen`)+(a.frei?', ohne Signalisation':a.grenze?', im Winter nicht signalisiert':', der Weg ist signalisiert')); }
+    t.push(!s||lAlt()?'Lawinenstufe gerade unbekannt':(lGilt(d)?`Lawinenstufe ${s}`:`Lawinenstufe zuletzt ${s}, für ${WTL[wtag(d)]} noch offen`)+(!offi(a)?', nicht bestätigt':a.frei?', offizielle Route ohne Tafeln':', offizieller Weg')); }
   else if(!lAlt()&&L.stufe>=4) t.unshift(`Lawinenstufe ${L.stufe} im Avers`);
   const x=t.join(', '); return x[0].toUpperCase()+x.slice(1)+'.'; }
 const FOLGE=['and','aus','inn','cro','cre','pue','jup','juf'];
@@ -132,7 +142,7 @@ const ziel=(k,ab,d)=>ZIELE[d][k].find(x=>x[0]>=ab), dz=d=>auto()&&typ(d)=='so'?'
 // Frühstück gibt es ab 08:00, darum startet jeder Tag frühestens um 08:45. Früh los geht nur, wenn es für diesen Tag gewählt ist (br.fruehT, der alte Schalter br.spaet zählt nicht mehr)
 const AB='08:45', wach=d=>!!LS.get('fruehT',{})[d], frueh=d=>wach(d)&&typ(dz(d))=='wk'?1:0, setzFrueh=(d,v)=>LS.set('fruehT',{...LS.get('fruehT',{}),[d]:v});
 // Diese Touren reichen mit dem Bus nach dem Frühstück nicht mehr bis vor die Dämmerung
-const nurFrueh=(id,d)=>!auto()&&(['dreib','sanb','rhein','rappa','suretta','faller','flue'].includes(id)||id=='libi'&&typ(d)=='so');
+const nurFrueh=(id,d)=>!auto()&&(['dreib','sanb','rhein','rappa','suretta'].includes(id)||id=='libi'&&typ(d)=='so');
 const fruehText=(id,d)=>(z=>!z?'':z<'08:00'?`Startet vor dem Frühstück, um ${z}`:`Startet um ${z}, das Frühstück ab 8 Uhr wird knapp`)(start(id,d));
 // Bus verpasst: der Rest des Tages verschiebt sich. so = späte Variante des Plans, z = frühestens ab
 const versatz=(id,d)=>{ const v=LS.get('versatz',{}); return v.d==d&&v.id==id?v:null };
@@ -175,7 +185,6 @@ const vorschlag=d=>d==TAGE[0]?'anreise':d==TAGE[6]?'abreise':verteile()[d];
 const tel=(k,t)=>`<a class="knopf" href="tel:${TEL[k]}">${t}</a>`;
 function mond(d){const t=(Date.parse(d+'T20:00Z')-Date.parse('2000-01-06T18:14Z'))/864e5/29.530588%1;return {p:R((1-Math.cos(2*Math.PI*t))*50),ab:t>.5}}
 function himmel(d){const w=tagw('inn',d,20,23),m=mond(d);return w?(w.cloud<40?'Heute Nacht wird es klar. ':w.cloud<75?'Der Himmel reisst heute vielleicht auf. ':'Heute verdecken wohl Wolken die Sterne. Geh trotzdem kurz hinaus. ')+`Der Mond ist zu ${m.p} % beleuchtet und geht erst spät auf. `:''}
-const nurGuide=a=>!!a.frei&&(lAlt()||!lstufe(a)||lstufe(a)>=3);
 const leihText=a=>eigen()?'Nimm deine Schneeschuhe mit.':LEIHE[a.leih][0];
 const mitSchuh=a=>a.ger.includes('schuhe'), leihTel=a=>{const k=LEIHE[a.leih][2];return tel(k,(VERLEIH.find(v=>v[1]==k)[0].split(',')[0])+' anrufen')};
 const kurzN=a=>a.name.replace(/^Gipfel: /,'').split(', ')[0];

@@ -1,0 +1,86 @@
+"""Offizielle SAC-Routen von swisstopo holen und am Höhenmodell messen, schreibt daten/skitouren.json.
+Aufruf: SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt uv run --no-project --with numpy,tifffile,imagecodecs,pyproj python tools/skitour.py [kürzel ...]
+Hang: swissALTI3D auf 10 m gemittelt. Oben drüber: Hang von 30 bis 50 Grad, von dem die gerade Linie zur Spur steiler als 28 Grad ist, mindestens 60 m höher."""
+import io, json, math, pathlib, sys, urllib.parse, urllib.request, concurrent.futures as cf
+import numpy as np, tifffile
+from pyproj import Transformer
+R = pathlib.Path(__file__).resolve().parent.parent; Z = R/'daten/skitouren.json'; LAG = pathlib.Path('/tmp/alti'); LAG.mkdir(exist_ok=True)
+# Kürzel: (Lage zum Suchen, Ende der SAC-Adresse, Ebene)
+SAC = {'grosshorn':'5972/skitouren/2450','grimsla':'6029/skitouren/5207','huereli':'5985/skitouren/5208','boedagrat':'5095/skitouren/5209','hoejabuel':'9480/skitouren/5823','wengahorn':'2198/skitouren/5830',
+       'zwoelfi':'6180/skitouren/2564','rappalohn':'7563/skitouren/5047','guggernuell':'869/skitouren/2560','praezer':'1449/skitouren/2562','tguma':'6232/skitouren/5042'}
+A = json.load(open(Z)) if Z.exists() else {}; NUR = sys.argv[1:] or [k for k in SAC if k not in A]
+hin = Transformer.from_crs(4326, 2056, always_xy=True)
+def hol(u, n=4):
+    for i in range(n):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent':'wegdaten/1.0'}), timeout=40).read()
+        except Exception as e: err = e
+    raise err
+def suche(lay, b):
+    q = urllib.parse.urlencode({'geometry':b,'geometryType':'esriGeometryEnvelope','layers':'all:'+lay,'tolerance':0,'mapExtent':b,'imageDisplay':'1000,1000,96','geometryFormat':'geojson','sr':4326,'limit':200})
+    return json.loads(hol('https://api3.geo.admin.ch/rest/services/all/MapServer/identify?'+q))['results']
+def spur(g):
+    """Kürzester Weg vom tiefsten zum höchsten Ende, SAC-Routen haben oft Äste und Varianten"""
+    import heapq; L = [[tuple(p[:2]) for p in l] for l in (g['coordinates'] if g['type'] == 'MultiLineString' else [g['coordinates']])]
+    k = lambda p: (round(p[0], 5), round(p[1], 5)); G = {}
+    for l in L:
+        for a, b in zip(l, l[1:]): d = math.hypot((a[0]-b[0])*76500, (a[1]-b[1])*111195); G.setdefault(k(a), {})[k(b)] = d; G.setdefault(k(b), {})[k(a)] = d
+    E = [p for p in G if len(G[p]) == 1]; H = [float(json.loads(hol('https://api3.geo.admin.ch/rest/services/height?sr=2056&easting=%.1f&northing=%.1f' % hin.transform(*p)))['height']) for p in E]
+    a, z = E[H.index(min(H))], E[H.index(max(H))]; D, V, Q = {a: 0}, {}, [(0, a)]; print('  Enden', sorted(map(round, H)))
+    while Q:
+        d, p = heapq.heappop(Q)
+        if d > D[p]: continue
+        for q, w in G[p].items():
+            if d+w < D.get(q, 1e9): D[q] = d+w; V[q] = p; heapq.heappush(Q, (d+w, q))
+    P = [z]
+    while P[-1] != a: P.append(V[P[-1]])
+    return P[::-1]
+def lade(x, y):
+    f = LAG/f'{x}_{y}.npy'
+    if not f.exists():
+        from_ = Transformer.from_crs(2056, 4326, always_xy=True); lo, la = from_.transform(x*1000+500, y*1000+500)
+        it = json.loads(hol(f'https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissalti3d/items?bbox={lo-1e-4},{la-1e-4},{lo+1e-4},{la+1e-4}'))['features']
+        u = sorted(a['href'] for i in it for n, a in i['assets'].items() if '_2_2056_' in n and n.endswith('.tif'))[-1:]
+        if not u: return np.full((100, 100), np.nan, 'f4')  # jenseits der Grenze
+        d = tifffile.imread(io.BytesIO(hol(u[0]))).astype('f4'); d[d < 0] = np.nan; np.save(f, d.reshape(100, 5, 100, 5).mean((1, 3)))
+    return np.load(f)
+def gelaende(E, N, rand=700):
+    x0, x1, y0, y1 = int((min(E)-rand)//1000), int((max(E)+rand)//1000), int((min(N)-rand)//1000), int((max(N)+rand)//1000)
+    K = [(x, y) for y in range(y1, y0-1, -1) for x in range(x0, x1+1)]
+    with cf.ThreadPoolExecutor(6) as ex: T = dict(zip(K, ex.map(lambda k: lade(*k), K)))
+    D = np.vstack([np.hstack([T[x, y] for x in range(x0, x1+1)]) for y in range(y1, y0-1, -1)]); gy, gx = np.gradient(D, 10.)
+    return D, np.degrees(np.arctan(np.hypot(gx, gy))), np.degrees(np.arctan2(-gx, gy)) % 360, x0*1000, (y1+1)*1000
+def miss(P):
+    E, N = map(np.array, hin.transform([p[0] for p in P], [p[1] for p in P])); s = np.r_[0, np.cumsum(np.hypot(np.diff(E), np.diff(N)))]
+    t = np.arange(0, s[-1], 10.); e, n = np.interp(t, s, E), np.interp(t, s, N); D, H, A_, X, Y = gelaende(E, N); i, j = ((Y-n)/10).astype(int), ((e-X)/10).astype(int)
+    h, st, ri = D[i, j], H[i, j], A_[i, j]; hg = np.convolve(np.pad(h, 2, 'edge'), np.ones(5)/5, 'valid'); d = np.diff(hg); ueber = np.zeros(len(t), bool); r = 40; yy, xx = np.mgrid[-r:r+1, -r:r+1]; ab = np.hypot(yy, xx)*10+1e-6
+    for k in range(len(t)):
+        a, b = np.clip(i[k]+yy, 0, D.shape[0]-1), np.clip(j[k]+xx, 0, D.shape[1]-1); q = D[a, b]-h[k]
+        ueber[k] = ((H[a, b] >= 30) & (H[a, b] <= 50) & (q > 60) & (q/ab > math.tan(math.radians(28)))).any()
+    RI = ['N','NO','O','SO','S','SW','W','NW']; w = lambda m: {x: round(float((((ri[m]+22.5)//45).astype(int) % 8 == z).mean()*100)) for z, x in enumerate(RI)} if m.any() else {}
+    lauf = []
+    for k in np.flatnonzero(st >= 30): # steile Stücke
+        if lauf and k-lauf[-1][1] <= 3: lauf[-1][1] = k
+        else: lauf.append([k, k])
+    return {'km': round(float(s[-1])/1000, 1), 'auf': round(float(d[d > 0].sum())), 'ab': round(float(-d[d < 0].sum())), 'tief': round(float(np.nanmin(h))), 'hoch': round(float(np.nanmax(h))), 'ueber30': round(float((st >= 30).mean()*100), 1), 'ueber35': round(float((st >= 35).mean()*100), 1),
+      'steilste': round(float(np.nanmax(st))), 'unterhang': round(float(ueber.mean()*100)), 'richtung': w(st >= 15), 'steil_richtung': w(st >= 30),
+      'steile_stuecke': [{'m': int((b-a+1)*10), 'hoehe': [round(float(h[a])), round(float(h[b]))], 'max': round(float(st[a:b+1].max())), 'ri': RI[int((ri[(a+b)//2]+22.5)//45) % 8]} for a, b in lauf if b-a >= 1]}
+def zone(P):
+    def frag(a):
+        b = f'{a[1][0]},{a[1][1]}'; q = urllib.parse.urlencode({'geometry':b,'geometryType':'esriGeometryPoint','layers':'all:'+a[0],'tolerance':0,'mapExtent':'9,46,10,47','imageDisplay':'1000,1000,96','returnGeometry':'false','sr':4326})
+        return [json.dumps(x.get('attributes') or x.get('properties') or {}, ensure_ascii=False) for x in json.loads(hol('https://api3.geo.admin.ch/rest/services/all/MapServer/identify?'+q))['results']]
+    J = [(l, p) for l in ('ch.bafu.wrz-wildruhezonen_portal','ch.bafu.wrz-jagdbanngebiete_select') for p in P[::max(1, len(P)//50)]]
+    with cf.ThreadPoolExecutor(8) as ex: r = {t: 0 for x in ex.map(frag, J) for t in x}
+    return list(r)
+if __name__ == '__main__':
+    alle = {}
+    for b in ('9.44,46.36,9.62,46.53','9.24,46.50,9.48,46.62','9.28,46.60,9.48,46.76'):
+        for lay in ('ch.swisstopo-karto.skitouren','ch.swisstopo-karto.schneeschuhrouten'):
+            for x in suche(lay, b): alle[(x['properties'].get('url_sac_de') or '').split('tourenportal/')[-1]] = x
+    for k in NUR:
+        x = alle.get(SAC[k])
+        if not x: print(k, 'fehlt'); continue
+        v = x['properties']; P = spur(x['geometry']); m = miss(P)
+        if m['ab'] > m['auf']: P = P[::-1]; m = miss(P)
+        A[k] = {'name': v['target_name'], 'von': v['name'], 'hoehe': v['target_altitude'], 'sac': v['difficulty_de'], 'zeit': v['ascent_time_label'], 'auf_sac': v['ascent_altitude'], 'url': v['url_sac_de'], **m, 'zonen': zone(P), 'w': [[round(b, 5), round(a, 5)] for a, b in P]}
+        print(k, json.dumps({a: b for a, b in A[k].items() if a not in ('w','url')}, ensure_ascii=False), 'Start', A[k]['w'][0])
+    json.dump(A, open(Z, 'w'), separators=(',', ':'), ensure_ascii=False)
