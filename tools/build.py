@@ -28,8 +28,8 @@ face = lambda fam, w, n: f"@font-face{{font-family:{fam};font-weight:{w};font-di
 h = (R/'src/app.html').read_text()
 h = h.replace('/*FONTS*/', face('Mona','400 700;font-stretch:100% 125%','Mona.woff2'))
 h = h.replace('/*CSS*/', (R/'src/app.css').read_text())
-h = h.replace('/*DATA*/', 'const GPX=%s,BUS=%s,GEL=%s,TOUR=%s,ZIELE=%s,FOTO=%s,GIPFEL=%s,BLICK=%s;' % tuple(json.dumps(x, separators=(',',':'), ensure_ascii=False) for x in (gpx, *(json.load(open(R/f'daten/{n}.json')) for n in ('bus','gelaende','touren','ziele','fotos','gipfel')), {f.stem: json.loads(f.read_text()) for f in sorted((R/'karte/blick').glob('*.json'))})))
-h = h.replace('/*JS*/', (R/'src/inhalt.js').read_text() + '\n' + (R/'src/orte.js').read_text() + '\n' + '\n'.join((R/'src'/n).read_text() for n in ('szene.js','app.js','spur.js','natur.js','ansicht.js')))
+h = h.replace('/*DATA*/', 'const GPX=%s,BUS=%s,GEL=%s,TOUR=%s,ZIELE=%s,FOTO=%s,GIPFEL=%s,BLICK=%s,HANG=%s;' % tuple(json.dumps(x, separators=(',',':'), ensure_ascii=False) for x in (gpx, *(json.load(open(R/f'daten/{n}.json')) for n in ('bus','gelaende','touren','ziele','fotos','gipfel')), {f.stem: json.loads(f.read_text()) for f in sorted((R/'karte/blick').glob('*.json'))}, json.load(open(R/'daten/hang.json')))))
+h = h.replace('/*JS*/', (R/'src/inhalt.js').read_text() + '\n' + (R/'src/orte.js').read_text() + '\n' + '\n'.join((R/'src'/n).read_text() for n in ('szene.js','app.js','lawine.js','spur.js','natur.js','ansicht.js')))
 (R/'index.html').write_text(h); print(len(h)//1024, 'kB')
 # Wegenetz für die Karte. Ändert sich der Inhalt nach dem Veröffentlichen, bekommt die Datei eine neue Nummer, denn sw.js hält sie fest
 n = json.load(open(R/'daten/netz.geojson'))

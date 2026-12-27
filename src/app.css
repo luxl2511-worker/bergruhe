@@ -146,3 +146,10 @@ dialog:focus{outline:0}dialog{border:0;padding:0;color:var(--tinte);background:v
 .zeichen{list-style:none;margin:8px 0;padding:0;font-size:.875rem}.zeichen li{display:flex;align-items:center;gap:10px;min-height:22px}.zeichen i{flex:none;width:30px;border-top:4px solid #0a7a4b}.zeichen .zt{border-color:#7a2fb0}.zeichen .zr{border-top:3px dotted #7a2fb0}.zeichen .zs{border-top:3px dashed #6a4a2c}
 .zeichen{display:grid;grid-template-columns:auto auto;gap:2px 12px;line-height:1.25}
 .wegk{position:relative;margin:0 14px calc(14px + env(safe-area-inset-bottom));padding:14px 16px;background:var(--blatt);border-radius:20px;max-height:42dvh;overflow:auto}.wegk h3{font-size:1.125rem;margin-right:52px}.wegk p{margin:4px 0;font-size:.9375rem;line-height:1.36}.wegk .zuk{margin:-6px -8px 0 0;top:0;box-shadow:none}.wegk .knopf{margin:8px 0 0;min-height:44px;padding:10px 14px}#berg.wegoffen .leiste{display:none}
+
+/* Bulletin und Lawinenwissen */
+h4{font-size:1rem;font-weight:650;margin:20px 0 4px}.lpz{display:flex;gap:14px;align-items:flex-start;margin:12px 0}.lpz>div{flex:1;min-width:0}.lpz p{margin:4px 0 0}.rose{flex:none;width:52px;height:52px;margin-top:4px}.rose path{fill:none;stroke:var(--leise);stroke-width:.7}.rose .an{fill:var(--tinte);stroke:none}.rose .nord{stroke:var(--leise);stroke-width:2;fill:none}
+.lps{display:flex;flex-wrap:wrap;gap:4px 8px}.lpk{display:inline-flex;align-items:center;gap:2px;min-height:44px;font-weight:650;color:var(--akzent)}.lpk .ic{width:18px;height:18px}
+blockquote{margin:8px 0;padding:12px 16px;background:var(--flaeche);border-radius:14px}blockquote p{margin:0}blockquote p+p{margin-top:8px}#blatt blockquote{background:var(--grund)}
+.werte.law th button{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-10px 0;font:inherit;color:inherit;text-align:left}.werte.law .ic{width:18px;height:18px;color:var(--leise)}
+.lwt+.lwt{border-top:1px solid var(--linie);margin-top:24px;padding-top:24px}.lwt h3 small{display:block;font-size:.875rem;font-weight:600;color:var(--gelb);margin-top:4px}.lst{list-style:none;margin:0;padding:0}.lst li{margin:20px 0}.lst .skl{margin-bottom:8px}.lst p{margin:4px 0 0}
