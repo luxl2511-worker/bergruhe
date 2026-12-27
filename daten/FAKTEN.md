@@ -146,3 +146,14 @@
 - Ruhig laut Quelle: roggi und meltger. Bei dumagns und glaser ist das nur ein Schluss, die App sagt das auch so.
 - Offen: Einzelstatus von furestin, roggi, spundis; Preise und Zeiten von Pesko Fadail und AIS-Sportschule; Talfahrt ab Scharmoin.
 - Von selbst plant die App ohne eigene Schneeschuhe nur Touren mit bestätigtem Verleih am Ort (Splügen, San Bernardino, Feldis).
+- Eine Quelle je Tour, abgerufen 27.12.2026, weitere in schneeschuh.md:
+  - furestin: https://www.graubuenden.ch/it/tour/557-furestin-itinerario-per-ciaspole
+  - eravedra: https://www.graubuenden.ch/en/tours/521-era-vedra
+  - sporz: https://www.graubuenden.ch/de/touren/val-sporz-schneeschuhtrail
+  - spundis: https://www.graubuenden.ch/de/touren/534-spundis-trail-gr-7
+  - roggi: https://www.graubuenden.ch/de/touren/roggis-trail
+  - tenna: https://www.graubuenden.ch/de/touren/schneeschuhtrail-tenner-alp
+  - dumagns: https://www.graubuenden.ch/en/tours/wergenstein-dumagns-wergenstein
+  - suossa: https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/7675/schneeschuhtouren/224
+  - glaser: https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/6232/schneeschuhtouren/2286
+  - meltger: https://www.graubuenden.ch/de/touren/val-meltger-schneeschuhtrail

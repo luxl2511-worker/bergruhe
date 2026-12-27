@@ -71,7 +71,7 @@ const steigt=(a,d)=>{ const n=neu48(a.wx,d); return n>=30||n>=15&&Math.max(...in
 const lGilt=d=>!lAlt()&&new Date(L.bis).toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'})>=d;
 const eigen=()=>LS.get('schuhe',false);
 // Harte Regeln: was hier false ist, schlägt die App nie von selbst vor
-function planbar(a,d){ if(a.art=='drin') return true; if(a.id=='eis'||a.zone) return false; const s=lstufe(a);
+function planbar(a,d){ if(a.art=='drin') return true; if(a.id=='eis'||a.zone||a.ger.includes('lvs')) return false; const s=lstufe(a);
   if(nurFrueh(a.id,d)&&!wach(d)) return false;
   if(s>=4||(a.grenze||a.max)&&(lAlt()||!s||s>2||steigt(a,d))) return false; if(a.frei&&(!lGilt(d)||!s||s>=3||steigt(a,d)||a.wild)) return false;
   if(mitSchuh(a)&&!eigen()&&!['mutta','spl','sbe'].includes(a.leih)) return false; return true; }

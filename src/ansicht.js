@@ -223,7 +223,7 @@ document.addEventListener('click',e=>{
   else if('teilen' in x){const t=LS.get('buch',{}),s=TAGE.filter(d=>t[d]).map(d=>`${lang(d)}\n${FRAGE[d]}\n${t[d]}`).join('\n\n');navigator.share?navigator.share({text:s}).catch(()=>{}):navigator.clipboard?.writeText(s).then(()=>b.textContent='Kopiert')}
   else if('ort' in x){const m=$('#ortmsg');m.textContent='Suche deinen Standort.';navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{const [X,Y]=K2.z0(p.coords.latitude,p.coords.longitude,K2.z),u=X-K2.ox,v=Y-K2.oy,r=$('.karte').getBoundingClientRect();if(u<0||v<0||u>r.width||v>r.height){m.textContent='Du bist ausserhalb dieses Kartenausschnitts.'}else{$('#ich').setAttribute('cx',u);$('#ich').setAttribute('cy',v);m.textContent=`Blau bist du, auf etwa ${R(p.coords.accuracy)} m genau.`}},()=>m.textContent='Kein Standort. Erlaube den Zugriff in den Einstellungen.',{enableHighAccuracy:true,timeout:15000}):m.textContent='Dieses Gerät gibt keinen Standort her.'}
 });
-function setz(d,id){const p=LS.get('pin',{});const v=verteile()[d];for(const k in p)if(p[k]==id&&k!=d)p[k]=v;p[d]=id;LS.set('pin',p)}
+function setz(d,id){const p=LS.get('pin',{});const v=verteile()[d];for(const k in p)if(p[k]==id&&k!=d)p[k]=v;p[d]=id;LS.set('pin',p);const f=LS.get('fruehT',{});for(const k in f)if(f[k]=='tour'&&!nurFrueh(p[k],k))delete f[k];LS.set('fruehT',f)}
 function buch(t){const b=LS.get('buch',{});b[S.tag]=t.value;LS.set('buch',b)}
 document.addEventListener('input',e=>{if(e.target.id=='profz')profilMal();if(e.target.id=='std')kurveText();if(e.target.id=='zeit'){zeitWahl=+e.target.value;e.target.setAttribute('aria-valuetext',uhr(zeitWahl)+' Uhr');$('#zeitt').innerHTML=zeitText(S.tag,zeitWahl);Szene.setz(szeneFuer(S.tag,zeitWahl))}if(e.target.id=='buch')buch(e.target)});
 document.addEventListener('change',e=>{if(e.target.id=='gpxein'&&e.target.files[0])return gpxEin(e.target.files[0]);const k=e.target.dataset?.ck;if(k){const o=LS.get('vorher',{});o[k]=e.target.checked;LS.set('vorher',o)}});
@@ -232,7 +232,7 @@ let tagAlt=jetzt().tag;
 // Wetter, Lawinen und Tagebuch laden nebeneinander, damit ein langsamer Dienst die anderen nicht aufhält
 let holt=null;
 const frisch=()=>holt??=(async()=>{ const t=jetzt().tag; if(t!=tagAlt){tagAlt=t;if(TAGE.includes(t))S.tag=t;ruhig()}
-  await Promise.all([!W||!W.o.drb||Date.now()-W.stand>18e5||fehler.w?wetter().then(ruhig):0, lFaellig()?lawine().then(ruhig):0, ivKey()&&(!G||Date.now()-G.stand>9e5||gFehler)&&gFehler!='key'?garmin().then(ruhig):0]); })().catch(e=>console.warn(e)).finally(()=>holt=null);
+  await Promise.all([!W||!W.o.saf||Date.now()-W.stand>18e5||fehler.w?wetter().then(ruhig):0, lFaellig()?lawine().then(ruhig):0, ivKey()&&(!G||Date.now()-G.stand>9e5||gFehler)&&gFehler!='key'?garmin().then(ruhig):0]); })().catch(e=>console.warn(e)).finally(()=>holt=null);
 let finger=0; addEventListener('pointerdown',()=>finger=1,true); for(const t of ['pointerup','pointercancel']) addEventListener(t,()=>finger=0,true);
 let wartet=0; // Neues kam, während ein Blatt offen war oder jemand schrieb: danach neu zeichnen
 const ruhig=()=>{ const h=$('#blatt[open] .hinweis[data-amp]'); if(h&&S.blatt) h.outerHTML=ampel(weg(S.blatt),S.tag); if(!finger&&document.activeElement?.id!='buch'&&!$('dialog[open]')){wartet=0;mal()} else wartet=1 };
