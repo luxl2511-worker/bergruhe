@@ -20,7 +20,8 @@ def lauf(j):
             ab, an = c['from']['departure'][11:16], c['to']['arrival'][11:16]
             if '06:30' <= ab < an and (ab not in R or an < R[ab]): R[ab] = an
     return k, d, sorted(R.items())
-J = [(z+r, *( (HEIM,n) if r == '_hin' else (n,HEIM) ), d) for d in TAGE for z, n in ORT.items() if not sys.argv[2:] or z in sys.argv[2:] for r in ('_hin','_rueck')]
+PAARE = {'hin_suf':('Hinterrhein, Dorf','Sufers, Dorf'),'loh_mat':('Lohn GR, Dorf','Mathon, Dorf')}  # zurück zum Auto nach einer Überschreitung
+J = [(k, *v, d) for d in TAGE for k, v in PAARE.items() if not sys.argv[2:] or k in sys.argv[2:]] + [(z+r, *( (HEIM,n) if r == '_hin' else (n,HEIM) ), d) for d in TAGE for z, n in ORT.items() if not sys.argv[2:] or z in sys.argv[2:] for r in ('_hin','_rueck')]
 out = json.load(open(sys.argv[1])) if sys.argv[2:] else {d: {} for d in TAGE}
 with cf.ThreadPoolExecutor(6) as ex:
     for k, d, v in ex.map(lauf, J): out[d][k] = v

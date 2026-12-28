@@ -1,6 +1,6 @@
 /* ---------- Bulletin des SLF je Warnregion, Vergleich mit der Tour, Lawinenwissen ---------- */
 // Warnregionen des SLF je Gebiet der App. Für eine Tour gilt HANG.r, aus der Spur und den amtlichen Grenzen gerechnet. Innerferrera gehört beim SLF zum Rheinwald
-const RID={av:['CH-5233'],sch:['CH-5222'],rh:['CH-5223'],dr:['CH-5122','CH-5221'],in:['CH-5223'],sb:['CH-6211'],br:['CH-5122'],lz:['CH-5221'],sv:['CH-5232'],sf:['CH-5214'],gl:['CH-5221','CH-5214','CH-5222'],al:['CH-5231']};
+const RID={av:['CH-5233'],sch:['CH-5222'],rh:['CH-5223'],dr:['CH-5122','CH-5221'],in:['CH-5223'],sb:['CH-6211'],br:['CH-5122'],lz:['CH-5221'],sv:['CH-5232'],sf:['CH-5214'],gl:['CH-5221','CH-5214','CH-5222'],al:['CH-5231'],ju:['CH-7114']};
 const LP={new_snow:'Neuschnee',wind_slab:'Triebschnee',persistent_weak_layers:'Altschnee',wet_snow:'Nassschnee',gliding_snow:'Gleitschnee',cornices:'Wechten'};
 const HIM=['N','NE','E','SE','S','SW','W','NW'], HIML=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
 // Der Text des SLF bleibt, wie er ist. Nur seine HTML-Zeichen werden zu Absätzen

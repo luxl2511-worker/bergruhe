@@ -8,7 +8,7 @@ R = pathlib.Path(__file__).resolve().parent.parent; Z = R/'daten/skitouren.json'
 # Kürzel: (Lage zum Suchen, Ende der SAC-Adresse, Ebene)
 SAC = {'grosshorn':'5972/skitouren/2450','grimsla':'6029/skitouren/5207','huereli':'5985/skitouren/5208','boedagrat':'5095/skitouren/5209','hoejabuel':'9480/skitouren/5823','wengahorn':'2198/skitouren/5830',
        'zwoelfi':'6180/skitouren/2564','rappalohn':'7563/skitouren/5047','guggernuell':'869/skitouren/2560','praezer':'1449/skitouren/2562','tguma':'6232/skitouren/5043','fulhorn':'7676/skitouren/3560','chlin':'9438/skitouren/5704',
-       'sascel':'4223/schneeschuhtouren/4359','wissberg':'5075/skitouren/5824','maerc':'1113/skitouren/5817','tscheisch':'2046/skitouren/5822','juferhorn':'5084/skitouren/5833','mittlerwiss':'9476/skitouren/5796','surpare':'5035/skitouren/5839','piot':'1396/skitouren/5835',
+       'sascel':'4223/schneeschuhtouren/4359','wissberg':'5075/skitouren/5824','maerc':'1113/skitouren/5817','tscheisch':'2046/skitouren/5822','juferhorn':'5084/skitouren/5833','mittlerwiss':'9476/skitouren/5796','surpare':'5035/skitouren/5839','piot':'1396/skitouren/5835','chamuotsch':'5059/skitouren/5924','suvretta':'436/skitouren/5923','surgonda':'1914/skitouren/5917','chilchalp':'374/skitouren/2559',
        'wannagrat':'8637/skitouren/3193','valserberg':'3065/skitouren/4870','wenglis':'5933/skitouren/5660','safierberg':'3038/skitouren/4876','mittaghorn':'9342/skitouren/5668','schluechtli':'6179/skitouren/3575'}
 # Signalisierte Wege des Bundes: Kürzel -> (Ebene, Nummer). Die Linie bleibt, wie sie ist
 ASTRA = {'feldisrund':('winterwanderwege','373'),'sarnrund':('winterwanderwege','GR-W_705'),'glaserrund':('winterwanderwege','GR-W_707'),'tschappina':('winterwanderwege','372'),'darlux':('schneeschuhwanderwege','527'),'juferalp':('winterwanderwege','GR-W_732'),'dorfwald':('winterwanderwege','GR-W_723'),'sufersee':('winterwanderwege','GR-W_724')}
@@ -77,7 +77,7 @@ def zone(P):
     return list(r)
 if __name__ == '__main__':
     alle = {}
-    for b in ('9.44,46.36,9.62,46.53','9.14,46.50,9.26,46.60','9.24,46.50,9.48,46.62','9.28,46.60,9.48,46.76','9.44,46.76,9.52,46.82'):
+    for b in ('9.44,46.36,9.62,46.53','9.14,46.50,9.26,46.60','9.24,46.50,9.48,46.62','9.28,46.60,9.48,46.76','9.44,46.76,9.52,46.82','9.68,46.44,9.82,46.56'):
         for lay in ('ch.swisstopo-karto.skitouren','ch.swisstopo-karto.schneeschuhrouten'):
             for x in suche(lay, b) if set(NUR)&set(SAC) else []: alle[(x['properties'].get('url_sac_de') or '').split('tourenportal/')[-1]] = x
     for k in [k for k in NUR if k in ASTRA]:
