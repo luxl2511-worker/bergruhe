@@ -45,7 +45,7 @@ async def karte(g, J, warte):
     # 3D-Karte
     await J("berg('tour:libi')"); await g.wait_for_function("window.bergKarte?.isStyleLoaded()&&bergKarte.areTilesLoaded()&&document.querySelector('.leiste article')", timeout=60000); await warte(1500)
     for w, h in ((1920,1080),(1440,900),(1280,800)):
-        await g.set_viewport_size({'width':w,'height':h}); await warte(900)
+        await g.set_viewport_size({'width':w,'height':h}); await g.wait_for_function('([w,h])=>innerWidth==w&&Math.abs(document.querySelector("#berg .unten").getBoundingClientRect().bottom-h)<2&&bergKarte.getContainer().clientWidth==w', arg=[w,h], timeout=20000); await warte(900)
         x = await J("(()=>{const q=s=>document.querySelector('#berg '+s).getBoundingClientRect(),o=q('.oben'),u=q('.unten'),e=q('.ebenen'),l=document.querySelector('#berg .leiste'),A=[...l.children].map(a=>a.getBoundingClientRect());return {oben:o.bottom<=u.top+1,neben:e.left>=u.right-1&&e.right<=innerWidth,hoch:u.bottom<=innerHeight+1,quer:l.scrollWidth-l.clientWidth,ueber:A.some((a,i)=>i&&a.top<A[i-1].bottom-1),n:A.length,frei:innerWidth-u.right}})()")
         pruef(f'{w} Karte: Spalte links, Knöpfe rechts, nichts überlappt', x['oben'] and x['neben'] and x['hoch'] and x['quer'] <= 0 and not x['ueber'] and x['n'] > 1 and x['frei'] > 700, x); await g.screenshot(path=f'{OUT}/desk_karte_{w}.png', timeout=60000)
     LAGE = "(()=>{const c=bergKarte.getCenter();return [bergKarte.getZoom(),c.lng,c.lat]})()"
