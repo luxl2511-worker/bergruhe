@@ -6,7 +6,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 HALT = dict(re.findall(r"'(\w+)':'([^']+)'", re.search(r"ORT = \{.*?\}", (R/'tools/ziele.py').read_text(), re.S)[0]))
 HALT |= {'and':'Andeer, posta','aus':'Ferrera, Ausserferrera','cro':'Avers, Cröt','cre':'Avers, Cresta','pue':'Avers, Pürt','jup':'Avers, Juppa','juf':'Avers, Juf'}
 HALT |= {'era':'Lenzerheide/Lai, Rothornbahn','spo':'Lenzerheide/Lai, Val Sporz','rog':'Parsonz, vischnanca','ten':'Tenna, Mitte','dum':'Wergenstein, Dorf','fur':'S. Bernardino, Du Lagh','mel':'Lantsch/Lenz, Barbatschauns'}
-HALT |= {'spu':'Chur, Brambrüeschbahn'}  # das Auto bleibt unten
+HALT |= {'thu':'Thusis, Bahnhof','zil':'Zillis, posta','spu':'Chur, Brambrüeschbahn'}  # das Auto bleibt unten
 BAHN = {'spu':16}  # Minuten der Bergbahn laut Fahrplan, kommen zur Autofahrt dazu
 AR = re.search(r"\binn:\{[^}]*?p:\[([\d.]+),([\d.]+)\]", (R/'src/orte.js').read_text()); START = (float(AR[1]), float(AR[2]))
 def hol(u, d=None):

@@ -183,9 +183,10 @@ const fahr=(s,ab,D)=>{ if(s.bus){ const b=bus(s.bus[0],s.bus[1],ab,D); return b&
 // Auto: Minuten aus dem Routendienst (tools/auto.py), im Tal zwischen zwei Haltestellen die Differenz
 const autoMin=(a,b)=>{ const m=AUTOZEIT.min; return a=='inn'?m[b]:b=='inn'?m[a]:Math.abs(m[a]-m[b]) };
 // Einfache Fahrt von der Alpenrose zum Startpunkt, in Minuten. bus:null = an dem Tag fährt nichts. Ab Haus: null
-function anfahrt(a,d){ const e=schritte(a.id,d).find(s=>s.bus||s.ziel), o=e?(e.bus?e.bus[1]:e.ziel[0].split('_')[0]):({Andeer:'and',Mathon:'mat','Splügen':'spl'})[a.ort]||a.ort; if(!o||o=='inn'||AUTOZEIT.min[o]==null) return null;
-  const t=e||(['and','aus','cro','cre','pue','jup','juf'].includes(o)?{bus:['inn',o,AB]}:{ziel:[o+'_hin',AB]}), soll=(t.bus?.[2]||t.ziel[1]), los1=wach(d)||nurFrueh(a.id,d)?'06:00':AB, f=fahr(t,soll<los1?los1:soll,d);
-  return {o,auto:autoMin('inn',o),bus:f?zuMin(f[1])-zuMin(f[0]):null,f}; }
+const NAH={kino:'thu',zillis:'zil'};
+function anfahrt(a,d){ const e=!NAH[a.id]&&schritte(a.id,d).find(s=>s.bus||s.ziel), o=NAH[a.id]?NAH[a.id]:e?(e.bus?e.bus[1]:e.ziel[0].split('_')[0]):({Andeer:'and',Mathon:'mat','Splügen':'spl'})[a.ort]||a.ort; if(!o||o=='inn'||AUTOZEIT.min[o]==null) return null;
+  const t=e||(['and','aus','cro','cre','pue','jup','juf'].includes(o)?{bus:['inn',o,AB]}:{ziel:[o+'_hin',a.id=='kino'?'18:00':AB]}), soll=(t.bus?.[2]||t.ziel[1]), los1=wach(d)||nurFrueh(a.id,d)?'06:00':AB, f=fahr(t,soll<los1?los1:soll,d);
+  return {o,bahn:o!='spu'&&!!BAHN[a.id]&&BAHN[a.id]!='roth',auto:autoMin('inn',o),bus:f?zuMin(f[1])-zuMin(f[0]):null,f}; }
 // Schritte mit Uhrzeit. ok=false: mit dem späteren Bus reicht der Tag nicht (Rückfahrt, Dunkelheit oder Umkehrzeit)
 function plan(id,d,v=versatz(id,d)){
   const D=dz(d),S=[]; let an='06:00',erst=1,dt=0,ok=true; const los1=wach(d)||nurFrueh(id,d)?'06:00':AB;
@@ -194,7 +195,7 @@ function plan(id,d,v=versatz(id,d)){
       if(erst&&v?.z&&f&&f[0]<v.z){ const g=fahr(s,v.z,D); if(g) dt=zuMin(g[1])-zuMin(f[1]); f=g }
       if(!f){ ok=false; const [x,y]=s.bus||(s.ziel[0].endsWith('hin')?['inn',s.ziel[0].split('_')[0]]:[s.ziel[0].split('_')[0],'inn']); S.push({z:'',t:`Kein Bus mehr von ${ORT[x]} nach ${ORT[y]}. Schau im SBB-Fahrplan.`}); continue }
       const [los,ank,von,nach]=f,dau=[von,nach].includes('spu')?75:autoMin(von,nach); an=auto()?plus(los,dau):ank;
-      S.push({z:los,ank:an,erst,s,bus:1,t:auto()?`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten`:`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.ziel?/^fed/.test(s.ziel[0])?', mehrmals umsteigen, das letzte grosse Stück mit der Seilbahn':/^spu/.test(s.ziel[0])?', mehrmals umsteigen, zuletzt mit der Bahn ab Chur':/^(fur|era|spo|rog|ten|dum|gla|mel|sar|bgn|dal|tem)/.test(s.ziel[0])?', mit Umsteigen':', einmal umsteigen':''}${s.dazu?`<br><span class="leise">${s.dazu}</span>`:''}`}); erst=0 }
+      S.push({z:los,ank:an,erst,s,bus:1,t:auto()?`Fahren nach <b>${ORT[nach]}</b>, rund ${dau} Minuten${[von,nach].includes('spu')?' mit Bergbahn und Warten':''}`:`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.ziel?/^fed/.test(s.ziel[0])?', mehrmals umsteigen, das letzte grosse Stück mit der Seilbahn':/^spu/.test(s.ziel[0])?', mehrmals umsteigen, zuletzt mit der Bahn ab Chur':/^(fur|era|spo|rog|ten|dum|gla|mel|sar|bgn|dal|tem)/.test(s.ziel[0])?', mit Umsteigen':', einmal umsteigen':''}${s.dazu?`<br><span class="leise">${s.dazu}</span>`:''}`}); erst=0 }
     else { const rel=s[0][0]=='+',z0=rel?plus(an,+s[0].slice(1)):plus(s[0],dt),z=z0<an?an:z0; if(z0<an||s[2]&&zuMin(z)<zuMin(an)+s[2]) ok=false; an=z; // s[2]: so viele Minuten braucht es seit dem Schritt davor
       if(dt&&(zuMin(z)>990&&(rel||zuMin(s[0])<=990)||[...s[1].matchAll(/um (\d{1,2})(?:[:.](\d\d)| Uhr)/g)].some(m=>+m[1]*60+ +(m[2]||0)<zuMin(z)+15))) ok=false;
       S.push({z,t:s[1]}) } }

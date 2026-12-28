@@ -3,7 +3,7 @@ Mit Kürzeln werden nur diese Orte neu geholt und in die Datei gemischt."""
 import concurrent.futures as cf, json, sys, time, urllib.parse, urllib.request
 TAGE = ['2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02']
 HEIM = 'Ferrera, Innerferrera'; ORT = {'mat':'Mathon, Dorf','suf':'Sufers, Dorf','hin':'Hinterrhein, Dorf','spl':'Splügen, Dorf',
-  'sbe':'S. Bernardino, Villaggio','fed':'Feldis/Veulden, Sesselb. Mutta','loh':'Lohn GR, Dorf','sar':'Sarn, Lescha','bgn':'Bergün/Bravuogn','gla':'Tschappina, Glaspass','nuf':'Nufenen, Dorf','dal':'Präz, Dalin','tem':'Tenna, Mitte'}
+  'sbe':'S. Bernardino, Villaggio','fed':'Feldis/Veulden, Sesselb. Mutta','loh':'Lohn GR, Dorf','sar':'Sarn, Lescha','bgn':'Bergün/Bravuogn','gla':'Tschappina, Glaspass','nuf':'Nufenen, Dorf','dal':'Präz, Dalin','tem':'Tenna, Mitte','thu':'Thusis, Bahnhof','zil':'Zillis, posta'}
 UM = {'fed':5,'sar':3,'bgn':3,'gla':4,'dal':3,'tem':5}  # so viele Fahrten sind erlaubt, sonst zwei
 def hol(a, b, d, t):
     q = urllib.parse.urlencode({'from':a,'to':b,'date':d,'time':t,'limit':6})
