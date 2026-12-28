@@ -47,6 +47,9 @@ async def main():
                     else: pruef(f'{n} {i}: Stufe {s} nie vorgeschlagen', all(q['s'] >= s for q in x) and not pb and not any(q['oben'] for q in x), x)
         x = await J("(()=>{const a=weg('piotue');for(const r of regT(a))L.b[r].st=2;L.reg.av=2;L.b[regT(a)[1]].st=3;const r=[regT(a),lstufe(a),planbar(a,S.tag)];S.filter='drei';L.b[regT(a)[0]].st=3;mal();r.push([...document.querySelectorAll('.weg')].filter(e=>e.querySelector('[data-weg=piotue]')).map(e=>e.innerText)[0]||'');S.filter='alle';return r})()")
         pruef('Stufe 3 in nur einer der beiden Regionen genügt', x[0][:1] == ['CH-5233'] and x[1] == 3 and x[2] is False, x); pruef('Liste sagt es', 'Bei Lawinenstufe 3 nicht' in x[3], x[3])
+        for i in ('piotue','piot'):
+            x = await J("""i=>{const a=weg(i),[r0,r1]=regT(a),R=()=>TAGE.slice(1,6).some(d=>(vm={},am={},planbar(a,d)));L.b[r0].st=2;L.b[r1].st=2;L.reg.av=2;const da=R(),b=L.b[r1];L.b[r0].st=3;L.reg.av=3;delete L.b[r1];const ohne=[lstufe(a),R()];L.b[r1]=b;L.b[r0].st=2;L.reg.av=2;const bis=L.bis;L.bis='2026-12-28T16:00:00Z';const alt=[lAlt(),R()];L.bis=bis;return {da,ohne,alt}}""", i)
+            pruef(i+': fehlt eine Region oder ist das Bulletin alt, kein Vorschlag', x == {'da':True,'ohne':[0,False],'alt':[True,False]}, x)
         x = await J("[!!hat3d('piotue'),weg('piot').grp==weg('piotue').grp,TOUR.piotue.w[0],TOUR.piotue.w.at(-1),TOUR.piotue.p.map(q=>q[1])]"); pruef('Karte hat die Runde, gleiche Gruppe', x[0] and x[1] and abs(x[2][0]-x[3][0]) < .001 and abs(x[2][1]-x[3][1]) < .001 and max(x[4]) > 3000, x[:4])
         pruef('keine Skriptfehler', not er, er); await b.close()
 asyncio.run(main()); print('FEHLER' if fehl else 'ALLES GRÜN', fehl); sys.exit(bool(fehl))
