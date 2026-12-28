@@ -1,7 +1,7 @@
 """Fahrzeit mit dem Auto von der Alpenrose in Innerferrera zu jedem Startort, schreibt daten/auto.json. Einfache Fahrt, Minuten aus Valhalla, Gegenprobe mit OSRM.
 Beide rechnen dieselben Strecken. OSRM ist auf Bergstrassen zu schnell (Juf 18 Minuten, das Postauto braucht 33), darum zählt Valhalla (30).
-Aufruf: SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt uv run --no-project python tools/auto.py"""
-import concurrent.futures as cf, datetime, json, pathlib, re, time, urllib.parse, urllib.request
+Aufruf: SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt uv run --no-project python tools/auto.py [kürzel ...]"""
+import concurrent.futures as cf, datetime, json, pathlib, re, sys, time, urllib.parse, urllib.request
 R = pathlib.Path(__file__).resolve().parent.parent
 HALT = dict(re.findall(r"'(\w+)':'([^']+)'", re.search(r"ORT = \{.*?\}", (R/'tools/ziele.py').read_text(), re.S)[0]))
 HALT |= {'and':'Andeer, posta','aus':'Ferrera, Ausserferrera','cro':'Avers, Cröt','cre':'Avers, Cresta','pue':'Avers, Pürt','jup':'Avers, Juppa','juf':'Avers, Juf'}
@@ -23,7 +23,7 @@ def eins(k):
     st = [t.get('ref') or t.get('name') for t in w['legs'][0]['steps'] if t['distance'] > 1500]
     return k, round(w['duration']/60), round(v['time']/60), round(w['distance']/1000, 1), round(v['length'], 1), s['name'], z, round(r['waypoints'][1]['distance']), list(dict.fromkeys(filter(None, st)))
 if __name__ == '__main__':
-    print('Start', START); O = {}
+    NUR = sys.argv[1:]; Z = R/'daten/auto.json'; print('Start', START); O = json.loads(Z.read_text())['min'] if NUR else {}  # mit Kürzeln nur diese Orte, der Rest bleibt
     with cf.ThreadPoolExecutor(2) as ex:
-        for x in ex.map(eins, HALT): print(*x, flush=True); O[x[0]] = x[2]+BAHN.get(x[0], 0)
-    (R/'daten/auto.json').write_text(json.dumps({'stand': datetime.date.today().isoformat(), 'min': O}, separators=(',', ':')))
+        for x in ex.map(eins, NUR or HALT): print(*x, flush=True); O[x[0]] = x[2]+BAHN.get(x[0], 0)
+    Z.write_text(json.dumps({'stand': datetime.date.today().isoformat(), 'min': O}, separators=(',', ':')))

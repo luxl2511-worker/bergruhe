@@ -26,7 +26,10 @@ async def main():
                     x = await q.evaluate("""(()=>{S.tab='heute';const v=LS.get('fruehT',{}),r=WEGE.map(a=>{wegblatt(a.id);return document.querySelector('#blatt').textContent});
                       setzFrueh(S.tag,true);r.push(heute());LS.set('fruehT',v);dunkel();r.push(document.querySelector('#blatt').textContent);return r.join(' ')})()"""); assert not (m := WEG.search(x)), (t, m.group())
                 await q.close(); return k
-            n = sum(await asyncio.gather(*map(tag, TAGE)))
+            zwei = asyncio.Semaphore(2)  # mehr Seiten zugleich stürzen auf dem kleinen Server ab
+            async def nach(t):
+                async with zwei: return await tag(t)
+            n = sum(await asyncio.gather(*map(nach, TAGE)))
             print('ohne Aufforderung:', n, 'Ansichten', 'mit Netz' if netz else 'ohne Netz')
             await pg.goto(URL+'?date=2027-01-02&time=08:00'); await pg.reload(); x = await pg.inner_text('#app')
             for z in '08:22 09:52 11:22 10:18 11:52 13:22 13:18 15:02'.split(): assert z in x, z

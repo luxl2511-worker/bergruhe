@@ -96,11 +96,11 @@ function planbar(a,d){ if(a.art=='drin') return true; if(!offi(a)||a.id=='eis'||
   if(PLAN[a.id]&&!plan(a.id,d,null).ok) return false; // die Zeit reicht an diesem Tag nicht
   if(bahnSteht(a,d)) return false;
   if(s>=4) return false; if(a.frei){ if(lAlt()||!s||steigt(a,d)||!ortOk(a,d)) return false; const w=tagw(a.wx,d); if(a.g=='gipfel'&&(!w||w.cloud>60||w.gust>45||w.snow>=2)) return false; } // Bergtouren ohne Tafeln nur mit Bulletin und bei gutem Wetter
-  if(mitSchuh(a)&&!eigen()&&!['mutta','spl','sbe','mark'].includes(a.leih)) return false; return true; }
+  if(mitSchuh(a)&&!eigen()&&!['mutta','spl','sbe','mark','chw'].includes(a.leih)) return false; return true; }
 
 /* ---------- Vorschlag ---------- */
 function punkte(a,d){
-  const w=tagw(a.wx,d); let p={dreib:4.3,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,furestin:3.8,eravedra:3.9,sporz:3.4,spundis:3.3,roggi:3.4,tenna:3,feldisrund:3.8,sarnrund:3.8,glaserrund:3.6,tguma:3.8,guggernuell:3.8,darlux:3.9,grosshorn:4.4,huereli:4,grimsla:3.9,hoejabuel:3.7,boedagrat:3.6,rappalohn:4,zwoelfi:4.1,chlin:3.7,praezer:3.9,juferalp:3.1,sufersee:3.3,dorfwald:2.4,faller:3.6,dumagns:3.3,meltger:3.5,glaser:3.8,suossa:3.3,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
+  const w=tagw(a.wx,d); let p={dreib:4.3,pradasch:4.2,sanb:4.1,libi:4.4,avers:4.2,tanatzfrueh:4.1,rhein:3.7,panell:3.5,furestin:3.8,eravedra:3.9,sporz:3.4,spundis:3.3,roggi:3.4,tenna:3,feldisrund:3.8,sarnrund:3.8,glaserrund:3.6,tguma:3.8,guggernuell:3.8,darlux:3.9,grosshorn:4.4,huereli:4,grimsla:3.9,hoejabuel:3.7,boedagrat:3.6,rappalohn:4,zwoelfi:4.1,chlin:3.7,praezer:3.9,juferalp:3.1,sufersee:3.3,dorfwald:2.4,faller:3.6,dumagns:3.3,meltger:3.5,glaser:3.8,suossa:3.3,schams:3.4,bergalga:3.4,juf:3,tanatz:2.8,cap:3.3,dorftag:.3,wald:2.6,kehren:2.7,niemet:3,lavenzug:2.7,bad:2.4,schlitten:2.1}[a.id]??1;
   if(a.lang&&d=='2026-12-31') p-=.6;
   const ruhetag=[1,2].includes(wtag(d)); if(a.id=='schlitten'&&typ(d)=='wk') p-=1.2; if(a.id=='wald'&&ruhetag) p-=1; if(a.id=='bad'&&d=='2026-12-31') p-=.6;
   if(!w) return p; const s=1-w.cloud/100;
@@ -140,7 +140,7 @@ function verteile1(){
   return r;
 }
 // Zweite Empfehlung je Tag: anderes Tal, kürzer oder im Schutz, nie an derselben Bahn, möglichst keine Tour, die an einem anderen Tag oben steht
-const BAHN={grattguma:'sarn',tanatz:'tan',tanatzfrueh:'tan',rodel:'tan',guggernuell:'tan',dreib:'mutta',fulhorn:'mutta',feldisrund:'mutta',sarnrund:'sarn',tguma:'sarn',darlux:'darlux',spundis:'bram',eravedra:'roth'};
+const BAHN={pradasch:'prad',grattguma:'sarn',tanatz:'tan',tanatzfrueh:'tan',rodel:'tan',guggernuell:'tan',dreib:'mutta',fulhorn:'mutta',feldisrund:'mutta',sarnrund:'sarn',tguma:'sarn',darlux:'darlux',spundis:'bram',eravedra:'roth'};
 const TAL={av:'Avers',fe:'Val Ferrera',sch:'Schams',rh:'Rheinwald',dr:'Domleschg',sb:'San Bernardino',br:'Chur',lz:'Lenzerheide',sv:'Oberhalbstein',sf:'Safiental',gl:'Heinzenberg',al:'Albulatal',ju:'Julier'}, tal=a=>a.reg=='in'?'fe':a.reg||(['inn','aus'].includes(a.ort)?'fe':a.ort=='and'?'sch':'av');
 const rau=(a,d)=>{const w=tagw(a.wx,d);return !!w&&(w.gust>=40||w.cloud>=75||w.snow>=2)};
 function anders(t,a,d){ if(a.id==t.id||a.grp&&a.grp==t.grp||BAHN[a.id]&&BAHN[a.id]==BAHN[t.id]) return '';
@@ -176,7 +176,7 @@ const mitAuto=id=>auto()||!!weg(id)?.nurAuto;
 const AB='08:45', wach=d=>!!LS.get('fruehT',{})[d], frueh=d=>wach(d)&&typ(dz(d))=='wk'?1:0, setzFrueh=(d,v)=>LS.set('fruehT',{...LS.get('fruehT',{}),[d]:v});
 // Diese Touren reichen nach dem Frühstück nicht mehr bis vor die Dämmerung, erst mit dem Auto, dann mit dem Bus. tools/test_auto.py rechnet die Autoliste nach
 const FRUEHA=['wissberg','maerc','wenglis','surgonda','chilchalp'];
-const nurFrueh=(id,d)=>mitAuto(id)?FRUEHA.includes(id):(['dreib','sanb','rhein','rappa','suretta','guggernuell','darlux','sascel','wissberg','maerc','tscheisch','piot','wannagrat','valserberg','wenglis','safierberg','mittaghorn','praezer','schluechtli','fulhorn'].includes(id)||id=='libi'&&typ(d)=='so');
+const nurFrueh=(id,d)=>mitAuto(id)?FRUEHA.includes(id):(['dreib','pradasch','sanb','rhein','rappa','suretta','guggernuell','darlux','sascel','wissberg','maerc','tscheisch','piot','wannagrat','valserberg','wenglis','safierberg','mittaghorn','praezer','schluechtli','fulhorn'].includes(id)||id=='libi'&&typ(d)=='so');
 const fruehText=(id,d)=>(z=>!z?'':mitAuto(id)&&nurFrueh(id,d)?`Startet vor dem Frühstück, um ${z}. Danach reicht das Tageslicht nicht`:z<'08:00'?`Startet vor dem Frühstück, um ${z}`:`Startet um ${z}, das Frühstück ab 8 Uhr wird knapp`)(start(id,d));
 // Bus verpasst: der Rest des Tages verschiebt sich. so = späte Variante des Plans, z = frühestens ab
 const versatz=(id,d)=>{ const v=LS.get('versatz',{}); return v.d==d&&v.id==id?v:null };
@@ -199,7 +199,7 @@ function plan(id,d,v=versatz(id,d)){ if(mitAuto(id)) return planAuto(id,d);
       if(erst&&v?.z&&f&&f[0]<v.z){ const g=fahr(s,v.z,D); if(g) dt=zuMin(g[1])-zuMin(f[1]); f=g }
       if(!f){ ok=false; const [x,y]=s.bus||(s.ziel[0].endsWith('hin')?['inn',s.ziel[0].split('_')[0]]:[s.ziel[0].split('_')[0],'inn']); S.push({z:'',t:`Kein Bus mehr von ${ORT[x]} nach ${ORT[y]}. Schau im SBB-Fahrplan.`}); continue }
       const [los,ank,,nach]=f; an=ank;
-      S.push({z:los,ank:an,erst,s,bus:1,t:`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.ziel?/^fed/.test(s.ziel[0])?', mehrmals umsteigen, das letzte grosse Stück mit der Seilbahn':/^spu/.test(s.ziel[0])?', mehrmals umsteigen, zuletzt mit der Bahn ab Chur':/^(fur|era|spo|rog|ten|dum|gla|mel|sar|bgn|dal|tem)/.test(s.ziel[0])?', mit Umsteigen':', einmal umsteigen':''}${s.dazu?`<br><span class="leise">${s.dazu}</span>`:''}`}); erst=0 }
+      S.push({z:los,ank:an,erst,s,bus:1,t:`Postauto nach <b>${ORT[nach]}</b>, an ${ank}${s.ziel?/^fed/.test(s.ziel[0])?', mehrmals umsteigen, das letzte grosse Stück mit der Seilbahn':/^spu/.test(s.ziel[0])?', mehrmals umsteigen, zuletzt mit der Bahn ab Chur':/^(prd|fur|era|spo|rog|ten|dum|gla|mel|sar|bgn|dal|tem)/.test(s.ziel[0])?', mit Umsteigen':', einmal umsteigen':''}${s.dazu?`<br><span class="leise">${s.dazu}</span>`:''}`}); erst=0 }
     else { const rel=s[0][0]=='+',z0=rel?plus(an,+s[0].slice(1)):plus(s[0],dt),z=z0<an?an:z0; if(z0<an||s[2]&&zuMin(z)<zuMin(an)+s[2]) ok=false; an=z; // s[2]: so viele Minuten braucht es seit dem Schritt davor
       if(dt&&(zuMin(z)>990&&(rel||zuMin(s[0])<=990)||[...s[1].matchAll(/um (\d{1,2})(?:[:.](\d\d)| Uhr)/g)].some(m=>+m[1]*60+ +(m[2]||0)<zuMin(z)+15))) ok=false;
       S.push({z,t:s[1]}) } }

@@ -11,7 +11,8 @@ SAC = {'grosshorn':'5972/skitouren/2450','grimsla':'6029/skitouren/5207','huerel
        'sascel':'4223/schneeschuhtouren/4359','wissberg':'5075/skitouren/5824','maerc':'1113/skitouren/5817','tscheisch':'2046/skitouren/5822','juferhorn':'5084/skitouren/5833','mittlerwiss':'9476/skitouren/5796','surpare':'5035/skitouren/5839','piot':'1396/skitouren/5835','chamuotsch':'5059/skitouren/5924','suvretta':'436/skitouren/5923','surgonda':'1914/skitouren/5917','chilchalp':'374/skitouren/2559',
        'wannagrat':'8637/skitouren/3193','valserberg':'3065/skitouren/4870','wenglis':'5933/skitouren/5660','safierberg':'3038/skitouren/4876','mittaghorn':'9342/skitouren/5668','schluechtli':'6179/skitouren/3575'}
 # Signalisierte Wege des Bundes: Kürzel -> (Ebene, Nummer). Die Linie bleibt, wie sie ist
-ASTRA = {'feldisrund':('winterwanderwege','373'),'sarnrund':('winterwanderwege','GR-W_705'),'glaserrund':('winterwanderwege','GR-W_707'),'tschappina':('winterwanderwege','372'),'darlux':('schneeschuhwanderwege','527'),'juferalp':('winterwanderwege','GR-W_732'),'dorfwald':('winterwanderwege','GR-W_723'),'sufersee':('winterwanderwege','GR-W_724')}
+ASTRA = {'feldisrund':('winterwanderwege','373'),'sarnrund':('winterwanderwege','GR-W_705'),'glaserrund':('winterwanderwege','GR-W_707'),'tschappina':('winterwanderwege','372'),'darlux':('schneeschuhwanderwege','527'),'juferalp':('winterwanderwege','GR-W_732'),'dorfwald':('winterwanderwege','GR-W_723'),'sufersee':('winterwanderwege','GR-W_724'),
+         'pradasch':('schneeschuhwanderwege','533',(9.52020,46.78301),(9.49735,46.80090))}  # mit Anfang und Ende: nur dieses Stück, hin und zurück
 A = json.load(open(Z)) if Z.exists() else {}; NUR = sys.argv[1:] or [k for k in [*SAC, *ASTRA] if k not in A]
 hin = Transformer.from_crs(4326, 2056, always_xy=True)
 def hol(u, n=4):
@@ -81,8 +82,10 @@ if __name__ == '__main__':
         for lay in ('ch.swisstopo-karto.skitouren','ch.swisstopo-karto.schneeschuhrouten'):
             for x in suche(lay, b) if set(NUR)&set(SAC) else []: alle[(x['properties'].get('url_sac_de') or '').split('tourenportal/')[-1]] = x
     for k in [k for k in NUR if k in ASTRA]:
-        lay, nr = ASTRA[k]; x = next(x for b in ('9.24,46.60,9.50,46.82','9.68,46.60,9.80,46.68','9.50,46.40,9.66,46.49','9.24,46.52,9.44,46.60') for x in suche('ch.astra.'+lay, b) if x['properties']['nrr'] == nr); v = x['properties']; g = x['geometry']['coordinates']; assert len(g) == 1; P = [tuple(p[:2]) for p in g[0]]; m = miss(P)
-        A[k] = {'name': v['namer'], 'nr': nr, 'astra': [v['laenger'], v['hoeheaufr'], v['hoeheabr'], v['zeitstzir']], **m, 'zonen': zone(P), 'w': [[round(b, 5), round(a, 5)] for a, b in P]}
+        lay, nr, *teil = ASTRA[k]; x = next(x for b in ('9.24,46.60,9.50,46.82','9.68,46.60,9.80,46.68','9.50,46.40,9.66,46.49','9.24,46.52,9.44,46.60') for x in suche('ch.astra.'+lay, b) if x['properties']['nrr'] == nr); v = x['properties']; g = x['geometry']['coordinates']; assert len(g) == 1; P = [tuple(p[:2]) for p in g[0]]
+        if teil: i, j = (min(range(len(P)), key=lambda n: math.hypot((P[n][0]-q[0])*.69, P[n][1]-q[1])) for q in teil); P = P[i:j+1] if i < j else P[j:i+1][::-1]
+        m = miss(P)
+        A[k] = {'name': v['namer'], 'nr': nr, **({'teil': 1} if teil else {}), 'astra': [v['laenger'], v['hoeheaufr'], v['hoeheabr'], v['zeitstzir']], **m, 'zonen': zone(P), 'w': [[round(b, 5), round(a, 5)] for a, b in P]}
         print(k, json.dumps({a: b for a, b in A[k].items() if a != 'w'}, ensure_ascii=False), 'Start', A[k]['w'][0], 'Ziel', A[k]['w'][-1])
     for k in [k for k in NUR if k in SAC]:
         x = alle.get(SAC[k])

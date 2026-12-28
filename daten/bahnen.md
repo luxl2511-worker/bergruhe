@@ -220,3 +220,13 @@ Lawinenlage 27.12. laut Betreiber Splügen: erheblich, 3+, über 2000 m an Südw
 - Telefon San Bernardino, Savognin und Lenzerheide: nicht notiert.
 - maps.viamala.ch sperrt automatische Abrufe. Tourdaten kommen darum von graubuenden.ch und swisstopo.
 - Die Statusberichte von Feldis, Sarn, Avers und Tschappina kommen von infosnow.ch und sind in die verlinkten Seiten eingebettet. Stand 27.12.: Feldis 10:19, Sarn 07:14, Avers 09:47, Tschappina 08:28.
+
+## Sesselbahn Pradaschier ab Churwalden, Stand 28.12.2026
+
+- Zeiten: täglich 08:30 bis 16:00, 19.12.2026 bis 29.3.2027, witterungsabhängig. [Betreiber](https://pradaschier.ch/informieren/oeffnungszeiten/) Letzte Talfahrt 16:00. [Winterwanderkarte Lenzerheide](https://lenzerheide.com/2-pdf/02_lenzerheide/winter/winterwandern/winternwandern-panoramakarte-lenzerheide.pdf)
+- Preise Erwachsene, mit Halbtax oder GA: einfach 15 und 7.50, hin und zurück 19 und 9.50. [Preisliste 2026/27](https://pradaschier.ch/wp-content/uploads/sites/5/2026/11/Preisliste-Winter-2026_2027-Deutsch.pdf)
+- Via Mia Pass: steht nicht in der [Liste der Leistungen](https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html).
+- Status 28.12.2026, 12:14: Trail «Pradaschier - Windegga - Dreibündenstein» offen, Sesselbahn Pradaschier offen. [Bericht](https://arosalenzerheide.swiss/en/Lenzerheide/Up-to-date/Winter-sports-report) Der Bericht nennt zum Trail weder Link noch Karte noch Dauer.
+- Zu Fuss: Der Betreiber nennt einen steilen Weg von rund 1 Stunde und einen leichteren von rund 2 Stunden, ohne Angabe zum Winter. [Ticketseite](https://shop.e-guma.ch/pradaschier/de/tickets/c/bahnfahrten-2140022) Im Bundesverzeichnis der Winterwander- und Schneeschuhwege führt keiner von Churwalden zur Bergstation, der nächste Winterweg (GR-W_133) bleibt 1,1 km entfernt. Ob man im Winter zu Fuss hinauf oder hinunter darf: ungeklärt.
+- Anreise: Haltestelle Churwalden, Bergbahnen, 5 Minuten zur Talstation, grosser Parkplatz dort. [Betreiber](https://pradaschier.ch/informieren/kontakt-anreise/)
+- Schneeschuhe: Intersport Balzer im Portal Churwalden, CHF 15, mit Stöcken 20. Die Seite nennt keine Zeiten für diesen Winter. [Verleih](https://www.chur.graubuenden.ch/node/153)

@@ -517,3 +517,11 @@ Spur vom SAC über swisstopo, gemessen am Höhenmodell (`tools/skitour.py`). Kei
 - Frei lesbare Wege: Corn Suvretta (wie oben), [Piz Surgonda](https://www.graubuenden.ch/en/tours/piz-surgonda-3196-m-um), Chilchalphorn (wie oben). Zum Corn Chamuotsch gibt es nur eine [italienische Beschreibung](https://www.gulliver.it/itinerari/corn-chamuotsch-da-julierpass/) über die Fuorcla Chamuotsch, das ist nicht die Spur des SAC.
 - Ungeklärt: Schlüsselstelle, Steigeisen und Wechten bei allen vieren.
 - An der Alp Güglia hält auch ein Bus. Er kommt für diese Touren zu spät an, darum steht dort ein Strich.
+
+## 3e) Dreibündenstein ab Pradaschier (`pradasch`), 28.12.2026
+
+- Spur: Stück Pradaschier bis Dreibündenstein aus dem Trail 533 im Bundesverzeichnis (ch.astra.schneeschuhwanderwege), hin und zurück. Dieselbe Linie nutzt GR 3. Der [Prospekt der Schneeschuh-Arena](https://www.chur.graubuenden.ch/sites/chur/files/2021-10/dreibuendenstein_schneeschuh-arena_flyer.pdf) beschreibt sie: vom Dreibündenstein Richtung Windegga, davor nach Pradaschier abbiegen. Sie führt 365 m am Skilift und 620 m am Grat Windegga vorbei. Ob der Trail im Bericht genau so verläuft, ist ungeklärt.
+- Gemessen (swissALTI3D, 10 m): einfach 3,6 km, 488 m hinauf, 55 m hinunter, 1724 bis 2159 m. Kein Stück über 30 Grad, steilste Stelle 29. Hohe Steilhänge über 4 % der Spur. Keine Wildruhezone und kein Jagdbanngebiet, auch nicht im Rechteck darum.
+- Warnregion CH-5122 für die ganze Spur, CH-5221 beginnt 765 m daneben.
+- Zeit: eigene Rechnung. Aus Länge, Auf- und Abstieg der sieben Trails der Gegend: 150 Minuten hinauf, 103 zurück. Eine amtliche Zeit für dieses Stück gibt es nicht.
+- Unterschied zu `dreib`: gleicher Rücken von Osten, keine Wildruhezone, eigene Bahn ohne Pass, letzte Talfahrt 16 Uhr.

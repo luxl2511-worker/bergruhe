@@ -42,6 +42,7 @@ const ORTE = {
  blachta:{n:'Mittelstation Blachtaboda',p:[46.5403,9.32213],t:'Start der Schlittelbahn auf 1759 m.'},
  panell:{n:'Panell',p:'hoch',t:'Der höchste Punkt des Trails, mitten im stillen Wald.'},
  mutta:{n:'Mutta',p:[46.7966,9.4561],t:'Bergstation über Feldis auf 1970 m. Hier beginnt der Trail.',u:['Bahn heute','https://viamala.ch/informieren/destination/domleschg/bergbahnen-feldis/ssf/betriebszeiten.html']},
+ prada:{n:'Pradaschier',p:[46.78301,9.52021],t:'Bergstation über Churwalden auf 1724 m, mit Bergrestaurant. Hier beginnt der Trail. Letzte Bahn hinunter um 16 Uhr.',u:['Zeiten der Bahn','https://pradaschier.ch/informieren/oeffnungszeiten/']},
  dreib:{n:'Dreibündenstein',p:'hoch',t:'2160 m. Hier stiessen der Graue Bund, der Gotteshausbund und der Zehngerichtenbund aneinander.'},
  sbdorf:{n:'San Bernardino',p:[46.4631,9.1913],t:'Dorf auf der Südseite. Hier bekommst du Cappuccino und Schneeschuhe.'},
  sbpass:{n:'Passhöhe, Laghetto Moesola',p:'hoch',t:'Der höchste Punkt liegt kurz über dem Pass. Im Osten steht der Pizzo Uccello.'},
@@ -55,6 +56,6 @@ const ORTE = {
 const HALTE = {
  obergada:['puert','obergada'], avers:['puert','juppa','juf','jufalp'], rhein:['sufers','sufnersee','burg','spluegen','medels','nufenen','hinter'],
  libi:['mathon','licht','libi','dros','tipi'], tanatzfrueh:['tan','bodma','gondel','spluegen'], schams:['andeer','clugin','donat','zillis','bad'], panell:['gondel','panell'],
- flue:['juf','flue'], dreib:['mutta','dreib'], sanb:['sbdorf','sbpass'], rappa:['mathon','rappa','lohn'], faller:['juf','faller'], suretta:['spluegen','surettasee'], bles:['croet','ramsa','merla','bles'], cap:['cresta','lezi'], macsur:['croet','macsur'], bergalga:['juppa','cawetta','vberg','nuewa'], juf:['puert','juppa','juf'],
+ flue:['juf','flue'], dreib:['mutta','dreib'], pradasch:['prada','dreib'], sanb:['sbdorf','sbpass'], rappa:['mathon','rappa','lohn'], faller:['juf','faller'], suretta:['spluegen','surettasee'], bles:['croet','ramsa','merla','bles'], cap:['cresta','lezi'], macsur:['croet','macsur'], bergalga:['juppa','cawetta','vberg','nuewa'], juf:['puert','juppa','juf'],
  puertjuppa:['puert','juppa'], wald:['inn','bruecke'], schlitten:['croet'], tanatz:['tan','gondel','spluegen'], rodel:['gondel','blachta'], bad:['bad'], zillis:['zillis'], kino:['kino']
 };
