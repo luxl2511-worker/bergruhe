@@ -307,7 +307,7 @@ async function speichern(){ if(!('caches' in window)) return; if(laedt){ halten=
   if(!weg){ LS.set('karten',Date.now()); LS.set('kartenV',KARTENV); LS.set('kartenP',0); sag('Fertig. Das ganze Gebiet geht jetzt auch ohne Netz.') }
   else { LS.set('kartenP',Math.floor(f/n*100)); sag(voll?'Der Speicher des Handys reicht nicht. Mach Platz und tipp noch einmal.':sperr?'Der Kartendienst macht gerade Pause. Versuch es in einer Stunde noch einmal.':halten?`Angehalten bei ${Math.floor(f/n*100)} %. Tipp noch einmal, dann geht es weiter.`:`${weg} von ${n} Teilen fehlen. Tipp noch einmal, dann lädt der Rest.`,'Karten weiter laden') } }
 
-// Paket 5 und 6 fehlen nur neue Vorschaubilder und die Kacheln am Julier, zusammen gut hundert Teile. Fehlt mehr, hat das Handy aufgeräumt, dann fragt der Knopf
+// Paket 5 und 6 fehlen nur neue Vorschaubilder und die Kacheln am Julier, zusammen rund 160 Teile. Fehlt mehr, hat das Handy aufgeräumt, dann fragt der Knopf
 async function nachladen(){ if(!LS.get('karten',0)||![5,6].includes(LS.get('kartenV',1))||!navigator.onLine||laedt||!('caches' in window)) return; const da=new Set((await (await caches.open(KSP)).keys()).map(r=>r.url)); if(kacheln().filter(u=>!da.has(new URL(u,location.href).href)).length<=200) await speichern(); }
 
 /* ---------- Detailblatt ---------- */
