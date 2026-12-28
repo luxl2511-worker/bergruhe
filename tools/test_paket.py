@@ -13,7 +13,7 @@ async def main():
         lad = lambda: g.locator('[data-speichern]').first.click()
         await lad(); await g.wait_for_timeout(9000); print('     ', await g.locator('.ladmsg').first.text_content()); await lad(); await g.wait_for_function("!laedt", timeout=40000); t = await g.locator('.ladmsg').first.text_content(); pruef('anhalten', 'Angehalten' in t, t)
         n1 = await g.evaluate("caches.open(KSP).then(c=>c.keys()).then(k=>k.length)"); await g.reload(); await g.wait_for_function('L&&W'); t = await g.inner_text('[data-speichern]'); pruef('nach Neustart fortsetzen', 'weiter laden' in t, t.replace('\n',' | ')); t0 = time.time(); await lad()
-        for i in range(60):
+        for i in range(150): # auf einem vollen Server dauert es länger als 8 Minuten
             await g.wait_for_timeout(8000)
             if not await g.evaluate('laedt'): break
             if i % 6 == 0: print('     ', round(time.time()-t0), 's', await g.locator('.ladmsg').first.text_content(), flush=True)
