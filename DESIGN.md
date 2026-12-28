@@ -28,7 +28,7 @@ Gilt seit 26.12.2026. Wer weiterarbeitet, hält sich daran und entscheidet nicht
 - Farben stehen als Variablen oben in src/app.css, hell und dunkel.
 
 ## Desktop
-Gilt ab 1024 px Breite, im CSS eine einzige Abfrage am Ende von src/app.css, im Code `gross1()` und in der 3D-Karte `breit()`. Darunter ändert sich nichts, auch nicht am Handy im Querformat.
+Gilt ab 1024 px Breite, im CSS eine einzige Abfrage am Ende von src/app.css, im Code `gross1()` und in der 3D-Karte `desktop()`. Darunter ändert sich nichts, auch nicht am Handy im Querformat.
 1. Navigation als Leiste links, 208 breit. Inhalt höchstens 1480 breit, Rand 40, Fliesstext höchstens 68 Zeichen.
 2. Heute und Ruhe: das Bergbild steht links über die ganze Höhe, darauf Tag und Uhrzeit. Rechts läuft der Inhalt. Das Bild nie über die ganze Breite, sonst ist der Gipfel abgeschnitten.
 3. Touren und Essen: Listen in zwei Spalten. Live: Wetter und Lawinen links, Bus, Kameras und Vergleich rechts.

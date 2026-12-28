@@ -43,15 +43,15 @@ async def flach(g, J, warte):
     await J("wegblatt('libi')"); await g.mouse.click(230, 400); await warte(350); pruef('Klick daneben schliesst das Blatt', not await J("$('#blatt').open"))
 async def karte(g, J, warte):
     # 3D-Karte
-    await J("berg('tour:libi')"); await g.wait_for_function("window.bergKarte&&bergKarte.loaded()&&document.querySelector('.leiste article')", timeout=60000); await warte(1500)
-    for w, h in ((1280,800),(1440,900),(1920,1080)):
+    await J("berg('tour:libi')"); await g.wait_for_function("window.bergKarte?.isStyleLoaded()&&bergKarte.areTilesLoaded()&&document.querySelector('.leiste article')", timeout=60000); await warte(1500)
+    for w, h in ((1920,1080),(1440,900),(1280,800)):
         await g.set_viewport_size({'width':w,'height':h}); await warte(900)
         x = await J("(()=>{const q=s=>document.querySelector('#berg '+s).getBoundingClientRect(),o=q('.oben'),u=q('.unten'),e=q('.ebenen'),l=document.querySelector('#berg .leiste'),A=[...l.children].map(a=>a.getBoundingClientRect());return {oben:o.bottom<=u.top+1,neben:e.left>=u.right-1&&e.right<=innerWidth,hoch:u.bottom<=innerHeight+1,quer:l.scrollWidth-l.clientWidth,ueber:A.some((a,i)=>i&&a.top<A[i-1].bottom-1),n:A.length,frei:innerWidth-u.right}})()")
         pruef(f'{w} Karte: Spalte links, Knöpfe rechts, nichts überlappt', x['oben'] and x['neben'] and x['hoch'] and x['quer'] <= 0 and not x['ueber'] and x['n'] > 1 and x['frei'] > 700, x); await g.screenshot(path=f'{OUT}/desk_karte_{w}.png', timeout=60000)
     LAGE = "(()=>{const c=bergKarte.getCenter();return [bergKarte.getZoom(),c.lng,c.lat]})()"
     x = await J("(()=>{const W=TOUR.libi.w.map(p=>bergKarte.project([p[1],p[0]]));return [Math.min(...W.map(p=>p.x)),Math.max(...W.map(p=>p.x)),innerWidth]})()"); pruef('Spur liegt im freien Teil rechts der Spalte', x[0] > 408 and x[1] < x[2], x)
-    a = await J(LAGE); await g.mouse.move(1300, 600); await g.mouse.wheel(0, -400); await warte(1500); n = await J(LAGE); pruef('Mausrad zoomt', n[0] > a[0]+.2, [a, n])
-    await g.mouse.down(); await g.mouse.move(1100, 500, steps=6); await g.mouse.up(); await warte(1200); m = await J(LAGE); pruef('Ziehen verschiebt', abs(m[1]-n[1])+abs(m[2]-n[2]) > .001, [n, m])
+    a = await J(LAGE); await g.mouse.move(1000, 600); await g.mouse.wheel(0, -400); await warte(1500); n = await J(LAGE); pruef('Mausrad zoomt', n[0] > a[0]+.2, [a, n])
+    await g.mouse.down(); await g.mouse.move(850, 520, steps=4); await g.mouse.up(); await warte(1200); m = await J(LAGE); pruef('Ziehen verschiebt', abs(m[1]-n[1])+abs(m[2]-n[2]) > .001, [n, m])
     await J("document.querySelector('#berg .leiste>article:nth-child(2)').focus()"); await g.keyboard.press('Enter'); await warte(1500); k = await J(LAGE); x = await J("document.querySelector('#berg .leiste>article:nth-child(2)').classList.contains('an')"); pruef('Enter auf einer Karte wählt den Halt und fliegt hin', x and k != m, [x, m, k])
     await g.click('.maplibregl-ctrl-zoom-in'); await warte(900); pruef('Plus zoomt', (await J(LAGE))[0] > k[0]+.3)
     await g.focus('.maplibregl-canvas'); r = await J(LAGE); await g.keyboard.press('ArrowRight'); await warte(900); pruef('Pfeiltaste verschiebt die Karte', (await J(LAGE))[1] != r[1])
