@@ -156,3 +156,49 @@ blockquote{margin:8px 0;padding:12px 16px;background:var(--flaeche);border-radiu
 .schild .anf,.empf .anf,.anf{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 2px;font-size:.9375rem;font-weight:500;color:var(--tinte)}.schild .anf>span,.empf .anf>span,.anf>span{display:inline-flex;align-items:center;gap:6px;margin:0;color:inherit;white-space:nowrap}.weg .band i{flex:0 1 64px;min-width:20px}.anf .ic{width:20px;height:20px;color:var(--leise)}
 .sort{display:flex;gap:8px;align-items:center;margin:8px 0 4px}.sort label{display:flex;flex:1;min-width:0;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:14px;background:var(--flaeche);font-size:.9375rem}.sort label span{color:var(--leise)}.sort select{flex:1;min-width:0;min-height:44px;border:0;background:none;color:var(--tinte);font:inherit;font-weight:500}.sort button{flex:none;min-height:44px;padding:0 14px;border-radius:14px;background:var(--flaeche);font-size:.9375rem;font-weight:500}
 @media(max-height:560px){body:has(#suche:focus) #tabs{display:none}}.such{scroll-margin-top:calc(12px + env(safe-area-inset-top));position:relative;margin:16px 0 0}.such>.ic{position:absolute;left:14px;top:14px;width:20px;height:20px;color:var(--leise);pointer-events:none}.such input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:0;padding:0 48px 0 44px;border:1px solid var(--linie);border-radius:14px;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:1.0625rem}.such input::placeholder{color:var(--leise);opacity:1}.such input::-webkit-search-cancel-button{display:none}.such button{position:absolute;right:0;top:0;width:48px;height:48px;display:grid;place-items:center;color:var(--leise)}.such button[hidden],.sucht .ohnesuche,.rand:not(.sucht) .nursuche{display:none}.fund{margin:12px 0 8px}.obenh{color:var(--akzent)!important;font-weight:600}.stufe{color:var(--leise)}.tour>.stufe{display:block;margin-top:4px}
+
+/* Desktop: Regeln stehen in DESIGN.md. Alles in dieser Abfrage, damit das Handy unberührt bleibt */
+.zwei,.zwei>div{display:contents}
+@media(min-width:1024px){
+html{scrollbar-gutter:stable;scroll-padding-top:24px}html:has(#blatt[open]){background:color-mix(in srgb,var(--grund) 50%,rgb(8 18 28))}html:has(:is(#berg,#atem)[open]){scrollbar-gutter:auto}body{min-height:100vh;padding:0 0 0 208px}main{max-width:1480px}
+p,ul.punkte,blockquote,.lst,.lpz,.lwt,.ablauf li>div,.zeile small{max-width:68ch}
+/* Leiste links */
+#tabs{inset:0 auto 0 0;width:208px;flex-direction:column;justify-content:flex-start;gap:4px;padding:32px 12px;border-top:0;border-right:1px solid var(--linie)}
+#tabs button{flex:none;display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 14px;border-radius:14px;font-size:1.0625rem;text-align:left}#tabs svg{margin:0}#tabs [aria-current]{background:var(--grund)}
+/* Heute und Ruhe: links steht das Bild mit Tag und Uhrzeit, rechts läuft der Inhalt */
+main:has(>.buehne){display:grid;grid-template-columns:minmax(420px,2fr) minmax(0,3fr);grid-template-rows:auto auto 1fr;align-items:start}
+main>.buehne,main>.buehne.ruhig{grid-area:1/1/-1/2;position:sticky;top:0;height:100vh;min-height:0}
+main>.buehne~.wann{grid-area:1/1/-1/2;align-self:end;position:sticky;bottom:20px;margin:0 20px 20px;z-index:1}
+main>.buehne~:is(.rand,.tage){grid-column:2;min-width:0}main:has(>.buehne)>.rand{padding:0 40px}main:has(>.buehne)>.rand:last-child{padding-bottom:48px}main:has(>.buehne)>.tage{position:static;padding:8px 40px}
+.wort{left:32px;right:32px}main:has(>.buehne)>.rand>:first-child{margin-top:32px}
+/* Seiten mit Titel */
+.seite{padding:40px 40px 12px}.seite p{max-width:60ch}.rand{padding:0 40px 48px}main>.tage{padding:8px 28px;grid-template-columns:repeat(7,minmax(0,88px))}.rundk{right:40px;top:36px}
+.filter{flex-wrap:wrap;overflow:visible;margin:20px 0 8px;padding:0}
+.ohnesuche{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;align-items:start;margin-top:16px}.ohnesuche>*{margin:0}.ohnesuche>.poster{grid-area:1/2/span 2/3}.ohnesuche>.poster:first-child~.liste{grid-column:1}
+.such,.sort{max-width:560px}
+main:not(:has(>.buehne)) :is(.touren,.haeuser,.liste):has(>:nth-child(2)){display:grid;grid-template-columns:1fr 1fr}.ohnesuche .liste.liste.liste{display:block}
+main:not(:has(>.buehne)) :is(.weg,.ess,.zeile):nth-child(2){box-shadow:none}.ohnesuche .zeile+.zeile.zeile.zeile{box-shadow:inset 0 1px var(--linie)}
+.touren>:is(.alle,p){grid-column:1/-1}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:start}.zwei>div{display:block;min-width:0}.zwei>div>h2:first-child{margin-top:20px}
+main .zwei .liste.liste.liste{display:block}main .zwei .zeile+.zeile.zeile.zeile{box-shadow:inset 0 1px var(--linie)}
+main .reihe{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 0;padding:0;overflow:visible}
+/* Blatt in der Mitte */
+#blatt{max-width:760px;max-height:calc(100vh - 64px);margin:auto;border-radius:28px;transition:transform .24s var(--kurve),opacity .24s}#blatt.unten{transform:translateY(16px);opacity:0}.griff{display:none}
+#blatt .in{padding:36px 40px 40px}#blatt .in>:is(.poster,.esb):first-child{width:calc(100% + 80px);margin:-36px -40px 24px;aspect-ratio:16/9}.karte{margin:16px -40px}
+.prof text{font-size:7.5px}#blatt .reihe{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0}#blatt .reihe figure{flex:0 1 calc(50% - 6px)}
+/* 3D: Karten stehen als Spalte links, die Karte bleibt rechts frei */
+#berg .oben{right:auto;width:408px;padding:16px 16px 8px}#berg .ebenen{top:16px;left:424px;right:16px;flex-wrap:wrap;overflow:visible;padding:0}
+#berg .unten{top:76px;right:auto;width:408px;display:flex;flex-direction:column}#berg .unten>*{flex:none}
+.tun{padding:0 16px 10px}#berg .sonne{margin:0 16px 10px}.wegk{margin:0 16px 10px;max-height:60vh}.wegk .knopf{display:inline-flex}
+#berg .unten>.leiste{flex:1 1 0;min-height:0;flex-direction:column;align-items:stretch;overflow:hidden auto;scroll-snap-type:none;padding:3px 16px 16px;scrollbar-width:thin}.leiste article{flex:none;cursor:pointer}.leiste .tx,.leiste .gross .tx{max-height:none}
+.leiste article{position:relative}.leiste article.an:after{content:"";position:absolute;inset:0;border:3px solid var(--tinte);border-radius:20px;pointer-events:none}
+#berg .maplibregl-ctrl-bottom-right{top:auto;bottom:0}#berg .maplibregl-ctrl-attrib summary{min-height:24px}#berg .maplibregl-ctrl-attrib summary:after{display:none}#berg .maplibregl-ctrl-group button{width:40px;height:40px}
+/* Der Rand der Listen schneidet einen Rahmen aussen ab, darum liegt er innen */
+:is(.liste,.touren,.haeuser,.empf,.poster,.leiste,#tabs,.werte) :focus-visible,.poster:focus-visible,.leiste>:focus-visible,summary:focus-visible{outline-offset:-3px}
+}
+@media(min-width:1024px) and (hover:hover){
+:is(.zeile:not(.fest),.alle,.gz,.weg,.ess,#tabs button):hover,:is(.tage,.filter,.wahl,.sort,.ebenen) button:not([aria-pressed=true]):hover{background-color:color-mix(in srgb,var(--tinte) 7%,var(--flaeche))}
+.knopf,.segment button,.rund,.zuk,.rundk,.poster img{transition:filter .16s,background-color .16s,transform .16s var(--kurve)}:is(.knopf,.rund,.zuk,.rundk,.poster):hover,.leiste article:hover{filter:brightness(.94)}.segment button:not([aria-pressed=true]):hover{background-color:color-mix(in srgb,var(--tinte) 8%,var(--tiefer))}
+.tour .schild:hover b,a:not([class]):hover{color:var(--akzent)}
+}
+@media(min-width:1024px) and (hover:hover) and (prefers-color-scheme:dark){:is(.knopf,.rund,.zuk,.rundk,.poster):hover,.leiste article:hover{filter:brightness(1.12)}}
