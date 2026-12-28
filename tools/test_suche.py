@@ -8,7 +8,7 @@ IDS = "[...document.querySelectorAll('#tourl .touren .weg [data-weg]')].map(e=>e
 # Eingabe, muss dabei sein, darf nicht dabei sein, höchstens so viele
 FAELLE = [('Juferhorn',['juferhorn'],[],1),('juferhorn',['juferhorn'],[],1),('JUFERHORN',['juferhorn'],[],1),('jufer horn',['juferhorn'],[],3),('praezer',['praezer'],[],3),('Präzer',['praezer'],[],3),('prazer',['praezer'],[],3),('hureli',['huereli'],[],4),('Hüreli',['huereli'],[],4),
   ('Juferhron',['juferhorn'],[],3),('Grosshron',['grosshorn'],[],3),('Wisberg',['wissberg'],[],4),('Surgnda',['surgonda'],[],2),('Tscheishhorn',['tscheisch'],[],2),('surpare',['surpare'],[],1),('Rheinwald',['rhein','mittaghorn'],['avers'],30),('Splügen',['rodel','tanatz'],['avers'],30),('spluegen',['rodel'],['avers'],30),
-  ('Heinzenberg',['tguma'],['avers'],12),('Schneeschuhe',['panell','roggi'],['avers','libi'],99),('3000er',['piot','surgonda'],['grosshorn'],9),('Dreitausender',['piot'],['grosshorn'],9),('Gipfel Rheinwald',['mittaghorn'],['wissberg','rhein'],20),('Nufenen',['rhein'],[],20),('  piot ',['piot'],[],1)]
+  ('Heinzenberg',['tguma'],['avers'],12),('Schneeschuhe',['panell','roggi'],['avers','libi'],99),('3000er',['piot','surgonda'],['grosshorn'],9),('Dreitausender',['piot'],['grosshorn'],9),('Gipfel Rheinwald',['mittaghorn'],['wissberg','rhein'],20),('Nufenen',['rhein'],[],20),('  piot ',['piot','piotue'],[],2),('Juferjoch',['piotue'],[],2)]
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox','--disable-dev-shm-usage'])

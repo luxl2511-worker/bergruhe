@@ -90,12 +90,13 @@ const eigen=()=>LS.get('schuhe',false);
 const bahnSteht=(a,d)=>!!BAHN[a.id]&&((LS.get('steht',{})[d]||[]).includes(BAHN[a.id])||(tagw(a.wx,d)?.gust||0)>=60);
 // Satzanfang klein, ausser es ist ein Hauptwort
 const klein1=t=>/^(Sonne|Regen|Ruhe|Schnee|Wind|Sturm|Nebel|Wolken)/.test(t)?t:t[0].toLowerCase()+t.slice(1);
+// bis: höchste Lawinenstufe, bei der die App diese Tour noch vorschlägt
 // Harte Regeln: was hier false ist, schlägt die App nie von selbst vor. Nur offizielle Touren, amtliche Sperren und Wildruhezonen gelten immer
 function planbar(a,d){ if(a.art=='drin') return true; if(!offi(a)||a.id=='eis'||a.id=='schneeschuh'||a.zone) return false; if(a.nurAuto&&!auto()) return false; const s=lstufe(a);
   if(nurFrueh(a.id,d)&&!wach(d)) return false;
   if(PLAN[a.id]&&!plan(a.id,d,null).ok) return false; // die Zeit reicht an diesem Tag nicht
   if(bahnSteht(a,d)) return false;
-  if(s>=4) return false; if(a.frei){ if(lAlt()||!s||steigt(a,d)||!ortOk(a,d)) return false; const w=tagw(a.wx,d); if(a.g=='gipfel'&&(!w||w.cloud>60||w.gust>45||w.snow>=2)) return false; } // Bergtouren ohne Tafeln nur mit Bulletin und bei gutem Wetter
+  if(s>=4||a.bis&&s>a.bis) return false; if(a.frei){ if(lAlt()||!s||steigt(a,d)||!ortOk(a,d)) return false; const w=tagw(a.wx,d); if(a.g=='gipfel'&&(!w||w.cloud>60||w.gust>45||w.snow>=2)) return false; } // Bergtouren ohne Tafeln nur mit Bulletin und bei gutem Wetter
   if(mitSchuh(a)&&!eigen()&&!['mutta','spl','sbe','mark','chw'].includes(a.leih)) return false; return true; }
 
 /* ---------- Vorschlag ---------- */
@@ -176,7 +177,7 @@ const mitAuto=id=>auto()||!!weg(id)?.nurAuto;
 const AB='08:45', wach=d=>!!LS.get('fruehT',{})[d], frueh=d=>wach(d)&&typ(dz(d))=='wk'?1:0, setzFrueh=(d,v)=>LS.set('fruehT',{...LS.get('fruehT',{}),[d]:v});
 // Diese Touren reichen nach dem Frühstück nicht mehr bis vor die Dämmerung, erst mit dem Auto, dann mit dem Bus. tools/test_auto.py rechnet die Autoliste nach
 const FRUEHA=['wissberg','maerc','wenglis','surgonda','chilchalp'];
-const nurFrueh=(id,d)=>mitAuto(id)?FRUEHA.includes(id):(['dreib','pradasch','sanb','rhein','rappa','suretta','guggernuell','darlux','sascel','wissberg','maerc','tscheisch','piot','wannagrat','valserberg','wenglis','safierberg','mittaghorn','praezer','schluechtli','fulhorn'].includes(id)||id=='libi'&&typ(d)=='so');
+const nurFrueh=(id,d)=>mitAuto(id)?FRUEHA.includes(id):(['dreib','pradasch','sanb','rhein','rappa','suretta','guggernuell','darlux','sascel','wissberg','maerc','tscheisch','piot','piotue','wannagrat','valserberg','wenglis','safierberg','mittaghorn','praezer','schluechtli','fulhorn'].includes(id)||id=='libi'&&typ(d)=='so');
 const fruehText=(id,d)=>(z=>!z?'':mitAuto(id)&&nurFrueh(id,d)?`Startet vor dem Frühstück, um ${z}. Danach reicht das Tageslicht nicht`:z<'08:00'?`Startet vor dem Frühstück, um ${z}`:`Startet um ${z}, das Frühstück ab 8 Uhr wird knapp`)(start(id,d));
 // Bus verpasst: der Rest des Tages verschiebt sich. so = späte Variante des Plans, z = frühestens ab
 const versatz=(id,d)=>{ const v=LS.get('versatz',{}); return v.d==d&&v.id==id?v:null };

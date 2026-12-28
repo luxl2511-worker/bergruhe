@@ -1,7 +1,7 @@
 """Offizielle SAC-Routen von swisstopo holen und am Höhenmodell messen, schreibt daten/skitouren.json.
 Aufruf: SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt uv run --no-project --with numpy,tifffile,imagecodecs,pyproj python tools/skitour.py [kürzel ...]
 Hang: swissALTI3D auf 10 m gemittelt. Oben drüber: Hang von 30 bis 50 Grad, von dem die gerade Linie zur Spur steiler als 28 Grad ist, mindestens 60 m höher."""
-import io, json, math, pathlib, sys, urllib.parse, urllib.request, concurrent.futures as cf
+import io, json, math, pathlib, re, sys, urllib.parse, urllib.request, concurrent.futures as cf
 import numpy as np, tifffile
 from pyproj import Transformer
 R = pathlib.Path(__file__).resolve().parent.parent; Z = R/'daten/skitouren.json'; LAG = pathlib.Path('/tmp/alti'); LAG.mkdir(exist_ok=True)
@@ -13,7 +13,9 @@ SAC = {'grosshorn':'5972/skitouren/2450','grimsla':'6029/skitouren/5207','huerel
 # Signalisierte Wege des Bundes: Kürzel -> (Ebene, Nummer). Die Linie bleibt, wie sie ist
 ASTRA = {'feldisrund':('winterwanderwege','373'),'sarnrund':('winterwanderwege','GR-W_705'),'glaserrund':('winterwanderwege','GR-W_707'),'tschappina':('winterwanderwege','372'),'darlux':('schneeschuhwanderwege','527'),'juferalp':('winterwanderwege','GR-W_732'),'dorfwald':('winterwanderwege','GR-W_723'),'sufersee':('winterwanderwege','GR-W_724'),
          'pradasch':('schneeschuhwanderwege','533',(9.52020,46.78301),(9.49735,46.80090))}  # mit Anfang und Ende: nur dieses Stück, hin und zurück
-A = json.load(open(Z)) if Z.exists() else {}; NUR = sys.argv[1:] or [k for k in [*SAC, *ASTRA] if k not in A]
+# Überschreitungen: Kürzel -> (Aufstieg aus SAC, Nummer der Tour bei Outdooractive für den Abstieg ab dem höchsten Punkt). Beide Linien bleiben, wie sie veröffentlicht sind
+UEBER = {'piotue':('piot','24504597')}
+A = json.load(open(Z)) if Z.exists() else {}; NUR = sys.argv[1:] or [k for k in [*SAC, *ASTRA, *UEBER] if k not in A]
 hin = Transformer.from_crs(4326, 2056, always_xy=True)
 def hol(u, n=4):
     for i in range(n):
@@ -94,4 +96,9 @@ if __name__ == '__main__':
         if m['ab'] > m['auf']: P = P[::-1]; m = miss(P)
         A[k] = {'name': v['target_name'], 'von': v['name'], 'hoehe': v['target_altitude'], 'sac': v['difficulty_de'], 'zeit': v['ascent_time_label'], 'auf_sac': v['ascent_altitude'], 'url': v['url_sac_de'], **m, 'zonen': zone(P), 'w': [[round(b, 5), round(a, 5)] for a, b in P]}
         print(k, json.dumps({a: b for a, b in A[k].items() if a not in ('w','url')}, ensure_ascii=False), 'Start', A[k]['w'][0])
+    for k in [k for k in NUR if k in UEBER]:
+        auf, nr = UEBER[k]; u = f'https://www.outdooractive.com/de/download.tour.gpx?i={nr}&project=outdooractive'; X = [(float(b), float(a), float(h)) for a, b, h in re.findall(r'<trkpt lat="([\d.]+)" lon="([\d.]+)">\s*<ele>([\d.]+)', hol(u).decode())]
+        g = max(range(len(X)), key=lambda i: X[i][2]); O = [(b, a) for a, b in A[auf]['w']]; P = O+[p[:2] for p in X[g:]]
+        A[k] = {'name': A[auf]['name'], 'rund': 1, 'auf': auf, 'ab_quelle': f'https://www.outdooractive.com/r/{nr}', **miss(P), 'zonen': zone(P), 'w': [[round(b, 5), round(a, 5)] for a, b in P]}
+        print(k, json.dumps({a: b for a, b in A[k].items() if a != 'w'}, ensure_ascii=False), 'Naht am Gipfel', round(math.dist(hin.transform(*O[-1]), hin.transform(*X[g][:2]))), 'm, Ende zum Start', round(math.dist(hin.transform(*O[0]), hin.transform(*X[-1][:2]))), 'm')
     json.dump(A, open(Z, 'w'), separators=(',', ':'), ensure_ascii=False)

@@ -354,7 +354,7 @@ Drei passen in den Tag und bleiben bei höchstens WS+: Tscheischhorn, Piz Surpar
 
 **Piz Piot, 3052 m, ab Juf** (`piot`): Die App zeigt die Spur des SAC, WS+. Sie geht westlich über einen Rücken bei 2840 m und am Nordwestgipfel vorbei. 6,7 km, 964 Hm je Weg, 3,6 % über 30°, 46 % unter Steilhängen. Steilste Stelle 47° auf 110 m Weg zwischen 2887 und 2920 m, Hang nach Nordwesten. Weiter 42° auf 60 m bei 3017 m. Keine Wildruhezone. Der Piotgletscher liegt rund 100 m neben der Spur. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/1396/skitouren/5835)
 Viamala Tourismus beschreibt einen **anderen Weg** über das Juferjoch (2765 m), WS. Eigene Messung ihrer GPX-Spur (grob, 39 Punkte): 5,9 km, 936 Hm, 7,6 % über 30°, 240 m bis 42° auf 2475 bis 2600 m, 130 m bis 38° hinauf aufs Joch, 41 % unter Steilhängen. «Die Schneeverhältnisse müssen dabei sehr sicher sein.» [Seite](https://www.graubuenden.ch/de/touren/skitour-juf-avers-den-piz-piot-ostgipfel-ws)
-Ungeklärt für die SAC-Spur: Schlüsselstelle, Steigeisen, Wechten. Nach dem Frühstück reicht der Tag nicht, nur mit dem Bus um 7.20 Uhr an Werktagen.
+Ungeklärt für die SAC-Spur war hier: Schlüsselstelle, Steigeisen, Wechten. Was davon jetzt belegt ist, steht in 3f. Nach dem Frühstück reicht der Tag nicht, nur mit dem Bus um 7.20 Uhr an Werktagen.
 
 ### Mit offizieller Winterroute, leichteste Route je Gipfel, nach Entfernung
 
@@ -525,3 +525,60 @@ Spur vom SAC über swisstopo, gemessen am Höhenmodell (`tools/skitour.py`). Kei
 - Warnregion CH-5122 für die ganze Spur, CH-5221 beginnt 765 m daneben.
 - Zeit: eigene Rechnung. Aus Länge, Auf- und Abstieg der sieben Trails der Gegend: 150 Minuten hinauf, 103 zurück. Eine amtliche Zeit für dieses Stück gibt es nicht.
 - Unterschied zu `dreib`: gleicher Rücken von Osten, keine Wildruhezone, eigene Bahn ohne Pass, letzte Talfahrt 16 Uhr.
+
+## 3f) Plan 25: Alle Wege auf den Piz Piot im Vergleich (28.12.2026)
+
+**Ergebnis:** Am wenigsten steiles Gelände hat der Weg des SAC übers Piotjoch, hin und zurück, mit Umkehr auf dem flachen Rücken bei 2840 m, wenn der Hang danach nicht passt. Hin und zurück gewinnt gegen die Überschreitung: Sie führt durch beide steilen Gelände. Der Vorsprung vor dem Juferjoch ist knapp und liegt in der Messungenauigkeit. Das ist eine Aussage über das Gelände, nicht über den Tag.
+
+### Gemessen, ganze Linie je Weg
+
+Eigene Messung mit `miss()` aus tools/skitour.py auf swissALTI3D, 10 m Raster. Wildruhezonen: auf keiner Linie.
+
+| Linie | über 30° / 35° | unter Steilhängen | Steile Stücke, Höhe, Richtung |
+| :- | :- | :- | :- |
+| **SAC, Piotjoch und Pt. 2925**, WS+, 6,7 km, 964 Hm. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/1396/skitouren/5835) (`piot`) | 3,6 % / 1,8 % | 46 % | 110 m bis 47° auf 2887 bis 2920 m, NW. 60 m bis 42° auf 3017 m am Gipfelgrat, N |
+| **Outdooractive hinauf, Piotjoch und direkt durch die Flanke**, WS, 6,4 km, 979 Hm. [Outdooractive](https://www.outdooractive.com/de/route/wintertouren/viamala/piz-piot-3053-m.ue.m.-/24504597/) | 9,3 % / 5,0 % | 49 % | 150 m bis 41° auf 2906 bis 2984 m, N. Am Grat bis 54° |
+| **Outdooractive hinunter, Juferjoch**, ZS, 5,9 km, 950 Hm | 7,3 % / 1,4 % | 55 % | 80 m bis 38° auf 2694 bis 2749 m, NW. 90 m bis 33° auf 2903 bis 2954 m, NO. 60 m bis 42° auf 2991 bis 2997 m, O |
+| **Viamala Tourismus, Juferjoch, hin und zurück**, WS, 5,9 km, 936 Hm. [Seite](https://www.graubuenden.ch/de/touren/skitour-juf-avers-den-piz-piot-ostgipfel-ws) | 7,6 % / 3,1 % | 41 % | 240 m bis 42° auf 2475 bis 2600 m, NO. 130 m bis 38° auf 2694 bis 2761 m, W. 80 m bis 41° auf 2983 bis 2995 m, O |
+| **Überschreitung in der App**: hinauf SAC, hinunter Outdooractive, 12,7 km, 983 Hm (`piotue`) | 5,5 % / 1,7 % | 50 % | Beides zusammen |
+
+### Nur das Stück ab der Gabelung auf 2620 m
+
+Bis dort gehen alle durch dasselbe Tal, und grobe Linien verfälschen die Prozente. Einfacher Weg, Meter über 30° / 35°. Verschoben heisst: dieselbe Linie 20 und 40 m nach links und rechts.
+
+| Linie | Meter | unter Steilhängen | verschoben, über 30° |
+| :- | :- | :- | :- |
+| SAC, Piotjoch | 220 / 120 | 480 m | 580 bis 1120 m |
+| Outdooractive, direkte Flanke | 500 / 300 | 280 m | 710 bis 930 m |
+| Outdooractive, Juferjoch | 330 / 60 | 340 m | 510 bis 690 m |
+| Viamala, Juferjoch | 250 / 120 | 300 m | 390 bis 1010 m |
+
+SAC und Juferjoch sind damit nicht sicher zu unterscheiden. Auf der gezeichneten Linie liegt der SAC vorn, verschoben eher das Juferjoch. Für den SAC sprechen auch der Umkehrpunkt und die feinere Linie. Gelaufene Meter über 30°, wie in der App: SAC 480 (2 × 240), Überschreitung 670 (240 und 430), Viamala 900 (2 × 450), direkte Flanke 1200 (2 × 600).
+
+**Umkehrpunkt:** Rücken auf 2842 bis 2849 m, rund 100 m Weg nach dem Piotjoch (2821 m). Bis zu seinem Anfang 40 m über 30°, höchstens 32°. Der steile Hang beginnt auf 2887 m.
+
+**Zeit mit Schneeschuhen**, eigene Regel von oben, ohne Pausen: SAC hin und zurück 6 h bis 6 h 15, Überschreitung 6 h, Juferjoch hin und zurück 5 h 45. Die Quellen nennen 3½ h Aufstieg mit Ski.
+
+### Was die Quellen über die schwierigen Stellen sagen
+
+- Hang nach dem Piotjoch: Schlüsselstelle, im Dezember 2015 vereist. [gr3000](https://gr3000.ch/piz-piot/) Bei hartem Schnee Steigeisen und Pickel. [SummitPost](https://www.summitpost.org/normal-ski-route-from-juf/433030) Auf der Nordseite des Westgrats Gefahr von Schneebrettern. [Gulliver](https://www.gulliver.it/itinerari/piot-piz-da-juf/)
+- Mit Schneeschuhen: im Juni 2013 Umkehr auf 2859 m, viel Schnee, Nassschneerutsche, «die Flanke nahe P. 2959m war zu heikel». [Gipfelbuch](https://www.gipfelbuch.ch/gipfelbuch/detail/id/60795/Skitour_Snowboardtour/Piz_Piot) 2015 waren zwei mit Schneeschuhen und Snowboard oben. [gr3000](https://gr3000.ch/piz-piot/)
+- Zwei Varianten ab dem Piotjoch: die leichtere über Pt. 2926 oder direkt durch die Flanke. Der Grat vom West- zum Hauptgipfel ist leicht, aber verwechtet. [Gipfelbuch, April 2017](https://www.gipfelbuch.ch/gipfelbuch/detail/id/87096/Skitour_Snowboardtour/Piz_Piot), auch [SummitPost](https://www.summitpost.org/normal-ski-route-from-juf/433030)
+- Juferjoch: «Die Schneeverhältnisse müssen dabei sehr sicher sein.» [Viamala](https://www.graubuenden.ch/de/touren/skitour-juf-avers-den-piz-piot-ostgipfel-ws) Die 100 Hm zum Joch im April 2016 windgepresst, oben wenig Schnee und Steine. [Gipfelbuch](https://www.gipfelbuch.ch/verhaeltnisse/80209)
+- Die Überschreitung ist beschrieben: hinauf Piotjoch, hinunter Nordostgrat und Juferjoch ([Gipfelbuch](https://www.gipfelbuch.ch/gipfelbuch/detail/id/60795/Skitour_Snowboardtour/Piz_Piot), Outdooractive). Umgekehrt im Januar 2022 begangen, mit Harscheisen ab 2600 m zum Juferjoch. [Gulliver](https://www.gulliver.it/itinerari/piot-piz-da-juf/2022/01/29/267639/)
+- Outdooractive nennt oben «Leicht», in der Beschreibung aber WS hinauf und ZS hinunter. Die App zeigt ZS.
+- Gletscher: Alle Linien bleiben rund 100 m neben dem Piotgletscher (Rand aus OpenStreetMap).
+- Ungeklärt: der Text des SAC (nur für Mitglieder) und wie Hang und Wechten diesen Winter aussehen.
+
+### Beschrieben, aber nicht im Vergleich
+
+| Weg | Grund |
+| :- | :- |
+| Abfahrt durchs Hüttabachtobel nach Juppa, ZS+, 1070 Hm, NW. [SAC](https://www.sac-cas.ch/de/huetten-und-touren/sac-tourenportal/piz-piot-1396/skitouren/) | Nur Abfahrt, schwerer, keine Linie bei swisstopo, darum nicht gemessen |
+| Nordostflanke und Nordcouloir direkt ab dem Gipfel (Gipfelbuch 2017) | Nur Abfahrt, steil, keine Linie |
+| Mit dem Piz Turba. [Gulliver](https://www.gulliver.it/itinerari/piz-turba-e-piz-piot-traversata-da-juf/) | Sommertour. Die Skiroute auf den Piz Turba ab Juf ist ZS- und hat 650 m über 30° |
+
+### Lawinengeländekarten und eigene Rechnung
+
+- CAT und ATH vom SLF lassen sich ohne Anmeldung ansehen, verlinkt bei [White Risk](https://whiterisk.ch/info/de/help/kartenmaterial/lawinengelaendekarten/). Die Nutzungsbedingungen verbieten ohne Bewilligung die automatisierte Bewertung von Routen und den Einbau in andere Apps. Darum stehen hier keine Zahlen daraus, und die App verlinkt nur. swisstopo bietet Hangneigungsklassen, die stecken schon in der 3D-Karte.
+- Hinweis, nicht begangen und nicht in der App: Eine Suche im Höhenmodell fand Linien mit rund 2 bis 3,5 % über 30° und 20 bis 25 % unter Steilhängen. Ganz ohne Steilgelände fand sie keine. Die Rechnung stammt aus der Vorarbeit und ist hier nicht wiederholt.
