@@ -30,10 +30,11 @@ async def main():
             if netz: await g.wait_for_function('L&&W')
             if schuhe: await g.evaluate("LS.set('schuhe',true)")
             v = await g.evaluate("""(()=>{const V=verteile(),A=alternativen();return TAGE.slice(1,6).map(d=>{S.tag=d;S.tab='heute';mal();const n=$('#app').querySelectorAll('[data-alt]').length;const t=weg(V[d]),a=weg(A[d]?.id);
-              S.tab='raus';S.filter='alle';mal();const L=[...document.querySelectorAll('[data-rang] .schild')].map(x=>x.dataset.weg);
-              return {d,t:t.id,a:a?.id,g:A[d]?.g,n,plan:!!a&&planbar(a,d)&&offi(a),geht:!!a&&geht(a,d),bahn:!!a&&BAHN[a.id]&&BAHN[a.id]==BAHN[t.id],grund:!!a&&!!anders(t,a,d),frueh:!!a&&(start(a.id,d)||'09')>='08:45',rang:L.length,erst:L.every((x,i)=>i<1||!planbar(weg(x),d)||planbar(weg(L[i-1]),d))}})})()""")
+              S.tab='raus';S.filter='alle';mal();const heute=obenIds(d),L=[...document.querySelectorAll('[data-rang] .schild')].map(x=>x.dataset.weg);
+              S.ganz=1;mal();const G=[...document.querySelectorAll('[data-rang] .schild')].map(x=>x.dataset.weg);S.ganz=0;return {teilt:heute.length==2&&heute[0]==t.id&&heute[1]==a?.id&&G.length==WEGE.length-2&&!G.some(i=>heute.includes(i)),d,t:t.id,a:a?.id,g:A[d]?.g,n,plan:!!a&&planbar(a,d)&&offi(a),geht:!!a&&geht(a,d),bahn:!!a&&BAHN[a.id]&&BAHN[a.id]==BAHN[t.id],grund:!!a&&!!anders(t,a,d),frueh:!!a&&(start(a.id,d)||'09')>='08:45',rang:L.length,erst:L.every((x,i)=>i<1||!planbar(weg(x),d)||planbar(weg(L[i-1]),d))}})})()""")
             print(name, [(x['d'][5:], x['t'], x['a'], x['g']) for x in v]); alle = {x['t'] for x in v}
             pruef(f'{name}: jeden Tag genau eine Alternative', all(x['n'] == 1 and x['a'] and x['a'] != x['t'] for x in v), v)
+            pruef(f'{name}: Touren zeigt nur die anderen', all(x['teilt'] for x in v), v)
             pruef(f'{name}: erlaubt, machbar, nach dem Frühstück', all(x['plan'] and x['geht'] and x['frueh'] for x in v), v)
             pruef(f'{name}: andere Bahn und echter Grund', all(not x['bahn'] and x['grund'] for x in v), v)
             pruef(f'{name}: höchstens eine Wiederholung', sum(x['a'] in alle for x in v) <= (1 if stufe < 4 and art != 'sturm' else 5), v)

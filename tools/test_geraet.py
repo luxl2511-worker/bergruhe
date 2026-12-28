@@ -20,7 +20,7 @@ async def main():
                 await c.close(); continue
             f = await pg.evaluate(PRUEF); print(w, 'Fehler in den Daten:', f); bad += len(f)
             for k, bed in (('schnee',"a.ger.includes('schuhe')"),('ohne',"!a.ger.includes('schuhe')&&a.art!='drin'")):
-                await pg.click(f'[data-fi={k}]'); ist = await pg.eval_on_selector_all('article.weg .schild','x=>x.map(e=>e.dataset.weg).sort()'); soll = await pg.evaluate(f"WEGE.filter(a=>{bed}).map(a=>a.id).sort()"); print(k, len(ist), 'gleich' if ist==soll else ('FALSCH',ist,soll)); bad += ist!=soll
+                await pg.click(f'[data-fi={k}]'); ist = await pg.eval_on_selector_all('article.weg .schild','x=>x.map(e=>e.dataset.weg).sort()'); soll = await pg.evaluate(f"WEGE.filter(a=>({bed})&&!obenIds(S.tag).includes(a.id)).map(a=>a.id).sort()"); print(k, len(ist), 'gleich' if ist==soll else ('FALSCH',ist,soll)); bad += ist!=soll
                 await pg.evaluate("document.querySelector('[data-fi]').scrollIntoView()"); await pg.wait_for_timeout(700); await pg.screenshot(path=f'{OUT}/ger_{k}_{w}.png')
             await pg.click('[data-fi=morgen]'); print('Marken Sonnenaufgang', await pg.locator('.licht .ger').count())
             await pg.click('[data-geraet]'); n = await pg.locator('#blatt .gz').count(); print('Übersicht', n, 'Touren, quer', await pg.evaluate("[document.documentElement.scrollWidth-innerWidth,$('#blatt').scrollWidth-$('#blatt').clientWidth]"))

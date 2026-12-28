@@ -21,7 +21,7 @@ async def main():
             n = 'mit Netz' if netz else 'ohne Netz'; g = await seite(netz); pruef(n+': Eignung ist die Vorgabe', await g.input_value('#sort') == 'eig' and not await g.locator('[data-dreh]').count())
             await g.evaluate("S.ganz=1;S.tag='2026-12-29';mal()")
             for k in ('auto','bus','zeit','hm','hoch','stufe'):
-                await g.select_option('#sort', k); w = await g.evaluate(WERTE); alle = await g.evaluate("WEGE.length"); await g.click('[data-dreh]'); v = await g.evaluate(WERTE)
+                await g.select_option('#sort', k); w = await g.evaluate(WERTE); alle = await g.evaluate("WEGE.length-obenIds(S.tag).length"); await g.click('[data-dreh]'); v = await g.evaluate(WERTE)
                 pruef(f'{n}: {k} auf und ab, ohne Wert am Ende', len(w) == alle == len(v) and ordnung(w) and ordnung(v, True) and any(x is None for _, x in v) >= (k not in ('auto','bus')), (w[:4], w[-4:], v[:4], v[-4:]))
                 if k in ('auto','bus'): await g.click('[data-dreh]'); w = await g.evaluate(WERTE); pruef(f'{n}: {k} ab Haus sind 0 Minuten', w[0][1] == 0 and {x[0] for x in w if x[1] == 0} >= {'niemet','kehren'}, w[:6])
             await g.evaluate("S.tag='2026-12-27';mal()"); await g.select_option('#sort','bus'); w = await g.evaluate(WERTE); pruef(n+': ohne Bus steht am Ende', ('spundis', None) in [tuple(x) for x in w[-15:]], w[-6:])
