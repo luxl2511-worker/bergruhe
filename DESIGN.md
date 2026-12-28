@@ -27,6 +27,16 @@ Gilt seit 26.12.2026. Wer weiterarbeitet, hält sich daran und entscheidet nicht
 - Eine Kurve: cubic-bezier(.22,1,.36,1). 160 ms Antwort, 420 ms Blatt.
 - Farben stehen als Variablen oben in src/app.css, hell und dunkel.
 
+## Desktop
+Gilt ab 1024 px Breite, im CSS eine einzige Abfrage am Ende von src/app.css, im Code `gross1()` und in der 3D-Karte `breit()`. Darunter ändert sich nichts, auch nicht am Handy im Querformat.
+1. Navigation als Leiste links, 208 breit. Inhalt höchstens 1480 breit, Rand 40, Fliesstext höchstens 68 Zeichen.
+2. Heute und Ruhe: das Bergbild steht links über die ganze Höhe, darauf Tag und Uhrzeit. Rechts läuft der Inhalt. Das Bild nie über die ganze Breite, sonst ist der Gipfel abgeschnitten.
+3. Touren und Essen: Listen in zwei Spalten. Live: Wetter und Lawinen links, Bus, Kameras und Vergleich rechts.
+4. Das Blatt steht als Fenster in der Mitte, 760 breit, ohne Griff. Es schliesst mit Escape, dem Kreuz oder einem Klick daneben.
+5. 3D-Karte: Karten als Spalte links, die Kamera rechnet mit der freien Fläche rechts davon. Ein Klick auf eine Karte wählt, Scrollen wählt nicht. Plus, Minus und Kompass unten rechts.
+6. Nichts scrollt waagrecht, denn mit der Maus kommt man dort nicht hin. Filter brechen um, Kameras stehen im Raster.
+7. Hover tönt die Fläche leicht. Der Fokusrahmen ist immer sichtbar, in Listen liegt er innen, und nach dem Neuzeichnen bleibt er auf demselben Knopf.
+
 ## Quellen
 - Apple, Human Interface Guidelines: Sheets (Griff zeigen, Wischen zum Schliessen, nur ein Blatt), Tab bars (sichtbar lassen, nur Navigation, ein Wort je Reiter), Layout (Wichtiges oben, Details schrittweise), Motion (kurz, abbrechbar, abschaltbar), Typography (keine dünnen Schnitte, wenige Schriften). https://developer.apple.com/design/human-interface-guidelines/
 - Apple Design Awards 2026: Tide Guide gewann mit einer Palette, die dem Himmel folgt, und Daten, die jeder sofort liest. https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/
