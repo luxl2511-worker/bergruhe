@@ -1,13 +1,14 @@
 """Tiere, Fotos, dunkle Stunden: test_natur.py <chromium> <url> <bildordner>"""
-import asyncio, sys
+import asyncio, pathlib, sys
 from playwright.async_api import async_playwright
-CH, URL, OUT = sys.argv[1:4]; fehl = []
+CH, URL, OUT = sys.argv[1:4]; fehl = []; WETTER = (pathlib.Path(__file__).resolve().parent/'proben/wetter.json').read_text()
 def soll(n, ist, ok): print('gut   ' if ok else 'FALSCH', n, '' if ok else repr(ist)[:300]); ok or fehl.append(n)
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox','--disable-dev-shm-usage']); er = []
         for w, dunkel in ((390, 'light'), (320, 'dark')):
             c = await b.new_context(viewport={'width': w, 'height': 844}, locale='de-CH', timezone_id='Europe/Zurich', color_scheme=dunkel, service_workers='block', reduced_motion='reduce'); pg = await c.new_page(); pg.set_default_timeout(15000); pg.on('pageerror', lambda e: er.append(str(e)[:300]))
+            await pg.route('**/api.open-meteo.com/**', lambda r: r.fulfill(body=WETTER, content_type='application/json', headers={'access-control-allow-origin':'*'})) # echtes Wetter reicht nicht zum 27.12. zurück
             await pg.goto(URL + '?date=2026-12-27&time=14:00&flach=1#heute'); await pg.wait_for_function("LS.get('wetter',null)?.o.mat", timeout=40000)
             x = await pg.evaluate("[Object.keys(NATUR).filter(k=>!weg(k)),ARTEN.filter(a=>!FOTO['t_'+a.id]).map(a=>a.id),Object.values(ABENDS).flat().filter(e=>e.tel&&!TEL[e.tel]).map(e=>e.n),DUNKEL.filter(e=>/saxo/i.test(e.t+e.n)).length]"); soll('Verweise stimmen', x, x == [[], [], [], 0])
             t = await pg.inner_text('.abend'); soll('27.12. nennt den Altjahrmarkt mit Bus', t, 'Altjahrmarkt in Splügen' in t and '16:18' in t)

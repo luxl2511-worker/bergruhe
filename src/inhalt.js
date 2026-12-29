@@ -714,6 +714,16 @@ const VERLEIH = [
 ];
 // Ausrüstung je Tour: Feld ger in WEGE. [Marke, Aussehen]
 const GER = { schuhe:['Schneeschuhe nötig','voll'], spikes:['Spikes reichen',''], lvs:['Lawinenset üblich',''], schlitten:['Schlitten',''], eis:['Steigeisen und Pickel','voll'], frag:['Spikes, nach Neuschnee vorher fragen',''], nichts:['Keine Ausrüstung',''] };
+/* Rückweg ab dem Umkehrpunkt in Minuten, nur für Pläne mit dem Auto, deren Schritte keine eigene Dauer haben. Herkunft jeder Zahl: daten/umkehr.md
+   bis = so früh an der Bergstation, 20 bis 30 Minuten vor der letzten Bahn. bus = Bus zurück zum Auto. heim = Umweg vor der Heimfahrt */
+const UMKEHR = {
+ grosshorn:{min:120}, chlin:{min:125}, houggrat:{min:100}, grimsla:{min:105}, huereli:{min:110}, hoejabuel:{min:80}, boedagrat:{min:145}, wengahorn:{min:105}, faller:{min:130}, flue:{min:130},
+ suretta:{min:120}, panell:{min:120}, fluagrind:{min:60}, sanb:{min:140}, suossa:{min:110}, furestin:{min:60}, libi:{min:125}, rappa:{min:120,heim:45}, rappagrat:{min:100},
+ dreib:{min:125,bis:'15:40'}, fulhorn:{min:105,bis:'15:40'}, guggernuell:{min:135,bis:'15:40'}, tguma:{min:70,bis:'15:30'}, grattguma:{min:105,bis:'15:30'}, darlux:{min:70,bis:'15:45'},
+ sporz:{min:70}, spundis:{min:50}, meltger:{min:85}, roggi:{min:85}, tenna:{min:80}, dumagns:{min:75}, glaser:{min:75}, bles:{min:180}, niemet:{min:105}, kirchlein:{min:90}, avers:{min:60,bus:['juf','pue']}
+};
+// Feste Termine am Abend, die die App kennt. Eigene trägt man im Tourblatt ein (br.termin)
+const TERMIN = {'2026-12-31':'19:00'};
 // Woher die Schneeschuhe für eine Tour kommen: Feld leih in WEGE. [Text, Kurzform, Telefon]
 const LEIHE = {
  mark:['Schneeschuhe mietest du vor Ort bei Mark Sport in Bergün. Den Preis sagt dir das Telefon.','vor Ort in Bergün','mark'],

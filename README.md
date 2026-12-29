@@ -23,3 +23,4 @@ Eine Web-App für ruhige Wintertage im Val Ferrera und Avers (Graubünden): Tage
 - Test: `tools/test_berg.py` (3D), `tools/test_touren.py`, `tools/test.py` und `tools/test_offline.py` (Playwright). `tools/test_griff.py` prüft Schieber, Ziehen, Atmen und den Betrieb ohne WebGL.
 
 Daten: Open-Meteo, WSL-Institut SLF, transport.opendata.ch, swisstopo, ASTRA, BAFU, Copernicus DEM und Sentinel-2, Mapterhorn, OpenStreetMap, Wikimedia Commons, Webcams von jufferien.ch und avers.ch. Schrift Mona Sans von GitHub (SIL Open Font License, verkleinerter Zeichensatz).
+- Umkehrzeit mit dem Auto (Tageslicht, letzte Bahn, eigener Termin, Rückwege in `UMKEHR`): Regel und Herkunft in `daten/umkehr.md`, Test `tools/test_umkehr.py`.
