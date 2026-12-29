@@ -18,6 +18,7 @@ def soll(e, termin=''):
     for i, s in enumerate(e['P']):
         if not s or not KEHR.search(s[1]): continue
         rel = s[0][0] == '+'; U = e['U']
+        if e['fuss']: aus.append(KEHR.search(s[1])[1]); continue # ab Haus: das Auto ändert nichts
         if genau and not rel:
             nach = [q for j, q in fest if j > i]; letzt = (nach or [s])[-1]; bis = letzt[3] if len(letzt) > 3 else None; rueck = sum(q[2] for q in nach); unten = sum(int(q[0][1:]) for q in e['P'][i+1:] if q and q[0][0] == '+') or (15 if bis else 0); bus = None
         else: bis, rueck, bus = U.get('bis'), U['min'], e['bus']; unten = U.get('heim', 0) + (15 if bis else 0)
@@ -26,7 +27,7 @@ def soll(e, termin=''):
         aus.append(uhr(k//5*5))
     return aus
 HOL = """([d,au,fr])=>{LS.set('auto',au);LS.set('fruehT',Object.fromEntries(TAGE.map(x=>[x,fr])));S.tag=d;return WEGE.filter(a=>PLAN[a.id]).map(a=>{const p=plan(a.id,d),P=schritte(a.id,d),o=(P.find(s=>s.bus||s.ziel)||{}),k=o.bus?o.bus[1]:o.ziel?o.ziel[0].split('_')[0]:'inn',U=UMKEHR[a.id]||null;
-  return {id:a.id,nur:!!a.nurAuto,ok:p.ok,P:P.map(s=>s.bus||s.ziel?null:s),S:p.S.map(s=>[s.z,s.t]),heim:k=='inn'?0:k=='spu'?75:AUTOZEIT.min[k],U,bus:U?.bus&&BUS[typ(d)].down.map(x=>x.pue&&x.juf).filter(x=>x&&x<='16:15').at(-1),a:achtung(a,d),w:wissen(a,d).join(' '),grund:p.grund||''}})}"""
+  return {id:a.id,nur:!!a.nurAuto,ok:p.ok,P:P.map(s=>s.bus||s.ziel?null:s),fuss:!P.some(s=>s.bus||s.ziel),S:p.S.map(s=>[s.z,s.t]),heim:k=='inn'?0:k=='spu'?75:AUTOZEIT.min[k],U,bus:U?.bus&&BUS[typ(d)].down.map(x=>x.pue&&x.juf).filter(x=>x&&x<='16:15').at(-1),a:achtung(a,d),w:wissen(a,d).join(' '),grund:p.grund||''}})}"""
 def antwort(t):
     async def f(r): await r.fulfill(body=t, content_type='application/json', headers={'access-control-allow-origin':'*'})
     return f
@@ -43,11 +44,11 @@ async def main():
             pruef(f'{d} Grosshorn mit Bus 13:15', kehr(bus['grosshorn']) == ['13:15'], kehr(bus['grosshorn']))
             for fr in (False, True):
                 n = f"{d} Auto{' früh' if fr else ''}"; A = await J(HOL, [d, True, fr]); m = [e for e in A if kehr(e)]
-                x = [e['id'] for e in m if not e['U'] and any(s and KEHR.search(s[1]) and (s[0][0] == '+' or len(s) < 3) for s in e['P'])]; pruef(f'{n}: Rückweg überall bekannt', not x, x)
+                x = [e['id'] for e in m if not e['U'] and not e['fuss'] and any(s and KEHR.search(s[1]) and (s[0][0] == '+' or len(s) < 3) for s in e['P'])]; pruef(f'{n}: Rückweg überall bekannt', not x, x)
                 x = [(e['id'], kehr(e), soll(e, T)) for e in m if kehr(e) != soll(e, T)]; pruef(f'{n}: {len(m)} Touren mit Umkehrzeit nachgerechnet', len(m) > 40 and not x, x)
                 x = [e['id'] for e in A if not e['ok']]; pruef(f'{n}: keine Tour fällt weg', not x, x)
                 x = [(e['id'], kehr(e), z) for e in m for z in KEHR.findall(e['a']+' '+e['w']) + re.findall(r'oder um (\d\d:\d\d)', e['a']) if z not in kehr(e)]; pruef(f'{n}: Ablauf, Hinweis und Gut zu wissen gleich', not x, x)
-                x = [(e['id'], e['grund']) for e in m if e['grund'] not in ('licht','bahn','bus')]; pruef(f'{n}: nur Licht, Bahn oder Bus zum Auto begrenzen', not x, x)
+                x = [(e['id'], e['grund']) for e in m if not e['fuss'] and e['grund'] not in ('licht','bahn','bus')]; pruef(f'{n}: nur Licht, Bahn oder Bus zum Auto begrenzen', not x, x)
                 q = {e['id']: e for e in A}; pruef(f'{n}: Grosshorn 13:45', kehr(q['grosshorn']) == ['13:45'], kehr(q['grosshorn']))
                 if not fr: pruef(f'{n}: Val Madris dreht um 12:45 um', ['12:45', 'Umkehren, auch wenn die Alp noch nicht erreicht ist'] in q['bles']['S'], q['bles']['S'])
         # Fester späterer Punkt zieht die Umkehrzeit vor, für jede Tour, die danach noch reicht
