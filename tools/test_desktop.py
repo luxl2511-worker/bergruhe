@@ -21,12 +21,12 @@ async def flach(g, J, warte):
     for w, h in ((1280,800),(1440,900),(1920,1080)):
         await g.set_viewport_size({'width':w,'height':h})
         for t in ('heute','raus','essen','ruhe','live','suche','piotue','libi','essb'):
-            await J("t=>{$('#blatt').open&&$('#blatt').close();S.q=t=='suche'?'piot':'';S.tab={suche:'raus',piotue:'raus',libi:'raus',essb:'essen'}[t]||t;mal(1);if(TOUR[t])wegblatt(t);if(t=='essb')essblatt('post')}", t); await warte(250)
+            await J("t=>{zuAlles();S.q=t=='suche'?'piot':'';S.tab={suche:'raus',piotue:'raus',libi:'raus',essb:'essen'}[t]||t;mal(1);if(TOUR[t])wegblatt(t);if(t=='essb')essblatt('post')}", t); await warte(250)
             x = await J(SEHEN); pruef(f'{w} {t}: nichts quer, nichts ausserhalb, keine Überlappung, Zeilen lesbar', x['quer'] <= 0 and not x['raus'] and not x['scroll'] and not x['ueber'] and not x['lang'], x)
             if t == 'heute':
                 await warte(600); y = await J("(()=>{const h=$('.buehne'),g=$('.gipfel'),r=h.getBoundingClientRect(),w=$('.wann').getBoundingClientRect(),l=Szene.lageB(h.clientWidth,h.clientHeight),[,v]=g.dataset.g.split(',').map(Number);return {soll:(l.oben+v*l.hb)*r.height,ist:g.getBoundingClientRect().bottom-r.top,hoch:r.height,unten:w.bottom,rand:$('main>.rand').getBoundingClientRect().left-r.right}})()")
                 pruef(f'{w}: Gipfelschild sitzt auf dem Gipfel, Bühne füllt die Höhe, Inhalt daneben', abs(y['soll']-y['ist']) < 3 and abs(y['hoch']-h) < 2 and y['unten'] <= h and y['rand'] >= 0, y)
-        await J("$('#blatt').open&&$('#blatt').close()")
+        await J("zuAlles()")
     await g.set_viewport_size({'width':1280,'height':800}); await J("S.q='';S.tab='heute';mal(1)")
     # Tastatur
     await J("document.activeElement.blur()"); await g.focus('#tabs [data-tab=heute]'); await g.keyboard.press('Tab'); await g.keyboard.press('Enter'); await warte(150)
@@ -46,7 +46,7 @@ async def karte(g, J, warte):
     await J("berg('tour:libi')"); await g.wait_for_function("window.bergKarte?.isStyleLoaded()&&bergKarte.areTilesLoaded()&&document.querySelector('.leiste article')", timeout=60000); await warte(1500)
     for w, h in ((1920,1080),(1440,900),(1280,800)):
         await g.set_viewport_size({'width':w,'height':h}); await g.wait_for_function('([w,h])=>innerWidth==w&&Math.abs(document.querySelector("#berg .unten").getBoundingClientRect().bottom-h)<2&&bergKarte.getContainer().clientWidth==w', arg=[w,h], timeout=20000); await warte(900)
-        x = await J("(()=>{const q=s=>document.querySelector('#berg '+s).getBoundingClientRect(),o=q('.oben'),u=q('.unten'),e=q('.ebenen'),l=document.querySelector('#berg .leiste'),A=[...l.children].map(a=>a.getBoundingClientRect());return {oben:o.bottom<=u.top+1,neben:e.left>=u.right-1&&e.right<=innerWidth,hoch:u.bottom<=innerHeight+1,quer:l.scrollWidth-l.clientWidth,ueber:A.some((a,i)=>i&&a.top<A[i-1].bottom-1),n:A.length,frei:innerWidth-u.right}})()")
+        x = await J("(()=>{const q=s=>document.querySelector('#berg '+s).getBoundingClientRect(),o=q('.oben'),u=q('.unten'),e=q('.werk'),l=document.querySelector('#berg .leiste'),A=[...l.children].map(a=>a.getBoundingClientRect());return {oben:o.bottom<=u.top+1,neben:e.left>=u.right-1&&e.right<=innerWidth,hoch:u.bottom<=innerHeight+1,quer:l.scrollWidth-l.clientWidth,ueber:A.some((a,i)=>i&&a.top<A[i-1].bottom-1),n:A.length,frei:innerWidth-u.right}})()")
         pruef(f'{w} Karte: Spalte links, Knöpfe rechts, nichts überlappt', x['oben'] and x['neben'] and x['hoch'] and x['quer'] <= 0 and not x['ueber'] and x['n'] > 1 and x['frei'] > 700, x); await g.screenshot(path=f'{OUT}/desk_karte_{w}.png', timeout=60000)
     LAGE = "(()=>{const c=bergKarte.getCenter();return [bergKarte.getZoom(),c.lng,c.lat]})()"
     x = await J("(()=>{const W=TOUR.libi.w.map(p=>bergKarte.project([p[1],p[0]]));return [Math.min(...W.map(p=>p.x)),Math.max(...W.map(p=>p.x)),innerWidth]})()"); pruef('Spur liegt im freien Teil rechts der Spalte', x[0] > 408 and x[1] < x[2], x)

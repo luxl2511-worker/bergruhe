@@ -13,7 +13,7 @@ def bulletin():
     return json.dumps(b)
 # Bestes Wetter, Schneeschuhe da, früh los erlaubt: dann entscheidet nur noch die Lawinenstufe
 KLAR = "()=>{for(const o in W.o){const h=W.o[o].h;h.cloud_cover=h.cloud_cover.map(()=>0);h.wind_gusts_10m=h.wind_gusts_10m.map(()=>5);h.snowfall=h.snowfall.map(()=>0);h.sunshine_duration=h.sunshine_duration.map(()=>3600)}LS.set('schuhe',true);LS.set('fruehT',Object.fromEntries(TAGE.map(d=>[d,true])))}"
-STUFE = """([i,s])=>{const a=weg(i);for(const r of regT(a))(L.b[r]??={...L.b['CH-5233']}).st=s;L.reg.av=s; /* die Probe kennt das Bergell (CH-7211) nicht */ vm={};am={};return TAGE.slice(1,6).map(d=>{S.tag=d;return {d,s:lstufe(a),pb:planbar(a,d),oben:[verteile()[d],alternativen()[d]?.id,...(andere(),[...document.querySelectorAll('#blatt [data-weg]')].map(e=>e.dataset.weg))].includes(i)}})}"""
+STUFE = """([i,s])=>{const a=weg(i);for(const r of regT(a))(L.b[r]??={...L.b['CH-5233']}).st=s;L.reg.av=s; /* die Probe kennt das Bergell (CH-7211) nicht */ vm={};am={};return TAGE.slice(1,6).map(d=>{S.tag=d;return {d,s:lstufe(a),pb:planbar(a,d),oben:[verteile()[d],alternativen()[d]?.id,...[...(S.filter='passt',tourListe()).matchAll(/data-weg="(\\w+)"/g)].map(m=>m[1])].includes(i)}})}"""
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CH, args=['--no-sandbox','--disable-dev-shm-usage']); c = await b.new_context(viewport={'width':390,'height':844}, locale='de-CH', timezone_id='Europe/Zurich', service_workers='block'); g = await c.new_page(); er = []; g.on('pageerror', lambda e: er.append(str(e)[:300]))

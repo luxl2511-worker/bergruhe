@@ -60,7 +60,7 @@ Kein einziger 404. Hang hat keine leeren Kacheln. Wild liefert leere Flächen al
 
 ## Pakete
 
-Immer dabei: Karte, Hang und Wild bis Zoom 14, Gelände bis 13. Mehr fragt `karte/berg.js` bei Hang, Wild und Gelände nicht ab.
+Immer dabei: Karte, Hang und Wild bis Zoom 14, Gelände bis 13. Mehr fragt `karte/karte.js` bei Hang, Wild und Gelände nicht ab.
 
 | Paket | Karte in Zoom 15 | Kacheln | MB |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Zum Vergleich: ohne Zoom 15 sind es 57 MB, alle vier Lagen bis Zoom 15 wären 43
 **Empfehlung A.** B spart nur 13 MB und hat dafür Löcher genau dort, wo man sich verlaufen hat.
 
 Beim Einbau beachten:
-- Die Karte hat in `berg.js` `maxzoom:16` bei `tileSize:256`. Nah herangezoomt fragt sie Zoom 16 ab, der im Paket fehlt. Ohne Netz `maxzoom:15` setzen, dann wird Zoom 15 vergrößert.
+- Die Karte hat in `karte.js` `maxzoom:16` bei `tileSize:256`. Nah herangezoomt fragt sie Zoom 16 ab, der im Paket fehlt. Ohne Netz `maxzoom:15` setzen, dann wird Zoom 15 vergrößert.
 - Höchstens 1000 Anfragen pro Minute an geo.admin.ch, bei 429 warten, bei 403 aufhören. Das ganze Paket hat 3507 Anfragen dorthin, also mindestens 4 Minuten Ladezeit. Das ist langsamer, als acht ungebremste Anfragen nebeneinander wären.
 
 ## Darf man das?

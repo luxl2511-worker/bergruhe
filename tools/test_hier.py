@@ -20,7 +20,7 @@ async def main():
         q = await g.evaluate("(()=>{const m=bergKarte,f=m.queryRenderedFeatures([[60,200],[330,500]],{layers:['netz-s','netz-w']});for(const v of f){const l=v.geometry.type=='LineString'?v.geometry.coordinates:v.geometry.coordinates[0];for(const c of l){const p=m.project(c);if(p.x>80&&p.x<310&&p.y>220&&p.y<480)return [p.x+7,p.y+5]}}})()")
         if q: await g.mouse.click(*q); await g.wait_for_timeout(500)
         t = await g.inner_text('.wegk') if q and await g.locator('.wegk').count() else ''; pruef('Antippen zeigt Weg und Zustand', 'Winter' in t, t.replace('\n',' | ')); await g.screenshot(path=f'{OUT}/hier_tipp.png')
-        await g.click('[data-ebene=netz]'); pruef('Wege ausblendbar', await g.evaluate("bergKarte.getLayoutProperty('netz-s','visibility')") == 'none')
+        await g.click('[data-menue]'); await g.click('[data-ebene=netz]'); pruef('Wege ausblendbar', await g.evaluate("bergKarte.getLayoutProperty('netz-s','visibility')") == 'none')
         await c.set_geolocation({'latitude':47.37,'longitude':8.54}); await g.wait_for_timeout(800); t = await g.inner_text('[data-rund]'); pruef('ausserhalb gemeldet', 'ausserhalb' in t, t.replace('\n',' '))
         await g.click('[data-bergzu]'); pruef('keine Skriptfehler', not er, er); await c.close()
         async def ohne():  # ohne Erlaubnis und ohne WebGL

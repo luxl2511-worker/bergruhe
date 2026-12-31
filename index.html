@@ -122,6 +122,9 @@ dialog:focus{outline:0}dialog{border:0;padding:0;color:var(--tinte);background:v
 #blatt::backdrop{background:rgb(8 18 28/.5);transition:opacity .24s}#blatt.unten::backdrop{opacity:0}
 .griff{position:sticky;top:0;z-index:3;height:0}.griff:before{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--leise);opacity:.55}.griff:after{content:"";position:absolute;left:0;right:60px;top:0;height:32px}#blatt.bild .griff:before{background:#fff;opacity:.95;box-shadow:0 0 4px rgb(8 18 28/.5)}
 .zuk{position:sticky;top:14px;z-index:4;float:right;display:grid;place-items:center;width:44px;height:44px;margin:14px 14px -58px 0;border-radius:22px;background:var(--flaeche);box-shadow:0 1px 4px rgb(8 18 28/.18)}
+/* Zurück und Umschalter der Ansicht */
+.zurz{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;width:100%;min-height:68px;padding:14px 72px 4px 14px;background:var(--grund);color:var(--akzent);font-weight:600;line-height:1.2}.zurz~.in{padding-top:8px!important}.zurz~.in>:is(.poster,.esb):first-child{margin-top:0!important}
+.wechsel{max-width:360px;margin:0 60px 16px 0}#blatt.bild .wechsel{margin-right:0}
 #blatt .in{padding:28px 20px calc(32px + env(safe-area-inset-bottom))}#blatt h1{padding-right:52px;font-size:1.875rem}#blatt .in>:is(.poster,.esb):first-child{width:calc(100% + 40px);max-width:none;margin:-28px -20px 20px;border-radius:0;display:block;aspect-ratio:16/11;object-fit:cover}#blatt.bild h1{padding-right:0}
 .fuss{margin:20px 0}.fuss p{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--gut);margin:0}.fuss .knopf{margin:0}
 .laden{padding:16px 0;border-top:1px solid var(--linie)}.laden p{margin:4px 0}
@@ -142,22 +145,27 @@ dialog:focus{outline:0}dialog{border:0;padding:0;color:var(--tinte);background:v
 #berg .bild{position:absolute;inset:0;font:inherit}
 #berg .oben{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 6px;pointer-events:none}
 #berg .oben>*{pointer-events:auto}#berg h2{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.0625rem;line-height:28px;background:var(--blatt);padding:8px 16px;border-radius:14px}
+#berg .links{position:absolute;z-index:1;top:calc(66px + env(safe-area-inset-top));left:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}#berg .links>*{pointer-events:auto}#berg .wechselort{width:210px}#berg .wechselort:empty{display:none}#berg .wechsel{margin:0;background:var(--blatt)}#berg .wechsel [aria-pressed=true]{background:var(--fichte);color:var(--blatt)}
 .rund{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:22px;background:var(--blatt);font-size:1.6rem;line-height:1}
-#berg .ebenen{position:absolute;top:calc(66px + env(safe-area-inset-top));left:0;right:0;display:flex;gap:6px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
-.ebenen button{flex:none;background:var(--blatt);min-height:44px;padding:8px 14px;border-radius:14px;font-size:.9375rem;font-weight:500}.ebenen [aria-pressed=true]{background:var(--fichte);color:var(--blatt)}.ebenen [data-ebene]:first-of-type,.ebenen [data-ebene=hang]{margin-left:8px}
+#berg .werk{position:absolute;z-index:1;top:calc(66px + env(safe-area-inset-top));right:14px;display:grid;gap:8px}#berg .werk [aria-expanded=true]{background:var(--fichte);color:var(--blatt)}#berg .werk [data-hier][aria-pressed=true]{background:#1f6fd0;color:#fff}
+#berg .legende{display:flex;gap:12px;padding:5px 10px;background:var(--blatt);border-radius:10px;font-size:.875rem;font-weight:500;pointer-events:none!important}#berg .legende:empty{display:none}.legende span{display:flex;align-items:center;gap:6px}
+.farbe{flex:none;width:20px;height:14px;border-radius:4px}.farbe.hang{background:linear-gradient(90deg,#f2e50a 25%,#f46f24 25% 50%,#de055b 50% 75%,#c889bb 75%)}.farbe.wild{background:#ea321d}.farbe.netz{height:4px;border-radius:2px;background:linear-gradient(90deg,#0a7a4b 50%,#7a2fb0 50%)}
+#berg .ebenen{position:absolute;z-index:3;top:calc(66px + env(safe-area-inset-top));right:68px;width:min(300px,100vw - 82px);max-height:calc(100dvh - 90px - env(safe-area-inset-top));overflow-y:auto;padding:14px 16px;background:var(--blatt);border-radius:20px;box-shadow:0 8px 30px #0b1d1d40}#berg .ebenen[hidden]{display:none}
+.ebenen h3{margin:0 0 8px;font-size:1rem}.ebenen .segment{margin:0 0 16px}.ebenen .segment button{padding-inline:4px}.schalter{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;text-align:left;font-weight:500}.schalter span{flex:1}
+.hebel{flex:none;width:46px;height:28px;border-radius:14px;background:var(--stein);position:relative;transition:background-color .16s}.hebel:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0b1d1d66;transition:transform .16s}[aria-pressed=true]>.hebel{background:var(--fichte)}[aria-pressed=true]>.hebel:after{transform:translateX(18px)}
 #berg .unten{position:absolute;left:0;right:0;bottom:0;pointer-events:none}#berg .unten>*{pointer-events:auto}
-.tun{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 14px 10px}.tun .knopf{margin:0;background:var(--blatt);min-height:44px;padding:10px 16px}.tun .knopf.voll{background:var(--rose);border-color:var(--rose);color:var(--auf)}.tun [hidden]{display:none}.tun [data-hier][aria-pressed=true]{background:#1f6fd0;border-color:#1f6fd0;color:#fff}
+.tun{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 14px 10px}.tun .knopf{margin:0;background:var(--blatt);min-height:44px;padding:10px 16px}.tun .knopf.voll{background:var(--rose);border-color:var(--rose);color:var(--auf)}.tun [hidden]{display:none}.tun [data-sonne]{box-shadow:inset 0 -4px #f2b632}.tun [data-sonne][aria-pressed=true]{background:var(--fichte);border-color:var(--fichte);color:var(--blatt)}
 .stand{flex:1 0 100%;order:-1;margin:0;align-self:start;color:#fff;font-weight:600;text-shadow:0 0 5px #0b1d1d,0 0 2px #0b1d1d,0 1px 8px #0b1d1d}.stand:empty{display:none}
 .leiste{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none}
 .leiste article{flex:0 0 min(88vw,430px);display:flex;scroll-snap-align:center;background:var(--blatt);border-radius:20px;overflow:hidden}.leiste .tx{flex:1;min-width:0;padding:14px 16px;max-height:31dvh;overflow-y:auto}.leiste p{margin:.15rem 0;line-height:1.34;font-size:.9375rem}.leiste h3{font-size:1.125rem}.leiste .knopf{min-height:44px;padding:10px 14px;margin:8px 6px 0 0;font-size:.9375rem}
 .leiste figure{flex:0 0 36%;margin:0;position:relative;cursor:zoom-in;background:var(--stein)}.leiste img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}.leiste figcaption{display:none}.leiste .hinweis{margin:6px 0;padding:6px 10px;font-size:.92rem;line-height:1.3}
 .leiste .gross{flex-direction:column}.leiste .gross figure{flex:none;cursor:zoom-out}.leiste .gross img{position:static;height:auto;aspect-ratio:3/2}.leiste .gross figcaption{display:block;font-size:.8rem;line-height:1.3;padding:6px 14px 4px;background:var(--blatt)}.leiste .gross .tx{max-height:20dvh}
 .mk{font:600 14px/1.1 Mona,sans-serif;color:#10202b;white-space:nowrap}
-.mk.ha{background:#fff;padding:8px 10px;border-radius:10px;border-bottom:3px solid #c4165f;min-height:32px}.mk.ha.es{border-color:#1d4a45}.mk.ha.fr{border-color:#7a2fb0}.mk.ha.hm,.mk.ha.an{background:#10202b;color:#fff}.mk.an{z-index:3}
+.mk.ha{background:#fff;padding:8px 10px;border-radius:10px;border-bottom:3px solid #c4165f;min-height:32px}.mk.ha:before{content:"";position:absolute;inset:-6px 0}.mk.ha.es{border-color:#1d4a45}.mk.ha.fr{border-color:#7a2fb0}.mk.ha.hm,.mk.ha.an{background:#10202b;color:#fff}.mk.an{z-index:3}
 .mk.gi{color:#fff;text-align:center;font-size:13px;text-shadow:0 0 3px #0b1d1d,0 0 6px #0b1d1d,0 1px 2px #0b1d1d;pointer-events:none;padding-bottom:4px}.mk.gi small{display:block;font-weight:400;font-size:11.5px}
 .mk.kopf3,.mk.ich{width:22px;height:22px;border-radius:50%;background:#c4165f;border:4px solid #fff;box-shadow:0 1px 6px #0b1d1d99}.mk.ich{background:#1f6fd0}
-#berg .maplibregl-ctrl-bottom-right{bottom:auto;top:calc(114px + env(safe-area-inset-top))}#berg .maplibregl-ctrl-attrib{font-size:.75rem;color:#10202b}
-#berg .sonne{display:flex;align-items:center;gap:12px;margin:0 14px 10px;padding:6px 14px 6px 8px;background:var(--blatt);border-radius:16px}#berg .sonne[hidden]{display:none}#berg .sonne .knopf{margin:0;flex:none;min-height:44px}#berg .sonne input{flex:1;min-width:0;height:44px;accent-color:rgb(var(--sonne))}.ebenen [data-sonne]{box-shadow:inset 0 -4px #f2b632}
+#berg .maplibregl-ctrl-attrib{margin:10px 0 0;padding:0;background:none;font-size:.8125rem;line-height:1.35;color:var(--leise)}#berg .maplibregl-ctrl-attrib a{color:inherit}
+#berg .sonne{display:flex;align-items:center;gap:12px;margin:0 14px 10px;padding:6px 14px 6px 8px;background:var(--blatt);border-radius:16px}#berg .sonne[hidden]{display:none}#berg .sonne .knopf{margin:0;flex:none;min-height:44px}#berg .sonne input{flex:1;min-width:0;height:44px;accent-color:rgb(var(--sonne))}
 
 .law .skl{flex:none;width:30px;margin:0;gap:2px}.law .skl i{height:16px;border-radius:2px}.werte.law tr:first-child th:first-child{text-align:left}
 .zeichen{list-style:none;margin:8px 0;padding:0;font-size:.875rem}.zeichen li{display:flex;align-items:center;gap:10px;min-height:22px}.zeichen i{flex:none;width:30px;border-top:4px solid #0a7a4b}.zeichen .zt{border-color:#7a2fb0}.zeichen .zr{border-top:3px dotted #7a2fb0}.zeichen .zs{border-top:3px dashed #6a4a2c}
@@ -204,17 +212,17 @@ main .reihe{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 0;padding:0
 #blatt .in{padding:36px 40px 40px}#blatt .in>:is(.poster,.esb):first-child{width:calc(100% + 80px);margin:-36px -40px 24px;aspect-ratio:16/9}.karte{margin:16px -40px}
 .prof text{font-size:7.5px}#blatt .reihe{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0}#blatt .reihe figure{flex:0 1 calc(50% - 6px)}
 /* 3D: Karten stehen als Spalte links, die Karte bleibt rechts frei */
-#berg .oben{right:auto;width:408px;padding:16px 16px 8px}#berg .ebenen{top:16px;left:424px;right:16px;flex-wrap:wrap;overflow:visible;padding:0}
-#berg .unten{top:76px;right:auto;width:408px;display:flex;flex-direction:column}#berg .unten>*{flex:none}
+#berg .oben{right:auto;width:408px;padding:16px 16px 8px}#berg .werk{top:16px;right:16px;grid-auto-flow:column}#berg .ebenen{top:68px;right:16px}
+#berg .links{top:76px;left:16px}#berg .wechselort{width:376px}#berg .legende{position:fixed;top:16px;left:424px;min-height:44px;padding:5px 14px;border-radius:14px}#berg .wechselort .wechsel{max-width:none}#berg.mitwechsel .unten{top:138px}#berg .unten{top:76px;right:auto;width:408px;display:flex;flex-direction:column}#berg .unten>*{flex:none}
 .tun{padding:0 16px 10px}#berg .sonne{margin:0 16px 10px}.wegk{margin:0 16px 10px;max-height:60vh}.wegk .knopf{display:inline-flex}
 #berg .unten>.leiste{flex:1 1 0;min-height:0;flex-direction:column;align-items:stretch;overflow:hidden auto;scroll-snap-type:none;padding:3px 16px 16px;scrollbar-width:thin}.leiste article{flex:none;cursor:pointer}.leiste .tx,.leiste .gross .tx{max-height:none}
 .leiste article{position:relative}.leiste article.an:after{content:"";position:absolute;inset:0;border:3px solid var(--tinte);border-radius:20px;pointer-events:none}
-#berg .maplibregl-ctrl-bottom-right{top:auto;bottom:0}#berg .maplibregl-ctrl-attrib summary{min-height:24px}#berg .maplibregl-ctrl-attrib summary:after{display:none}#berg .maplibregl-ctrl-group button{width:40px;height:40px}
+#berg .maplibregl-ctrl-bottom-right{top:auto;bottom:0}#berg .maplibregl-ctrl-group button{width:44px;height:44px}
 /* Der Rand der Listen schneidet einen Rahmen aussen ab, darum liegt er innen */
 :is(.liste,.touren,.haeuser,.empf,.poster,.leiste,#tabs,.werte) :focus-visible,.poster:focus-visible,.leiste>:focus-visible,summary:focus-visible{outline-offset:-3px}
 }
 @media(min-width:1024px) and (hover:hover){
-:is(.zeile:not(.fest),.alle,.gz,.weg,.ess,#tabs button):hover,:is(.tage,.filter,.wahl,.sort,.ebenen) button:not([aria-pressed=true]):hover{background-color:color-mix(in srgb,var(--tinte) 7%,var(--flaeche))}
+:is(.zeile:not(.fest),.alle,.gz,.weg,.ess,#tabs button):hover,:is(.tage,.filter,.wahl,.sort) button:not([aria-pressed=true]):hover{background-color:color-mix(in srgb,var(--tinte) 7%,var(--flaeche))}
 .knopf,.segment button,.rund,.zuk,.rundk,.poster img{transition:filter .16s,background-color .16s,transform .16s var(--kurve)}:is(.knopf,.rund,.zuk,.rundk,.poster):hover,.leiste article:hover{filter:brightness(.94)}.segment button:not([aria-pressed=true]):hover{background-color:color-mix(in srgb,var(--tinte) 8%,var(--tiefer))}
 .tour .schild:hover b,a:not([class]):hover{color:var(--akzent)}
 }
@@ -1360,7 +1368,7 @@ function letzter(s,z,d){ let l=null,x=fahr(s,plus(z,1),d); while(x&&(!l||x[0]>l[
 function ablauf(id,d){
   const {S,ok,grund}=plan(id,d), n=jetzt(), heut=d==n.tag, um=heut?S.reduce((a,x,i)=>x.z&&zuMin(x.z)<=n.min?i:a,-1):-1, m=mitAuto(id), v=!m&&versatz(id,d), ende=S.at(-1), l=!m&&ende?.s&&ende.z?letzter(ende.s,ende.z,d):null;
   return (weg(id)?.nurAuto&&!auto()?'<p class="acht">Diese Tour geht nur mit dem Auto. Die Zeiten hier rechnen damit. Stell unter Live auf Auto um, dann kann die App sie auch vorschlagen.</p>':'')+(ok?'':'<p class="acht">An diesem Tag reicht die Zeit für diese Tour nicht. Wähl einen anderen Tag oder eine kürzere Tour.</p>')+'<ol class="ablauf">'+S.map((x,i)=>{ const nun=i==um&&(i<S.length-1||x.bus&&n.min<zuMin(x.ank)); let q='';
-    if(x.erst&&heut&&!m){ if(zuMin(x.z)<n.min&&n.min<zuMin(x.z)+90){ const p=spaeter(id,d); q=p?`<div class="verp">Bus verpasst? Um ${p.ab} fährt der nächste.<button class="knopf" data-spaeter="${p.z}" data-so="${p.so?1:''}">Tag anpassen</button></div>`:'<div class="verp">Bus verpasst? Für diese Tour reicht der Tag dann nicht mehr.<button class="knopf" data-anders>Andere Tour wählen</button></div>' }
+    if(x.erst&&heut&&!m){ if(zuMin(x.z)<n.min&&n.min<zuMin(x.z)+90){ const p=spaeter(id,d); q=p?`<div class="verp">Bus verpasst? Um ${p.ab} fährt der nächste.<button class="knopf" data-spaeter="${p.z}" data-so="${p.so?1:''}">Tag anpassen</button></div>`:'<div class="verp">Bus verpasst? Für diese Tour reicht der Tag dann nicht mehr.<button class="knopf" data-passt>Andere Tour wählen</button></div>' }
       else if(v&&n.min<=zuMin(x.z)) q='<div class="verp">Die Zeiten sind angepasst. Umkehrzeiten gelten weiter.<button class="knopf" data-spaeter="">Zurück zum ersten Plan</button></div>' }
     return `<li class="${nun?'nun':i<=um?'rum':''}"${nun?' aria-current="step"':''}><time>${x.z}</time><div class="${x.bus?'bus':''}">${x.t}${q}</div></li>` }).join('')+(l?`<li class="res"><time>${l[0]}</time><div><b>Letzter normaler Bus</b>, an ${l[1]}</div></li>`:'')+'</ol>'+(grund?`<p class="klein leise" data-grund="${grund}">${GRUND[grund](d)}</p>`:'')+(!m&&ende?.s&&!l?'<p class="klein leise">Der letzte Bus im Plan ist auch der letzte des Tages. Sei eine halbe Stunde früher dort.</p>':''); }
 
@@ -1398,14 +1406,14 @@ const kann3d=(()=>{let x;return ()=>x??=(()=>{if(Q.has('flach')||!location.proto
 const hat3d=id=>!!(HALTE[id]||weg(id)?.gpx);
 // Ziele ohne Route zeigen ein Foto des Ortes statt nur Gelände
 const vorBild=a=>{ const o=a.art=='drin'&&(HALTE[a.id]||[]).map(k=>ORTE[k]).find(o=>o.f||o.b); return o?(o.f?`karte/fotos/${o.f}.jpg`:esc(o.b)):`karte/vorschau/${a.id}.jpg`; };
-const poster=a=>hat3d(a.id)?`<button class="poster" ${kann3d()?`data-berg="tour:${a.id}"`:`data-weg="${a.id}"`} aria-label="${a.name}${kann3d()?' in 3D ansehen':''}"><img src="${vorBild(a)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='karte/vorschau/${a.id}.jpg'">${kann3d()?'<span>In 3D ansehen</span>':''}</button>`:'';
+const poster=(a,blatt)=>hat3d(a.id)?`<button class="poster" ${kann3d()?`data-berg="tour:${a.id}"`:`data-weg="${a.id}"`} aria-label="${a.name}${kann3d()?' in 3D ansehen':''}"><img src="${vorBild(a)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='karte/vorschau/${a.id}.jpg'">${kann3d()&&!blatt?'<span>In 3D ansehen</span>':''}</button>`:'';
 const route=p=>`https://www.google.com/maps/dir/?api=1&destination=${p[0]},${p[1]}`;
 const esBild=e=>e.bild?`<img class="esb" src="${e.bild}" alt="${e.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:e.f?`<img class="esb" src="karte/fotos/${e.f}.jpg" alt="${esc(FOTO[e.f].t)}" loading="lazy" onerror="this.remove()">`:'';
 const nachweis=()=>`<details><summary>Bilder und Karten: wer sie gemacht hat</summary><p class="klein">Schneebild vom 16.12.2026: enthält veränderte Copernicus-Sentinel-Daten 2026. Gelände: Mapterhorn, swisstopo. Karten: swisstopo, BAFU. Wegenetz: swisstopo, ASTRA. Orte und kleine Wege: © OpenStreetMap-Mitwirkende. Bilder der Gasthäuser kommen direkt von deren Websites. 3D-Karte: MapLibre.</p><ul class="punkte klein">${Object.values(FOTO).map(f=>`<li><a href="${esc(f.q)}" target="_blank" rel="noopener">${esc(f.t)}</a>: ${esc(f.a)}, ${f.lu?`<a href="${esc(f.lu)}" target="_blank" rel="noopener">${esc(f.l)}</a>`:esc(f.l)}, verkleinert</li>`).join('')}</ul></details>`;
-async function berg(was){ if($('#berg').open&&!window.bergKarte) return; try{ (await import('./karte/berg.js')).oeffne(was) }catch(e){ console.warn(e); $('#berg').open&&$('#berg').close(); const id=was.split(':')[1]; if(was.startsWith('tour')&&weg(id)?.gpx){ if(!$('#blatt').open||S.blatt!=id) wegblatt(id); const p=$('#blatt .poster'); if(p){p.outerHTML='<p class="leise">Die 3D-Karte lädt gerade nicht. Hier ist die flache Karte.</p>'+karte(TOUR[weg(id).gpx]?.w||GPX[weg(id).gpx]);lagenAn(weg(id))} } else zeig('<h1>Kein Netz für die 3D-Karte</h1><p>Lade die Karten im WLAN einmal aufs Handy, der Knopf steht unter Touren. Dann gehen sie auch ohne Netz.</p>') } }
+async function berg(was){ if($('#berg').open&&!window.bergKarte) return; const v=bergEintrag(was); auf(v); const stand=oben().stand; try{ const k=await import('./karte/karte.js'); if(!oben()||bergName(oben())!=was) return; nur('berg'); k.oeffne(was,stand) }catch(e){ console.warn(e); schliesse('berg'); const id=v.id; if(v.art=='tour'&&weg(id)?.gpx){ wegblatt(id); const p=$('#blatt .poster'); if(p){p.outerHTML='<p class="leise">Die 3D-Karte lädt gerade nicht. Hier ist die flache Karte.</p>'+karte(TOUR[weg(id).gpx]?.w||GPX[weg(id).gpx]);lagenAn(weg(id))} } else zeig({...v,sicht:undefined},'<h1>Kein Netz für die 3D-Karte</h1><p>Lade die Karten im WLAN einmal aufs Handy, der Knopf steht unter Touren. Dann gehen sie auch ohne Netz.</p>') } }
 /* Kacheln rund um die Spuren in den Speicher legen, den auch sw.js liest */
 const KSP='bergruhe-karten-1';
-function kacheln(){ const u=new Set(['karte/berg.js','karte/netz-1.json','karte/maplibre-gl.mjs','karte/maplibre-gl-worker.mjs','karte/maplibre-gl.css']), xy=(a,o,z)=>{const n=2**z,r=a*Math.PI/180;return [Math.floor((o+180)/360*n),Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)]};
+function kacheln(){ const u=new Set(['karte/karte.js','karte/netz-1.json','karte/maplibre-gl.mjs','karte/maplibre-gl-worker.mjs','karte/maplibre-gl.css']), xy=(a,o,z)=>{const n=2**z,r=a*Math.PI/180;return [Math.floor((o+180)/360*n),Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)]};
   for(let z=10;z<=13;z++){const [a,b]=xy(46.84,9.16,z),[c,d]=xy(46.38,9.66,z);for(let i=a;i<=c;i++)for(let j=b;j<=d;j++)u.add(`karte/schnee/${z}/${i}/${j}.jpg`)}
   for(const z of [10,11]){const [a,b]=xy(46.90,9.05,z),[c,d]=xy(46.15,10,z);for(let i=a;i<=c;i++)for(let j=b;j<=d;j++)u.add(`karte/weit/${z}/${i}/${j}.jpg`)}
   Object.keys(FOTO).forEach(k=>u.add(`karte/fotos/${k}.jpg`)); WEGE.filter(a=>hat3d(a.id)).forEach(a=>u.add(`karte/vorschau/${a.id}.jpg`));
@@ -1444,8 +1452,8 @@ function karte(pts){
 }
 let K2;
 // Ohne 3D: flache Karte rund um den Standort, mit denselben Wegen
-async function flachOrt(){ zeig('<h1>Wo bin ich</h1><p>Suche deinen Standort.</p>'); S.blatt=null; const [n,p]=await Promise.all([fetch('karte/netz-1.json').then(r=>r.json()).catch(()=>null),new Promise(f=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>f([p.coords.latitude,p.coords.longitude]),()=>f(null),{enableHighAccuracy:true,timeout:15000}):f(null))]), o=p||LS.get('ort',null)?.p||ORTE.inn.p, k=karte([[o[0]-.006,o[1]-.009],[o[0]+.006,o[1]+.009]]);
-  if(!$('#blatt').open) return; $('#blatt .in').innerHTML=`<h1>Wo bin ich</h1><p>${p?'Der blaue Punkt bist du.':'Kein Standort. Die Karte zeigt den letzten bekannten Ort oder Innerferrera.'}</p>${k}<p class="klein leise">Grün: Winterwanderweg. Violett: Schneeschuhe, gestrichelt ohne Signalisation. Braun gestrichelt: Sommerweg, Zustand unbekannt.</p>`; $('.karte [data-ort]')?.remove();
+async function flachOrt(){ zeig({art:'flach'},'<h1>Wo bin ich</h1><p>Suche deinen Standort.</p>'); const [n,p]=await Promise.all([fetch('karte/netz-1.json').then(r=>r.json()).catch(()=>null),new Promise(f=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>f([p.coords.latitude,p.coords.longitude]),()=>f(null),{enableHighAccuracy:true,timeout:15000}):f(null))]), o=p||LS.get('ort',null)?.p||ORTE.inn.p, k=karte([[o[0]-.006,o[1]-.009],[o[0]+.006,o[1]+.009]]);
+  if(oben()?.art!='flach') return; $('#blatt .in').innerHTML=`<h1>Wo bin ich</h1><p>${p?'Der blaue Punkt bist du.':'Kein Standort. Die Karte zeigt den letzten bekannten Ort oder Innerferrera.'}</p>${k}<p class="klein leise">Grün: Winterwanderweg. Violett: Schneeschuhe, gestrichelt ohne Signalisation. Braun gestrichelt: Sommerweg, Zustand unbekannt.</p>`; $('.karte [data-ort]')?.remove();
   const s=$('#blatt .karte svg'), xy=(a,b)=>{const q=K2.z0(a,b,K2.z);return [q[0]-K2.ox,q[1]-K2.oy]}; s.querySelectorAll('polyline,circle:not(#ich)').forEach(e=>e.remove()); let t=''; for(const f of n?.features||[]) for(const l of f.geometry.type=='LineString'?[f.geometry.coordinates]:f.geometry.coordinates) if(l.some(q=>Math.abs(q[1]-o[0])<.02&&Math.abs(q[0]-o[1])<.03)) t+=`<polyline points="${l.map(q=>xy(q[1],q[0]).map(v=>v.toFixed(1)).join()).join(' ')}" fill="none" stroke="${{s:'#6a4a2c',w:'#0a7a4b'}[f.properties.a]||'#7a2fb0'}" stroke-width="3"${'sr'.includes(f.properties.a)?' stroke-dasharray="7 4"':''}/>`; s.insertAdjacentHTML('afterbegin',t); if(p){const q=xy(...p);$('#ich').setAttribute('cx',q[0]);$('#ich').setAttribute('cy',q[1])} }
 const EB={hang:'ch.swisstopo.hangneigung-ueber_30',wild:'ch.bafu.wrz-wildruhezonen_portal'};
 function lagen(){ $('#lage').innerHTML=[...document.querySelectorAll('[data-lage][aria-pressed=true]')].map(b=>K2.kach(EB[b.dataset.lage],'png')).join(''); }
@@ -1476,6 +1484,175 @@ function klang(k){
   K.stop=()=>{g.gain.cancelScheduledValues(c.currentTime);g.gain.setTargetAtTime(0,c.currentTime,.4);s.stop(c.currentTime+2);o.stop(c.currentTime+2)};
 }
 function glocke(){try{const c=ctx();[[396,1],[793,.45],[1190,.22],[1660,.1]].forEach(([f,v],i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(v*.22,c.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+6-i);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+6)})}catch{}}
+
+/* ---------- Navigation ----------
+   Ein Tab, darüber höchstens eine sichtbare Ebene: Blatt, 3D-Karte oder Atemübung. Regeln stehen in DESIGN.md.
+   Ort.st ist der Weg über dem Tab, unten zuerst. Sichtbar ist nur der letzte Eintrag.
+   Eintrag: {art, id, sicht, y}. sicht 'karte' ist die 3D-Karte derselben Sache, y die Scrollposition.
+   Jeder Schritt ist ein Eintrag im Verlauf des Browsers. n zählt dort mit, damit Zurück aus der App und aus dem Browser dasselbe tut. */
+let Ort = {n: 0, tab: S.tab, y: 0, st: []};
+let reiseUhr;
+let reist = false; // history.go() läuft noch
+const erwartet = new Set(); // Dialoge, die wir selbst schliessen
+
+const oben = () => Ort.st.at(-1);
+const tourOffen = () => Ort.st.findLast(v => v.art == 'tour')?.id || null;
+// Aus einer Tour heraus sind Ausrüstung und Tiere zum Nachschlagen da, sonst wählt man dort eine Tour
+function ausTour(art) {
+  const i = Ort.st.findIndex(v => v.art == art);
+  return (i < 0 ? Ort.st : Ort.st.slice(0, i)).some(v => v.art == 'tour');
+}
+// Die Tour, deren Ablauf gerade sichtbar ist
+Object.defineProperty(S, 'blatt', {get: () => oben()?.art == 'tour' && oben().sicht != 'karte' ? oben().id : null});
+
+const gleich = (a, b) => a.art == b.art && (a.art == 'lawine' || (a.id || '') == (b.id || ''));
+function gruppe(v, unter) {
+  if (v.art == 'tour' || v.art == 'gast') return v.art;
+  return ['karte', 'flach', 'geraet', 'tiere', 'dunkel'].includes(v.art) && !unter.some(x => x.art == 'tour') ? 'auswahl' : 'lexikon';
+}
+
+// Scrollposition oder Kamera merken, bevor sich etwas anderes davor schiebt
+function merkeStelle() {
+  const v = oben();
+  if (!v) Ort.y = scrollY;
+  else if ($('#blatt').open) v.y = $('#blatt').scrollTop;
+  else if (window.bergStand) v.stand = window.bergStand();
+  if (!reist && history.state?.n == Ort.n) schreib('replaceState', Ort);
+}
+// Safari lässt nur 100 Einträge in 30 Sekunden zu. Danach fehlt ein Schritt im Verlauf, die App läuft weiter
+function schreib(wie, z) {
+  try { history[wie](z, '', '#' + z.tab); } catch (e) { console.warn('Verlauf:', e.message); }
+}
+
+/* Ein Blatt, eine Karte oder eine Übung ist jetzt oben. Gibt zurück, ob sie es schon war.
+   Liegt dieselbe Sache weiter unten, geht es dorthin zurück. Von jeder Gruppe gibt es höchstens einen Eintrag, darum endet jeder Weg nach drei Schritten. */
+function auf(v) {
+  const o = oben();
+  if (o && gleich(o, v)) {
+    const selbe = (o.sicht || '') == (v.sicht || '') && (o.id || '') == (v.id || '');
+    if (!selbe) {
+      merkeStelle();
+      if (o.id != v.id || ![o.sicht, v.sicht].includes('karte')) o.y = 0;
+      Object.assign(o, {id: v.id, sicht: v.sicht});
+      abgleich();
+    }
+    return selbe;
+  }
+  merkeStelle();
+  const i = Ort.st.findIndex((x, k) => gleich(x, v) || gruppe(x, Ort.st.slice(0, k)) == gruppe(v, Ort.st));
+  const unter = i < 0 ? Ort.st : Ort.st.slice(0, i);
+  const neu = i >= 0 && gleich(Ort.st[i], v) ? {...Ort.st[i], ...v} : v;
+  Ort = {n: Ort.n - Ort.st.length + unter.length + 1, tab: S.tab, y: Ort.y, st: [...unter, neu]};
+  abgleich();
+  return false;
+}
+
+// Der Verlauf des Browsers folgt Ort. history.go() antwortet später, bis dahin wartet alles Weitere
+function abgleich() {
+  if (reist) return;
+  Ort.tab = S.tab;
+  const da = history.state?.st ? history.state.n : Ort.n - Ort.st.length;
+  if (da > Ort.n) {
+    reist = true;
+    history.go(Ort.n - da);
+    // Kommt keine Antwort, geht es trotzdem weiter. Der Wecker gilt nur für diese eine Reise
+    clearTimeout(reiseUhr);
+    reiseUhr = setTimeout(() => { reist = false; schreib('replaceState', Ort); }, 3000);
+    return;
+  }
+  for (let n = da + 1; n <= Ort.n; n++) schreib('pushState', {...Ort, n, st: Ort.st.slice(0, Ort.st.length - (Ort.n - n))});
+  schreib('replaceState', Ort);
+}
+
+function zurueckAuf(anzahl) {
+  if (!anzahl) return;
+  Ort = {...Ort, n: Ort.n - anzahl, st: Ort.st.slice(0, -anzahl)};
+  zeichneOben();
+  abgleich();
+}
+const zurueck = () => zurueckAuf(Math.min(1, Ort.st.length));
+const zuAlles = () => zurueckAuf(Ort.st.length);
+
+// Ein anderer Tab ist ein neuer Schritt. Was offen war, bleibt im Verlauf darunter
+function zuTab(tab) {
+  if (tab == S.tab) return zuAlles();
+  merkeStelle();
+  S.tab = tab;
+  zeitWahl = null;
+  Ort = {n: Ort.n + 1, tab, y: 0, st: []};
+  zeichneOben();
+  abgleich();
+}
+
+function schliesse(id) {
+  const d = $('#' + id);
+  if (!d.open) return;
+  erwartet.add(id);
+  id == 'blatt' && !oben() ? zuBlatt() : d.close();
+}
+const nur = id => ['blatt', 'berg', 'atem'].forEach(x => x != id && schliesse(x));
+
+const OEFFNE = {
+  tour: v => wegblatt(v.id), gast: v => essblatt(v.id), lawine: v => v.sicht == 'wissen' ? lawWissen('') : bulBlatt(v.id),
+  geraet: () => geraet(), tiere: () => tiere(), dunkel: () => dunkel(), pass: () => pass(), cirqa: () => cirqa(), gang: v => gang(v.id), flach: () => flachOrt()
+};
+// Wie das Darunterliegende heisst, steht neben dem Pfeil zurück
+function nameVon(v) {
+  if (v.art == 'tour') return kurzN(weg(v.id));
+  if (v.art == 'gast') return ESSEN.find(e => e.id == v.id).name;
+  if (v.art == 'karte') return {alle: 'Alle Touren', essen: 'Essen im Tal', hier: 'Wo bin ich'}[v.id];
+  return {geraet: 'Ausrüstung', tiere: 'Tiere und Fotos', dunkel: 'Wenn es dunkel ist', flach: 'Wo bin ich'}[v.art] || 'Zurück';
+}
+// Umschalter zwischen zwei Ansichten derselben Sache, steht im Blatt und in der Karte
+function wechsel(teile) {
+  return `<div class="segment wechsel" role="group" aria-label="Ansicht">${teile.map(([attr, name, an]) => `<button ${attr} aria-pressed="${!!an}">${name}</button>`).join('')}</div>`;
+}
+const wechselTour = (id, karte) => kann3d() && hat3d(id) ? wechsel([[`data-weg="${id}"`, 'Ablauf', !karte], [`data-berg="tour:${id}"`, 'Karte', karte]]) : '';
+const wechselGast = (id, karte) => kann3d() ? wechsel([[`data-ess="${id}"`, 'Angaben', !karte], [`data-berg="essen:${id}"`, 'Karte', karte]]) : '';
+const wechselLawine = (id, wissen) => wechsel([[`data-bul="${id}"`, 'Bulletin', !wissen], ['data-lw=""', 'Lawinenwissen', wissen]]);
+
+const bergName = v => v.art == 'karte' ? v.id + (v.id == 'alle' ? '' : ':') : (v.art == 'gast' ? 'essen:' : 'tour:') + v.id;
+function bergEintrag(was) {
+  const [art, id] = was.split(':');
+  return art == 'tour' ? {art, id, sicht: 'karte'} : art == 'essen' && id ? {art: 'gast', id, sicht: 'karte'} : {art: 'karte', id: art};
+}
+function zeichneOben() {
+  const v = oben();
+  if (!v) return nur('');
+  if (v.sicht == 'karte' || v.art == 'karte') return berg(bergName(v));
+  if (!OEFFNE[v.art]) return zurueckAuf(1);
+  OEFFNE[v.art](v);
+  $('#blatt').scrollTop = v.y || 0;
+}
+
+addEventListener('popstate', e => {
+  if (reist) { reist = false; clearTimeout(reiseUhr); return abgleich(); }
+  const alt = Ort;
+  Ort = e.state?.st ? e.state : {n: alt.n + 1, tab: TAB[location.hash.slice(1)] ? location.hash.slice(1) : 'heute', y: 0, st: []};
+  if (!e.state?.st) schreib('replaceState', Ort);
+  if (Ort.tab != S.tab) { S.tab = Ort.tab; zeitWahl = null; mal(); scrollTo(0, Ort.y); }
+  zeichneOben();
+});
+// Escape und die Zurück-Taste von Android gehen einen Schritt zurück. Ein offenes Menü der Karte schliesst zuerst
+document.addEventListener('keydown', e => {
+  if (e.key != 'Escape' || !$('dialog[open]')) return;
+  e.preventDefault();
+  if (!window.bergMenue?.(false)) zurueck();
+});
+for (const id of ['blatt', 'berg', 'atem']) {
+  $('#' + id).addEventListener('cancel', e => { e.preventDefault(); if (!window.bergMenue?.(false)) zurueck(); });
+  $('#' + id).addEventListener('close', () => { if (!erwartet.delete(id) && !$('dialog[open]')) zurueck(); });
+}
+// Nach dem Neuladen steht man wieder dort, wo man war. Eine Übung beginnt nicht von selbst
+function navStart() {
+  history.scrollRestoration = 'manual';
+  const z = history.state;
+  if (z?.st && z.tab == S.tab) {
+    Ort = z;
+    scrollTo(0, z.y);
+    if (oben()?.art == 'atem') zurueck(); else if (oben()) zeichneOben();
+  } else schreib('replaceState', Ort);
+}
 
 /* ---------- Bulletin des SLF je Warnregion, Vergleich mit der Tour, Lawinenwissen ---------- */
 // Warnregionen des SLF je Gebiet der App. Für eine Tour gilt HANG.r, aus der Spur und den amtlichen Grenzen gerechnet. Innerferrera gehört beim SLF zum Rheinwald
@@ -1523,15 +1700,14 @@ function problem(a,d){ if(a.art=='drin'||a.id=='eis'||a.id=='schneeschuh') retur
   if(B.some(bulAlt)) return `<section class="lprob" data-prob><h2>Lawinenproblem nicht aktuell</h2><p>Das letzte geladene Bulletin galt bis ${zeitWort(B[0].bis)}. Was heute gilt, weiss die App erst mit Netz.</p>${voll}</section>`;
   const fuer=tagVon(B[0].bis), kopf=d<=fuer&&d>=n?(d==n?'Lawinenproblem heute':`Lawinenproblem am ${WTL[wtag(d)]}`):`Lawinenproblem bis ${zeitWort(B[0].bis)}`;
   return `<section class="lprob" data-prob><h2>${kopf}</h2>${d>fuer?`<p class="leise">Für ${WTL[wtag(d)]} gibt es noch keine Ausgabe. So ist es bis dahin:</p>`:''}${B.map(b=>`<h3>Warnregion ${esc(b.name)}</h3>${b.p.length?gruppen(b.p).map(G=>probZeile(G,lageText(H,G[0]))).join(''):'<p>Das SLF weist kein ausgeprägtes Lawinenproblem aus. Lawinen sind trotzdem möglich.</p>'}`).join('')}<p class="klein leise">Verglichen mit den Hängen von 30 bis 50 Grad bis 400 m neben und über der Spur, aus dem Höhenmodell. Grosse Lawinen kommen weiter. Das ist eine Auskunft und keine Freigabe.</p>${voll}</section>`; }
-// Ohne offenes Tourblatt gehört das Wissen zu keiner Tour
-const ohneTour=()=>{ if(!$('#blatt').open) S.blatt=null };
 function bulletin(k,h='h3'){ const B=bul(k); if(!B.length) return `<p>${lStand()}</p>`;
   return B.map(b=>{ const alt=bulAlt(b); return `<section class="bul">${h?`<${h}>${esc(b.name)}</${h}>`:''}${alt?`<div class="hinweis gelb"><b>Abgelaufen</b><p>Dieses Bulletin galt bis ${zeitWort(b.bis)}. Lies es nur noch als Rückblick.</p></div>`:h?skala(b.st):''}${h||alt?`<p><b>${alt?'Damals ':''}Stufe ${b.st||'?'}${b.fein} von 5${b.st?', '+LW[b.st]:''}</b></p><p class="leise">Ausgabe ${zeitWort(b.aus)}, ${alt?'galt':'gilt'} bis ${zeitWort(b.bis)}.${!alt&&ms(b.neu)>Date.now()?` Nächste Ausgabe ${zeitWort(b.neu)}.`:''}</p>`:''}
   <h4>${alt?'Damals gemeldete Probleme':b.p.length>1?'Lawinenprobleme':'Lawinenproblem'}</h4>${b.p.length?gruppen(b.p).map(G=>probZeile(G)).join(''):'<p>Kein ausgeprägtes Lawinenproblem. Lawinen sind trotzdem möglich.</p>'}
   ${zitat('Gefahrenbeschrieb',b.txt.join('\n'))}${zitat('Schneedecke',b.sn)}${zitat('Ausblick',b.te)}<p class="klein leise">Text in den Kästen: <a href="https://whiterisk.ch/de/conditions" target="_blank" rel="noopener">WSL-Institut für Schnee- und Lawinenforschung SLF</a>, unverändert.</p></section>`; }).join(''); }
 const probKurz=()=>{const b=bul('av')[0];return b&&!bulAlt(b)&&b.p.length?b.p.map(p=>lpName(p.t)).join(', ')+'. ':''};
-const zurueck=()=>S.blatt?`<button class="knopf" data-weg="${S.blatt}">Zurück zur Tour</button>`:'';
-function bulBlatt(k){ if(k.startsWith('tour:')) k=weg(k.slice(5)); zeig(`<h1>Lawinenbulletin</h1>${zurueck()}${bulletin(k,'h2')}<div class="liste">${reihe('data-lw=""','info','Lawinenwissen','Probleme, Stufen, Alarmzeichen, Notfall')}${rlink('https://whiterisk.ch/de/conditions','Ganzes Bulletin beim SLF')}</div>`); }
+// Bulletin und Wissen sind zwei Ansichten. gebiet: ein Gebiet aus RID oder 'tour:' mit der Tour
+const gebietVon=k=>k.startsWith('tour:')?weg(k.slice(5)):k;
+function bulBlatt(k){ zeig({art:'lawine',id:k},`${wechselLawine(k,false)}<h1>Lawinenbulletin</h1>${bulletin(gebietVon(k),'h2')}<div class="liste">${rlink('https://whiterisk.ch/de/conditions','Ganzes Bulletin beim SLF')}</div>`); }
 
 /* Lawinenwissen: eigene Worte, Quellen und Vergleich in daten/lawinen.md */
 const Q_={slf:['SLF, Typische Lawinenprobleme','https://www.slf.ch/de/lawinenbulletin-und-schneesituation/wissen-zum-lawinenbulletin/typische-lawinenprobleme/'],kat:['Merkblatt Achtung Lawinen','https://wsl.ch/fileadmin/user_upload/SLF/Lawinen/Lawinenkunde_und_Praevention/KAT/20221006_Lawinenfolder_d_web.pdf'],eaws:['EAWS, Lawinenprobleme (Englisch)','https://www.avalanches.org/standards/avalanche-problems/'],stufe:['SLF, Gefahrenstufen','https://www.slf.ch/de/lawinenbulletin-und-schneesituation/wissen-zum-lawinenbulletin/gefahrenstufen/'],stelle:['SLF, Gefahrenstellen','https://www.slf.ch/de/lawinenbulletin-und-schneesituation/wissen-zum-lawinenbulletin/gefahrenstellen/'],sac:['SAC, Sicher auf Schneeschuhtouren','https://www.sac-cas.ch/de/ausbildung-und-sicherheit/sicher-unterwegs/sicher-unterwegs-auf-schneeschuhtouren/'],unfall:['Merkblatt Lawinenunfall 2026 (Englisch)','https://www.slf.ch/fileadmin/user_upload/SLF/Lawinen/Lawinenkunde_und_Praevention/KAT/2026_KAT_Merkblatt_Lawinenunfall_EN.pdf']};
@@ -1544,8 +1720,8 @@ const LWISSEN={
 const LSTUFEN=[['gering','Lawinen lösen sich nur vereinzelt, vor allem an extrem steilen Hängen. Achte dort auch auf Absturz.'],['mässig','Meist günstig. Vorsicht an sehr steilen Hängen in den genannten Expositionen und Höhen, besonders bei Altschnee.'],['erheblich','Kritisch. Du kannst Lawinen leicht auslösen, auch aus der Ferne. Rund 30 % des Winters, aber rund die Hälfte aller Todesopfer. Wer wenig Erfahrung hat, bleibt auf geöffneten Wegen.'],['gross','Sehr kritisch. Grosse Lawinen gehen auch von selbst ab. Bleib in mässig steilem Gelände und weit weg von Auslaufzonen, ohne Erfahrung auf geöffneten Wegen.'],['sehr gross','Ausserordentlich. Lawinen können Strassen und Siedlungen erreichen. Verzichte auf alles abseits geöffneter Wege.']];
 const WEITER=[['SLF, Wissen zum Lawinenbulletin','https://www.slf.ch/de/lawinenbulletin-und-schneesituation/wissen-zum-lawinenbulletin/','Erklärt jedes Wort im Bulletin, die massgebende Quelle.'],['White Risk, Bulletin und AvaBlog','https://whiterisk.ch/de/conditions','Karte zum Bulletin und Berichte des Warndienstes zur Lage dieses Winters. Der Lernteil braucht ein Konto.'],['Merkblatt Achtung Lawinen',Q_.kat[1],'Alles auf einem Faltblatt: Planung, Probleme, Hangneigung messen, Rettung.'],['SAC, Sicher auf Schneeschuhtouren',Q_.sac[1],'Zehn Empfehlungen genau für Schneeschuhe.'],['Europäische Warndienste, EAWS',Q_.eaws[1],'Die Definition der Probleme, die alle Länder teilen. Englisch.'],['bergundsteigen, der Lawinenwinter 2025/26','https://www.bergundsteigen.com/artikel/ein-winter-der-herausforderungen-was-machte-die-lawinensaison-2025-26-so-speziell/','Der Tiroler Warndienst erzählt, wie eine schwache Altschneeschicht über Monate gefährlich blieb.'],['Skitourenguru','https://www.skitourenguru.com/','Schätzt das Lawinenrisiko einzelner Routen, der SAC empfiehlt es für die Planung.'],['BFU, Abseits der Piste','https://www.bfu.ch/de/dossiers/wintersport-abseits-der-piste','Kurz und nüchtern für alle mit wenig Erfahrung.']];
 const quellen=k=>`<p class="klein leise">Quelle: ${k.map(q=>`<a href="${Q_[q][1]}" target="_blank" rel="noopener">${Q_[q][0]}</a>`).join(', ')}</p>`, punkte_=x=>`<ul class="punkte">${x.map(y=>`<li>${y}</li>`).join('')}</ul>`;
-function lawWissen(t){ const B=bul(weg(S.blatt)||'av').filter(b=>!bulAlt(b)), jetztP=new Set(B.flatMap(b=>b.p.map(p=>p.t)));
-  zeig(`<h1>Lawinenwissen</h1>${zurueck()}<p>Kurz gefasst und ohne Netz lesbar. Es ersetzt keinen Kurs. Mit wenig Erfahrung bleibst du auf signalisierten Wegen oder gehst mit Guide.</p>
+function lawWissen(t){ const o=oben(), k=o?.art=='lawine'?o.id:tourOffen()?'tour:'+tourOffen():'av', B=bul(gebietVon(k)).filter(b=>!bulAlt(b)), jetztP=new Set(B.flatMap(b=>b.p.map(p=>p.t)));
+  zeig({art:'lawine',id:k,sicht:'wissen'},`${wechselLawine(k,true)}<h1>Lawinenwissen</h1><p>Kurz gefasst und ohne Netz lesbar. Es ersetzt keinen Kurs. Mit wenig Erfahrung bleibst du auf signalisierten Wegen oder gehst mit Guide.</p>
   <h2>Die fünf Probleme</h2>${Object.entries(LWISSEN).map(([k,[was,erk,tun,q]])=>`<section class="lwt" id="lw-${k}"><h3>${LP[k]}${jetztP.has(k)?`<small>Aktuell in der Warnregion ${esc(B.filter(b=>b.p.some(p=>p.t==k)).map(b=>b.name).join(', '))}</small>`:''}</h3><p>${was}</p><h4>Daran erkennst du es</h4>${punkte_(erk)}<h4>So verhältst du dich</h4>${punkte_(tun)}${quellen(q)}</section>`).join('')}
   <h2 id="lw-alarm">Alarmzeichen</h2><p>Siehst oder hörst du eines davon, kehr um oder weich in flaches Gelände aus.</p>${punkte_(['Frische Lawinen in der Nähe.','Ein dumpfes Wumm beim Gehen.','Risse, die durch den Schnee laufen.'])}<p>Diese Dinge lassen die Gefahr steigen:</p>${punkte_(['Viel Neuschnee mit Wind.','Frischer Triebschnee.','Regen auf trockenen Schnee.','Starke Erwärmung, vor allem nach Neuschnee.'])}<p>Fehlen die Zeichen, ist es noch nicht sicher. Altschnee verrät sich oft nicht.</p>${quellen(['kat','stufe'])}
   <h2 id="lw-stufen">Die fünf Stufen</h2><ol class="lst">${LSTUFEN.map(([n,x],i)=>`<li>${skala(i+1)}<b>${i+1}, ${n}</b><p>${x}</p></li>`).join('')}</ol><p>Die Gefahr steigt von Stufe zu Stufe überproportional. Eine Stufe gilt für eine Region und nie für den einzelnen Hang.</p>${quellen(['stufe'])}
@@ -1580,25 +1756,25 @@ function tagebuch(d){ const g=gaenge(d), w=G?.w?.[d]||{}, da=ivKey()||g.length;
   const km=g.reduce((s,x)=>s+x.km,0),hm=g.reduce((s,x)=>s+(x.hm||0),0),min=g.reduce((s,x)=>s+x.min,0), W=[[min&&dauer(min),'unterwegs'],[km>=.1&&komma(km)+' km','Strecke'],[hm&&tsd(hm)+' m','hinauf'],[w.schritte&&tsd(w.schritte),'Schritte'],[w.schlaf&&dauer(w.schlaf/60),'Schlaf'],[w.puls&&w.puls,'Ruhepuls']].filter(x=>x[0]);
   return `${W.length?`<dl class="mess">${W.map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('')}</dl>`:`<p class="leise">${d>jetzt().tag?'Dieser Tag kommt noch.':gFehler=='key'?'':'Noch nichts angekommen. Der Cirqa überträgt, sobald Garmin Connect ihn in der Nähe findet.'}</p>`}${befund(d)?`<p>${befund(d)}</p>`:''}${g.length?`<div class="liste">${g.map(x=>`<button class="zeile" data-gang="${esc(x.id)}">${I('weg')}<span><b>${esc(SPORT[x.typ]||x.name||'Unterwegs')}</b><small>${[x.t.slice(11,16)&&'ab '+x.t.slice(11,16)+' Uhr',x.km>=.1&&komma(x.km)+' km',x.min&&dauer(x.min),x.puls&&`Puls ${Math.round(x.puls)}`].filter(Boolean).join(', ')}</small></span>${I('rechts')}</button>`).join('')}</div>`:''}
   ${ivKey()?`<button class="zeile klein" data-cirqa><span class="leise">${gFehler=='key'?'intervals.icu nimmt den Schlüssel nicht an':G?`Cirqa verbunden, Stand ${stand(G.stand)}${gFehler?', gerade kein Netz':''}`:gFehler?'Noch keine Verbindung':'Lade deine Daten'}</span>${I('rechts')}</button>`:''}`; }
-function cirqa(msg=''){ const k=ivKey(); zeig(`${k&&gFehler!='key'?'<h1>Garmin Cirqa</h1><p>Das Band zeichnet auf, dein Tagebuch füllt sich von selbst.</p>':'<h1>Cirqa verbinden</h1><p>Einmal einrichten, am besten heute im WLAN. Danach zeichnet das Band auf, und dein Tagebuch füllt sich von selbst.</p>'}
+function cirqa(msg=''){ const k=ivKey(); zeig({art:'cirqa'},`${k&&gFehler!='key'?'<h1>Garmin Cirqa</h1><p>Das Band zeichnet auf, dein Tagebuch füllt sich von selbst.</p>':'<h1>Cirqa verbinden</h1><p>Einmal einrichten, am besten heute im WLAN. Danach zeichnet das Band auf, und dein Tagebuch füllt sich von selbst.</p>'}
   ${k?`<div class="hinweis ${gFehler=='key'?'gelb':'ok'}"><b>${gFehler=='key'?'Der Schlüssel passt nicht mehr':'Verbunden'}</b><p>${gFehler=='key'?'Erzeuge auf intervals.icu einen neuen und trag ihn unten ein.':G?`${Object.values(G.w).filter(x=>x.puls||x.schlaf).length} Nächte und ${G.a.length} Aktivitäten geladen, ${stand(G.stand)}.`:'Die ersten Daten kommen mit dem nächsten Netz.'}</p></div>`:''}
   ${k&&gFehler!='key'?'<details><summary>Einrichtung ansehen</summary>':''}<ol class="folge"><li><b>Wege von selbst erkennen</b><p>Garmin Connect, Garmin Devices, Cirqa, Health & Wellness: Schalte Auto-Detected Activities ein und stimm der Nutzung deines Standorts zu. Ab 15 Minuten Gehen zeichnet das Band dann allein auf.</p></li>
   <li><b>Wandern auf den Knopf legen</b><p>Bei deinem Gerät unter Activity Options, Edit. Ein Druck auf das Band startet die Tour, ein zweiter beendet sie. Es vibriert beide Male.</p></li>
   <li><b>Garmin mit intervals.icu verbinden</b><p>Das ist ein kostenloser Dienst, der Garmin-Daten für eigene Apps öffnet. Anmelden, in den Einstellungen Garmin verbinden, Aktivitäten und Wellness einschalten.</p><a class="knopf" href="https://intervals.icu/settings" target="_blank" rel="noopener">intervals.icu öffnen</a></li>
   <li><b>Schlüssel eintragen</b><p>Auf derselben Seite ganz unten, Developer Settings: API Key erzeugen, kopieren, hier einfügen.</p><label class="eing"><span>API Key</span><input id="ivkey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${k?'Schon eingetragen':''}"></label><button class="knopf voll" data-ivan>${k?'Schlüssel ersetzen':'Verbinden'}</button>${k&&gFehler!='key'?'':'<p id="ivmsg" role="status">'+msg+'</p>'}</li></ol>${k&&gFehler!='key'?`</details><p id="ivmsg" role="status">${msg}</p>`:''}
   <h2>Gut zu wissen</h2><ul class="punkte"><li>Der Cirqa hat kein eigenes GPS. Das Handy muss mit, darf aber die ganze Zeit im Rucksack bleiben. Ohne Handy fehlt nur die Route.</li><li>Netz brauchst du unterwegs nicht. Das Band überträgt später.</li><li>Der Akku hält laut Garmin bis zu 10 Tage. Lade ihn vor der Abfahrt voll.</li><li>Soll jemand zu Hause mitschauen: In Garmin Connect unter Safety & Tracking, LiveTrack, Auto Start einschalten.</li><li>Der Schlüssel bleibt auf diesem Handy und geht nur an intervals.icu.</li></ul>
-  <h2>Ohne Konto</h2><p>Du kannst auch eine GPX-Datei aus Garmin Connect oder einer anderen App ins Tagebuch legen.</p><label class="knopf">GPX-Datei wählen<input type="file" id="gpxein" accept=".gpx,application/gpx+xml" hidden></label>${k?'<button class="knopf" data-ivaus>Verbindung trennen</button>':''}`); S.blatt=null; }
+  <h2>Ohne Konto</h2><p>Du kannst auch eine GPX-Datei aus Garmin Connect oder einer anderen App ins Tagebuch legen.</p><label class="knopf">GPX-Datei wählen<input type="file" id="gpxein" accept=".gpx,application/gpx+xml" hidden></label>${k?'<button class="knopf" data-ivaus>Verbindung trennen</button>':''}`); }
 async function ivAn(){ const k=$('#ivkey').value.trim(), m=$('#ivmsg'); if(!k){m.textContent='Füge zuerst den Schlüssel ein.';return} m.textContent='Prüfe den Schlüssel.'; const alt=ivKey(); LS.set('iv',k); const ok=await garmin(k); if(ok){ cirqa(); mal() } else { if(gFehler=='key'){ LS.set('iv',alt); if(!alt)gFehler=0; m.textContent='intervals.icu kennt diesen Schlüssel nicht. Kopiere ihn noch einmal ganz.' } else m.textContent='Gerade kein Netz. Der Schlüssel ist gespeichert, die App versucht es später noch einmal.' } }
 // Eigene GPX-Datei
 async function gpxEin(f){ try{ const x=new DOMParser().parseFromString(await f.text(),'text/xml'), P=[...x.getElementsByTagName('trkpt')].map(p=>[+p.getAttribute('lat'),+p.getAttribute('lon'),+(p.getElementsByTagName('ele')[0]?.textContent||0),p.getElementsByTagName('time')[0]?.textContent]).filter(p=>isFinite(p[0])&&p[0]); if(P.length<2) throw 0;
     let km=0,hm=0,hr=P[0][2]; P.forEach((p,i)=>{ if(i) km+=Math.hypot((p[0]-P[i-1][0])*111.2,(p[1]-P[i-1][1])*111.2*Math.cos(p[0]*Math.PI/180)); if(p[2]>hr+3){hm+=p[2]-hr;hr=p[2]} else if(p[2]<hr-3) hr=p[2] });
     const ortsz=z=>{const d=new Date(z);return isNaN(d)?null:d.toLocaleString('sv-SE',{timeZone:'Europe/Zurich'}).replace(' ','T')}, t=P[0][3]&&ortsz(P[0][3])||S.tag+'T', id='d'+Date.now(), st=Math.max(1,Math.ceil(P.length/500)), W=P.filter((_,i)=>i%st==0||i==P.length-1);
-    LS.set('eigen',[...eigene(),{id,t,typ:'Datei',km,hm:Math.round(hm),min:P[0][3]&&P.at(-1)[3]?(new Date(P.at(-1)[3])-new Date(P[0][3]))/6e4:0}]); LS.set('spur.'+id,{w:W.map(p=>[p[0],p[1]]),h:P[0][2]?W.map(p=>p[2]):null}); if(TAGE.includes(t.slice(0,10))) S.tag=t.slice(0,10); $('#blatt').close(); S.tab='ruhe'; mal(1); $('#tagebuch')?.scrollIntoView() }
+    LS.set('eigen',[...eigene(),{id,t,typ:'Datei',km,hm:Math.round(hm),min:P[0][3]&&P.at(-1)[3]?(new Date(P.at(-1)[3])-new Date(P[0][3]))/6e4:0}]); LS.set('spur.'+id,{w:W.map(p=>[p[0],p[1]]),h:P[0][2]?W.map(p=>p[2]):null}); if(TAGE.includes(t.slice(0,10))) S.tag=t.slice(0,10); zuTab('ruhe'); mal(1); $('#tagebuch')?.scrollIntoView() }
   catch{ const m=$('#ivmsg'); if(m) m.textContent='In dieser Datei steckt keine Spur. Wähle eine GPX-Datei.' } }
 const linie=(v,W,H,lo=Math.min(...v),hi=Math.max(...v))=>v.map((y,i)=>`${i?'L':'M'}${(i/(v.length-1)*W).toFixed(1)} ${(H-(y-lo)/Math.max(hi-lo,1)*H).toFixed(1)}`).join('');
 async function gang(id){ const x=[...(G?.a||[]),...eigene()].find(y=>y.id==id); if(!x) return; let s=LS.get('spur.'+id,null); const kopf=`<h1>${esc(SPORT[x.typ]||x.name||'Unterwegs')}</h1><p class="leise">${lang(x.t.slice(0,10))}${x.t.slice(11,16)?', ab '+x.t.slice(11,16)+' Uhr':''}</p><dl class="mess">${[[x.km>=.1&&komma(x.km)+' km','Strecke'],[x.min&&dauer(x.min),'unterwegs'],[x.hm&&tsd(x.hm)+' m','hinauf'],[x.puls&&Math.round(x.puls),'Puls im Schnitt']].filter(y=>y[0]).map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('')}</dl>`;
   const rest=()=>`${s?.w?.length>1?karte(s.w):'<p class="leise">Zu dieser Aktivität gibt es keine Route.</p>'}${s?.h?.length>2?`<h2>Höhe</h2><svg class="verlauf" viewBox="0 0 350 90" role="img" aria-label="Höhenverlauf"><path class="fl" d="${linie(s.h,350,80)}L350 90L0 90Z"/><path d="${linie(s.h,350,80)}"/></svg><p class="klein leise">${tsd(Math.min(...s.h))} bis ${tsd(Math.max(...s.h))} m</p>`:''}${s?.p?.length>2?`<h2>Puls</h2><svg class="verlauf puls" viewBox="0 0 350 90" role="img" aria-label="Pulsverlauf"><path d="${linie(s.p,350,80)}"/></svg><p class="klein leise">${Math.min(...s.p)} bis ${Math.max(...s.p)} Schläge pro Minute</p>`:''}`;
-  zeig(kopf+`<div id="gangrest">${s?rest():'<p class="leise">Lade die Route.</p>'}</div>`); S.blatt=null; if(s) return;
+  zeig({art:'gang',id},kopf+`<div id="gangrest">${s?rest():'<p class="leise">Lade die Route.</p>'}</div>`); if(s) return;
   try{ const [m,r]=await Promise.all([ivHol(`activity/${encodeURIComponent(id)}/map`).catch(e=>{if(e.status==404||e.status==422)return{};throw e}),ivHol(`activity/${encodeURIComponent(id)}/streams.json?types=altitude&types=heartrate`).catch(()=>[])]), duenn=(v,n)=>{v=(v||[]).filter(y=>y!=null);const st=Math.max(1,Math.ceil(v.length/n));return v.filter((_,i)=>i%st==0||i==v.length-1)}, f=t=>duenn(r.find?.(y=>y.type==t)?.data,240).map(Math.round);
     s={w:duenn(m.latlngs,500),h:f('altitude'),p:f('heartrate')}; if(s.w.length>1||Date.now()-Date.parse(x.t)>36e5) LS.set('spur.'+id,s); } catch{ const e=$('#gangrest'); if(e) e.innerHTML='<p class="leise">Die Route lädt nur mit Netz. Danach bleibt sie auf dem Handy.</p>'; return } const e=$('#gangrest'); if(e) e.innerHTML=rest(); }
 /* Kalender: das Handy meldet sich vor jedem Bus, ohne dass die App offen ist */
@@ -1680,12 +1856,12 @@ const DUNKEL = [
 
 /* Ansichten dazu */
 const artBild=a=>FOTO['t_'+a.id]?`<img src="karte/fotos/t_${a.id}.jpg" alt="${esc(FOTO['t_'+a.id].t)}" loading="lazy" onerror="this.remove()">`:'';
-function tiere(){ zeig(`<h1>Tiere und Fotos</h1><p>Mit dem Fernglas siehst du mehr, wenn du stehst. Zehn Minuten an einem Ort bringen mehr als eine Stunde Suchen im Gehen.</p>
-  <h2>Gute Orte zum Schauen</h2><div class="liste">${WEGE.filter(a=>NATUR[a.id]&&['bergalga','avers','libi','wald','obergada','tanatz'].includes(a.id)).map(a=>reihe(`data-weg="${a.id}"`,'fern',a.name,NATUR[a.id][0].split('. ')[0].replace(/\.$/,'')+'.')).join('')}</div>
+function tiere(){ zeig({art:'tiere'},`<h1>Tiere und Fotos</h1><p>Mit dem Fernglas siehst du mehr, wenn du stehst. Zehn Minuten an einem Ort bringen mehr als eine Stunde Suchen im Gehen.</p>
+  ${ausTour('tiere')?'':`<h2>Gute Orte zum Schauen</h2><div class="liste">${WEGE.filter(a=>NATUR[a.id]&&['bergalga','avers','libi','wald','obergada','tanatz'].includes(a.id)).map(a=>reihe(`data-weg="${a.id}"`,'fern',a.name,NATUR[a.id][0].split('. ')[0].replace(/\.$/,'')+'.')).join('')}</div>`}
   <h2>Wer im Tal lebt</h2><p class="leise">Die ersten vier nennt die Region für das Bergalga im Winter. Bei den anderen passt der Lebensraum, versprechen kann sie niemand.</p><div class="arten">${ARTEN.map(a=>`<article>${artBild(a)}<div><h3>${a.n}</h3><p>${a.an}</p><p class="leise">${a.wo}</p></div></article>`).join('')}</div><p class="klein leise">Bilder: ${[...new Set(ARTEN.map(a=>FOTO['t_'+a.id]).filter(Boolean).map(f=>`${esc(f.a)} (${esc(f.l)})`))].join(', ')}, über Wikimedia Commons, zugeschnitten.</p>
   <div class="hinweis"><b>Im Winter zählt jeder Meter Abstand</b><ul class="punkte">${REGELN.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <h2>Ideen für Bilder</h2>${MOTIVE.map(m=>`<section class="laden"><h3>${m[0]}</h3><p>${m[1]}</p></section>`).join('')}
-  <h2>Kamera in der Kälte</h2><ul class="punkte">${KAMERA.map(x=>`<li>${x}</li>`).join('')}</ul>`); S.blatt=null; }
+  <h2>Kamera in der Kälte</h2><ul class="punkte">${KAMERA.map(x=>`<li>${x}</li>`).join('')}</ul>`); }
 const naturTeil=id=>NATUR[id]?`<h2>Mit Fernglas und Kamera</h2><dl class="blick"><dt>${I('fern')}<span class="nur">Fernglas</span></dt><dd>${NATUR[id][0]}</dd><dt>${I('kamera')}<span class="nur">Kamera</span></dt><dd>${NATUR[id][1]}</dd></dl><button class="knopf" data-tiere>Tiere und Fotos</button>`:'';
 // Passt zum Wetter des Abends: klar, Schneefall oder drinnen
 function dunkelWahl(d){ const w=tagw('inn',d,18,23),klar=!!w&&w.cloud<50,sn=!!w&&w.snow>=.5,n=Math.max(0,TAGE.indexOf(d)); const p=DUNKEL.filter(x=>(x.w!='klar'||klar)&&(x.w!='schnee'||sn)&&!x.nicht?.includes(d)&&!(x.id=='bad'&&d==jetzt().tag&&!auto()&&!bus('inn','and',uhr(jetzt().min),d))), vorn=p.filter(x=>x.w), rest=p.filter(x=>!x.w); return [...vorn.slice(n%Math.max(1,vorn.length)),...vorn.slice(0,n%Math.max(1,vorn.length)),...rest.slice(n*2%rest.length),...rest.slice(0,n*2%rest.length)]; }
@@ -1693,14 +1869,14 @@ function dunkelWahl(d){ const w=tagw('inn',d,18,23),klar=!!w&&w.cloud<50,sn=!!w&
 const events=d=>(ABENDS[d]||[]).filter(e=>d!=jetzt().tag||jetzt().min<=(auto()?e.a:e.b));
 const fahrt=e=>auto()?e.auto||'':e.bus||'';
 const mondText=d=>{const m=DUNKELAB[d];return m?`Richtig dunkel ist es ab ${m[0].replace(':','.')} Uhr. Der Mond kommt erst gegen ${m[1].replace(':','.').replace(/ Uhr$/,'')} Uhr.`:''};
-function dunkel(){ const d=S.tag,ev=events(d),w=tagw('inn',d,18,23),L=dunkelWahl(d),rest=DUNKEL.filter(x=>!L.includes(x)); const eintrag=x=>`<section class="laden"><h3>${x.n}</h3><p class="leise">${x.z}${x.d?', drinnen':', draussen'}</p><p>${x.t}</p>${x.tel?tel(x.tel,'Anrufen'):''}${x.buch?'<button class="knopf" data-tab="ruhe">Zum Tagebuch</button>':''}${x.berg&&kann3d()&&hat3d(vorschlag(nah(d,1)||d))?`<button class="knopf" data-berg="tour:${vorschlag(nah(d,1)||d)}">Karte öffnen</button>`:''}</section>`;
-  zeig(`<h1>Wenn es dunkel ist</h1><p class="leise">${lang(d)}. ${mondText(d)}${w?` ${w.cloud<50?'Der Himmel soll offen sein.':w.snow>=.5?'Es soll schneien.':'Es bleibt wohl bewölkt.'}`:''}</p>
+function dunkel(){ const d=S.tag,ev=events(d),w=tagw('inn',d,18,23),L=dunkelWahl(d),rest=DUNKEL.filter(x=>!L.includes(x)); const eintrag=x=>`<section class="laden"><h3>${x.n}</h3><p class="leise">${x.z}${x.d?', drinnen':', draussen'}</p><p>${x.t}</p>${x.tel?tel(x.tel,'Anrufen'):''}${x.buch?'<button class="knopf" data-tab="ruhe" data-ziel="tagebuch">Zum Tagebuch</button>':''}${x.berg&&kann3d()&&hat3d(vorschlag(nah(d,1)||d))?`<button class="knopf" data-berg="tour:${vorschlag(nah(d,1)||d)}">Karte öffnen</button>`:''}</section>`;
+  zeig({art:'dunkel'},`<h1>Wenn es dunkel ist</h1><p class="leise">${lang(d)}. ${mondText(d)}${w?` ${w.cloud<50?'Der Himmel soll offen sein.':w.snow>=.5?'Es soll schneien.':'Es bleibt wohl bewölkt.'}`:''}</p>
   ${ev.map(e=>`<div class="feld"><p class="leise">${e.z}</p><h2>${e.n}</h2><p>${e.t}</p>${fahrt(e)?`<p>${fahrt(e)}</p>`:''}<div class="tasten"><a class="knopf voll" href="${e.u}" target="_blank" rel="noopener">Angaben ansehen</a>${e.tel?`<a class="knopf" href="tel:${TEL[e.tel]}">Anrufen</a>`:''}${e.ruf&&!auto()?`<a class="knopf" href="tel:${TEL.rufbus}">Rufbus anmelden</a>`:''}</div></div>`).join('')}
-  <h2>Ideen für diesen Abend</h2>${L.map(eintrag).join('')}${rest.length?`<h2>Bei anderem Wetter</h2>${rest.map(eintrag).join('')}`:''}`); S.blatt=null; }
+  <h2>Ideen für diesen Abend</h2>${L.map(eintrag).join('')}${rest.length?`<h2>Bei anderem Wetter</h2>${rest.map(eintrag).join('')}`:''}`); }
 const dunkelZeilen=d=>{ if(d==TAGE[6]) return ''; const ev=events(d),x=dunkelWahl(d)[0]; return ev.map(e=>reihe('data-dunkel','tag',e.n,`${e.k||`${e.z[0].toUpperCase()+e.z.slice(1)}. ${fahrt(e).split('. ')[0].replace(/\.$/,'')}`}`.trim())).join('')+reihe('data-dunkel','lampe','Wenn es dunkel ist',`${x.n} und ${DUNKEL.length-1} weitere Ideen`); };
 
 /* ---------- Ansichten ---------- */
-const IC={lupe:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>',stern:'<path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8Z"/>',auf:'<path d="M12 19V5M6 11l6-6 6 6"/>',ab:'<path d="M12 5v14M6 13l6 6 6-6"/>',auto:'<path d="M5 11l1.600-4.200A2 2 0 0 1 8.500 5.500h7a2 2 0 0 1 1.900 1.300L19 11M5 11h14a2 2 0 0 1 2 2v4H3v-4a2 2 0 0 1 2-2zM5.500 17v2M18.500 17v2M7 14h.01M17 14h.01"/>',rechts:'<path d="m9 5 7 7-7 7"/>',tel:'<path d="M21 16.500v3a2 2 0 0 1-2.200 2A18 18 0 0 1 2.500 5.200 2 2 0 0 1 4.500 3h3a1.500 1.500 0 0 1 1.500 1.300c.1 1 .4 2 .7 2.900a1.500 1.500 0 0 1-.3 1.600L8.200 10a14 14 0 0 0 5.800 5.800l1.200-1.200a1.500 1.500 0 0 1 1.600-.3c.9.3 1.900.6 2.900.7a1.500 1.500 0 0 1 1.300 1.500Z"/>',bus:'<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 17v2.500M16 17v2.500M8 14h.01M16 14h.01"/>',weg:'<circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.250 3.250 0 0 0 0-6.500H9a3.250 3.250 0 0 1 0-6.500h6.500"/>',mehr:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',mond:'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/>',essen:'<path d="M3.500 11h17a8.500 8.500 0 0 1-17 0ZM9 7.500c0-1.800 1.600-1.800 1.600-3.500M13.500 7.500c0-1.800 1.600-1.800 1.600-3.500"/>',atem:'<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',uhr:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',tag:'<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3.500v3.500M15.500 3.500v3.500"/>',fern:'<path d="M7.500 5h2.500v6M14 11V5h2.500M10 9h4M7.500 5 4 14.500M16.500 5 20 14.500"/><circle cx="6.500" cy="16" r="3.500"/><circle cx="17.500" cy="16" r="3.500"/><path d="M10 15.500h4"/>',kamera:'<path d="M4 8.500h3.500L9 6h6l1.500 2.500H20V19H4Z"/><circle cx="12" cy="13.500" r="3.200"/>',lampe:'<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.500-1 1.200-1 2v1h-5v-1c0-.8-.4-1.500-1-2Z"/>',schutz:'<path d="M12 3.500 19 6v5.500c0 4.200-2.900 7.400-7 9-4.100-1.600-7-4.800-7-9V6Z"/>',schuh:'<path d="M7 4.500C7 2.500 11 2.500 11 4.500V15l-2 6-2-6ZM13 4.500c0-2 4-2 4 0V15l-2 6-2-6ZM7 9h4M13 9h4"/>',laden:'<path d="M5 9.500V20h14V9.500M3.500 9.500 5.500 4h13l2 5.500ZM10 20v-5h4v5"/>',info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8h.01"/>',link:'<path d="M14 4.500h5.500V10M19 5l-8 8M10 5H7a2.500 2.500 0 0 0-2.500 2.500V17A2.500 2.500 0 0 0 7 19.500h9.500A2.500 2.500 0 0 0 19 17v-3"/>',karte:'<path d="m3.500 6.500 5.500-2 6 2 5.500-2v13l-5.500 2-6-2-5.500 2ZM9 4.500v13M15 6.500v13"/>',laed:'<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/>',neu:'<path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9M19.500 4.500V9H15"/>',spiel:'<path d="M8 5.500v13l10.500-6.500Z"/>',puls:'<path d="M3.500 12h4l2.500-6 4 12 2.500-6h4"/>'};
+const IC={lupe:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>',stern:'<path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8Z"/>',auf:'<path d="M12 19V5M6 11l6-6 6 6"/>',ab:'<path d="M12 5v14M6 13l6 6 6-6"/>',auto:'<path d="M5 11l1.600-4.200A2 2 0 0 1 8.500 5.500h7a2 2 0 0 1 1.900 1.300L19 11M5 11h14a2 2 0 0 1 2 2v4H3v-4a2 2 0 0 1 2-2zM5.500 17v2M18.500 17v2M7 14h.01M17 14h.01"/>',rechts:'<path d="m9 5 7 7-7 7"/>',links:'<path d="m15 5-7 7 7 7"/>',tel:'<path d="M21 16.500v3a2 2 0 0 1-2.200 2A18 18 0 0 1 2.500 5.200 2 2 0 0 1 4.500 3h3a1.500 1.500 0 0 1 1.500 1.300c.1 1 .4 2 .7 2.900a1.500 1.500 0 0 1-.3 1.600L8.200 10a14 14 0 0 0 5.800 5.800l1.200-1.200a1.500 1.500 0 0 1 1.600-.3c.9.3 1.900.6 2.900.7a1.500 1.500 0 0 1 1.300 1.500Z"/>',bus:'<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 17v2.500M16 17v2.500M8 14h.01M16 14h.01"/>',weg:'<circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.250 3.250 0 0 0 0-6.500H9a3.250 3.250 0 0 1 0-6.500h6.500"/>',mehr:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',mond:'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/>',essen:'<path d="M3.500 11h17a8.500 8.500 0 0 1-17 0ZM9 7.500c0-1.800 1.600-1.800 1.600-3.500M13.500 7.500c0-1.800 1.600-1.800 1.600-3.500"/>',atem:'<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',uhr:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',tag:'<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3.500v3.500M15.500 3.500v3.500"/>',fern:'<path d="M7.500 5h2.500v6M14 11V5h2.500M10 9h4M7.500 5 4 14.500M16.500 5 20 14.500"/><circle cx="6.500" cy="16" r="3.500"/><circle cx="17.500" cy="16" r="3.500"/><path d="M10 15.500h4"/>',kamera:'<path d="M4 8.500h3.500L9 6h6l1.500 2.500H20V19H4Z"/><circle cx="12" cy="13.500" r="3.200"/>',lampe:'<path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.6.500-1 1.200-1 2v1h-5v-1c0-.8-.4-1.500-1-2Z"/>',schutz:'<path d="M12 3.500 19 6v5.500c0 4.200-2.900 7.400-7 9-4.100-1.600-7-4.800-7-9V6Z"/>',schuh:'<path d="M7 4.500C7 2.500 11 2.500 11 4.500V15l-2 6-2-6ZM13 4.500c0-2 4-2 4 0V15l-2 6-2-6ZM7 9h4M13 9h4"/>',laden:'<path d="M5 9.500V20h14V9.500M3.500 9.500 5.500 4h13l2 5.500ZM10 20v-5h4v5"/>',info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8h.01"/>',link:'<path d="M14 4.500h5.500V10M19 5l-8 8M10 5H7a2.500 2.500 0 0 0-2.500 2.500V17A2.500 2.500 0 0 0 7 19.500h9.500A2.500 2.500 0 0 0 19 17v-3"/>',karte:'<path d="m3.500 6.500 5.500-2 6 2 5.500-2v13l-5.500 2-6-2-5.500 2ZM9 4.500v13M15 6.500v13"/>',laed:'<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/>',neu:'<path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9M19.500 4.500V9H15"/>',spiel:'<path d="M8 5.500v13l10.500-6.500Z"/>',puls:'<path d="M3.500 12h4l2.500-6 4 12 2.500-6h4"/>'};
 const I=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 // Via Mia Pass: welche Leistung zu welcher Tour gehört, und was schon benutzt ist
 const passVon=id=>Object.keys(PASS).find(k=>PASS[k][2].includes(id)), passWeg=k=>!!LS.get('pass',{})[k];
@@ -1762,7 +1938,7 @@ function fruehTipp(d){ if(wach(d)||d<=jetzt().tag||!TAGE.slice(1,6).includes(d)|
 const kleinZeile=()=>reihe('data-klein','weg','Kleine Wege ab Haustür',kleinT());
 function wecker(d){ const m=nah(d,1); if(!m||m==TAGE[6]) return ''; const z=start(vorschlag(m),m); const wo=d==jetzt().tag?'Morgen':'Am '+WTL[wtag(m)]; return z&&z>=AB?`<div class="zeile fest">${I('uhr')}<span><b>${wo} ausschlafen</b><small>Frühstück ab 08:00, los geht es um ${z}: ${kurzN(weg(vorschlag(m)))}.</small></span></div>`:z?`<div class="zeile fest">${I('uhr')}<span><b>${wo} früh raus</b><small>${auto()?'Abfahrt':'Bus'} um ${z}, ${kurzN(weg(vorschlag(m)))}. Das ist vor dem Frühstück ab 08:00.</small></span></div>`:''; }
 const abendT=d=>d==jetzt().tag?abend(d):abend(d).map(t=>t.replace(/^Heute schliesst die Alpenrose/,`Die Alpenrose schliesst am ${WTL[wtag(d)]}`).replace(/\bheute\b/g,`am ${WTL[wtag(d)]}`));
-const lawZeile=()=>`<button class="zeile law" data-tab="live" data-lawine>${L&&!lAlt()?skala(L.stufe):I('info')}<span><b>${L?`Lawinenstufe ${L.stufe||'?'}${L.fein||''} im Avers${L.stufe?', '+LW[L.stufe]:''}`:'Noch kein Lawinenbulletin'}</b><small>${probKurz()}${lStand()}</small></span>${I('rechts')}</button>`;
+const lawZeile=()=>`<button class="zeile law" data-tab="live" data-ziel="lawinen">${L&&!lAlt()?skala(L.stufe):I('info')}<span><b>${L?`Lawinenstufe ${L.stufe||'?'}${L.fein||''} im Avers${L.stufe?', '+LW[L.stufe]:''}`:'Noch kein Lawinenbulletin'}</b><small>${probKurz()}${lStand()}</small></span>${I('rechts')}</button>`;
 // Welche Touren unter Heute stehen. Der Tab Touren lässt genau diese weg. An Reisetagen gibt es keine Top-Tour, am letzten Tag nur die zweite
 const obenIds=d=>[weg(vorschlag(d))?.id,(weg(vorschlag(d))||d==TAGE[6])&&zweite(d)?.id].filter(Boolean);
 const stufeZ=(a,d)=>a.art=='drin'?'':`<small class="stufe">${lAlt()||!lstufe(a)?'Lawinenstufe nicht bekannt':lGilt(d)?'Lawinenstufe '+lstufe(a):`Lawinenstufe zuletzt ${lstufe(a)}`}</small>`;
@@ -1789,7 +1965,7 @@ const cam=c=>`<figure class="cam"><img loading="lazy" referrerpolicy="no-referre
 
 /* Touren */
 const GR={gipfel:'Gipfel und Pässe',tag:'Tagestouren',morgen:'Sonnenaufgang und Abendlicht',schnee:'Schneeschuhe auf signalisierten Trails',schneef:'Schneeschuhe ohne Tafeln am Weg, Eisklettern',klein:'Kleine Wege im Val Ferrera',halb:'Halber Tag',drin:'Bei schlechtem Wetter'};
-const FI={alle:['Alles'],klein:['Kleine Wege'],gipfel:['Bergtouren'],drei:['3000er'],idee:['Wilde Ideen'],tag:['Tagestouren'],morgen:['Sonnenaufgang'],schnee:['Mit Schneeschuhen'],ohne:['Ohne Schneeschuhe'],halb:['Halber Tag'],drin:['Schlechtes Wetter'],natur:['Tiere und Fotos'],tuer:['Ohne Fahrt']};
+const FI={alle:['Alles'],passt:['Passt noch'],klein:['Kleine Wege'],gipfel:['Bergtouren'],drei:['3000er'],idee:['Wilde Ideen'],tag:['Tagestouren'],morgen:['Sonnenaufgang'],schnee:['Mit Schneeschuhen'],ohne:['Ohne Schneeschuhe'],halb:['Halber Tag'],drin:['Schlechtes Wetter'],natur:['Tiere und Fotos'],tuer:['Ohne Fahrt']};
 const rega=()=>`<a class="zeile not" href="tel:1414">${I('tel')}<span><b>Rega anrufen, 1414</b><small>Rettung aus der Luft. Ohne Schweizer Netz: +41&nbsp;333&nbsp;333&nbsp;333</small></span></a>`;
 const mini=a=>(a.art=='drin'?!vorBild(a).includes('vorschau'):hat3d(a.id))?`<img src="${vorBild(a)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='karte/vorschau/${a.id}.jpg'">`:'';
 // Sortieren: Wert je Tour, null = kein Wert und immer am Ende. Ski- und Schneeschuhskala sind grob nebeneinander gelegt
@@ -1809,16 +1985,17 @@ const karteS=k=>a=>karteW(a).replace('</small>',`</small><small>${sortZeile(a,k)
 const karteW=a=>`<article class="weg"><button class="schild" data-weg="${a.id}">${mini(a)}<span><b>${a.name}</b><small>${[...fakten(a),a.frei&&'ohne Tafeln am Weg'].filter(Boolean).join(', ')}</small>${anf(a)}${band(a.id)}${marken(a,1)}</span></button></article>`;
 // Übersicht: welche Tour braucht was, mieten oder kaufen
 function geraet(){ const l=f=>WEGE.filter(f).map(a=>`<button class="gz" data-weg="${a.id}"><b>${kurzN(a)}</b>${mitSchuh(a)?`<span>${a.ger.includes('lvs')?'Mit Lawinenset. ':''}Schneeschuhe: ${LEIHE[a.leih][1]}${a.zone?'. Erst die Wildruhezone klären':''}</span>`:''}</button>`).join(''), h=k=>a=>a.ger.includes(k), n=WEGE.filter(mitSchuh).length;
-  zeig(`<h1>Was brauchst du wofür?</h1><p>Hast du Schneeschuhe bei dir, gekauft oder gemietet? Dann plant die App auch Touren ein, an denen es keinen Verleih gibt.</p><div class="segment" role="group" aria-label="Schneeschuhe dabei"><button data-schuhe="0" aria-pressed="${!eigen()}">Noch keine</button><button data-schuhe="1" aria-pressed="${eigen()}">Habe ich dabei</button></div><p>Miete die Schneeschuhe und kauf Spikes. Spikes nützen dir fast jeden Tag, Schneeschuhe brauchst du nur für ${n} der ${WEGE.length} Ideen.</p>
-  <h2>Schneeschuhe nötig</h2><h3>Signalisierte Trails</h3>${l(a=>mitSchuh(a)&&!a.frei&&!h('lvs')(a))}<h3 style="margin-top:20px">Ohne Tafeln am Weg</h3><p class="leise">Schneeschuhe allein reichen hier nicht. Auf den Bergtouren ist ein Lawinenset üblich.</p>${l(a=>mitSchuh(a)&&(a.frei||h('lvs')(a)))}
+  const nach=ausTour('geraet'); zeig({art:'geraet'},`<h1>Ausrüstung</h1><p>Hast du Schneeschuhe bei dir, gekauft oder gemietet? Dann plant die App auch Touren ein, an denen es keinen Verleih gibt.</p><div class="segment" role="group" aria-label="Schneeschuhe dabei"><button data-schuhe="0" aria-pressed="${!eigen()}">Noch keine</button><button data-schuhe="1" aria-pressed="${eigen()}">Habe ich dabei</button></div><p>Miete die Schneeschuhe und kauf Spikes. Spikes nützen dir fast jeden Tag, Schneeschuhe brauchst du nur für ${n} der ${WEGE.length} Ideen.</p>
+  ${nach?'':`<h2>Schneeschuhe nötig</h2><h3>Signalisierte Trails</h3>${l(a=>mitSchuh(a)&&!a.frei&&!h('lvs')(a))}<h3 style="margin-top:20px">Ohne Tafeln am Weg</h3><p class="leise">Schneeschuhe allein reichen hier nicht. Auf den Bergtouren ist ein Lawinenset üblich.</p>${l(a=>mitSchuh(a)&&(a.frei||h('lvs')(a)))}
   <h2>Spikes reichen</h2><p class="leise">Gespurte Winterwege. Ist es griffig, gehst du auch ohne.</p>${l(a=>h('spikes')(a)&&!mitSchuh(a))}
   <h2>Vorher fragen</h2><p class="leise">Sommerwege. Frag beim Frühstück, ob sie gespurt sind. Liegt viel Neuschnee, brauchst du auch hier Schneeschuhe.</p>${l(h('frag'))}
-  <h2>Schlitten, Eis und drinnen</h2><p class="leise">Schlitten mietest du vor Ort. Beim Eisklettern stellt die Schule das technische Material. Im Bad, in der Kirche und im Kino brauchst du nichts.</p>${l(a=>h('schlitten')(a)||h('eis')(a))}
+  <h2>Schlitten, Eis und drinnen</h2><p class="leise">Schlitten mietest du vor Ort. Beim Eisklettern stellt die Schule das technische Material. Im Bad, in der Kirche und im Kino brauchst du nichts.</p>${l(a=>h('schlitten')(a)||h('eis')(a))}`}
   <h2>Mieten oder kaufen?</h2><table class="preis"><tr><th>Schneeschuhe</th><th>1 Tag</th><th>2 Tage</th><th>5 Tage</th></tr><tr><td>Splügen</td><td>21</td><td>40</td><td>77</td></tr><tr><td>Feldis</td><td>15</td><td>25</td><td>40</td></tr></table><p class="klein leise">In CHF, Preislisten 2026/27. Stöcke kosten in Feldis CHF 5 am Tag, in Splügen fragst du danach.</p>
   <p><b>Für ein bis drei Touren: mieten.</b> Willst du sie jeden Tag dabeihaben, nimm am Montag, 28.12., in Splügen ein Paar für fünf Tage. Frag gleich, ob du es am Neujahrstag zurückgeben kannst.</p>
   <p><b>Kaufen lohnt sich, wenn du sie nach der Reise weiter nutzt.</b> Einfache Modelle kosten bei Decathlon ungefähr CHF 80 bis 90. Sie passen für die signalisierten Trails. Für die Bergtouren brauchst du ein Bergmodell mit Zacken aus Metall und Steighilfe, das kostet deutlich mehr.</p>
   <p>Die Grösse hängt vom Gewicht mit Rucksack ab, nicht von der Schuhgrösse. Als Faustregel: bis 70 kg Grösse 22, bis 100 kg Grösse 25, darüber Grösse 30.</p>
-  <h3 style="margin-top:20px">Wo du kaufen kannst</h3><ul class="punkte"><li>Sonntag, 27.12.: Decathlon Chur und Banzer in Thusis haben zu. Splügen Sport hat bis 17 Uhr offen, Dettli-Sport bis 17 Uhr. Dettli-Sport verkauft Spikes. Frag am Telefon, ob es Schneeschuhe zu kaufen gibt.</li><li>Ab Montag: Decathlon Chur, Wiesentalstrasse 98, 9 bis 19 Uhr. Intersport Banzer in Thusis, 8.30 bis 12 und 13.30 bis 18.30 Uhr. Ruf bei Banzer vorher an, ob es Schneeschuhe gibt.</li></ul>${tel('splsport','Splügen Sport')}${tel('dettli','Dettli-Sport')}${tel('banzer','Banzer')}<a class="knopf" href="https://spluegensport.ch/winter/skimiete/" target="_blank" rel="noopener">Miete online reservieren</a>
+  <h3 style="margin-top:20px">Wo du kaufen kannst</h3><ul class="punkte"><li>Sonntag, 27.12.: Decathlon Chur und Banzer in Thusis haben zu. Splügen Sport hat bis 17 Uhr offen, Dettli-Sport bis 17 Uhr. Dettli-Sport verkauft Spikes. Frag am Telefon, ob es Schneeschuhe zu kaufen gibt.</li><li>Ab Montag: Decathlon Chur, Wiesentalstrasse 98, 9 bis 19 Uhr. Intersport Banzer in Thusis, 8.30 bis 12 und 13.30 bis 18.30 Uhr. Ruf bei Banzer vorher an, ob es Schneeschuhe gibt.</li></ul>${tel('banzer','Banzer')}<a class="knopf" href="https://spluegensport.ch/winter/skimiete/" target="_blank" rel="noopener">Miete online reservieren</a>
+  <h2>Läden, Zeiten und Preise</h2>${VERLEIH.map(v=>`<section class="laden"><h3>${v[0]}</h3><p>${v[2]}</p>${tel(v[1],'Anrufen')}</section>`).join('')}
   <p class="klein leise">Stand 26.12.2026.</p>`); }
 function licht(nur){
   const d=S.tag,so=typ(d)=='so'&&!auto();
@@ -1838,7 +2015,8 @@ const ideeRat=()=>`<div class="hinweis gelb"><b class="wd">${DREI}Nicht bestäti
 const roh=t=>t.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f'’]/g,''), kurzU=t=>t.replace(/([aou])e/g,'$1'), glatt=t=>kurzU(roh(t)), rohW=t=>roh(t).split(/[^a-z0-9]+/).filter(Boolean), worte=t=>rohW(t).map(kurzU);
 // Kleinster Abstand zwischen Suchwort und einem Anfang des Wortes. Vertauschte Nachbarn zählen als ein Fehler
 function abstand(t,w){ let p,z=Array.from({length:w.length+1},(_,j)=>j); for(let i=1;i<=t.length;i++){ const n=[i]; for(let j=1;j<=w.length;j++) n[j]=Math.min(z[j]+1,n[j-1]+1,z[j-1]+(t[i-1]!=w[j-1]),i>1&&j>1&&t[i-1]==w[j-2]&&t[i-2]==w[j-1]?p[j-2]+1:9); p=z; z=n } return Math.min(...z); }
-const FILTER={alle:()=>1,klein:a=>a.g=='klein',gipfel:a=>a.g=='gipfel',drei:a=>a.d3,idee:a=>a.g=='idee',tag:a=>a.g=='tag',morgen:a=>a.g=='morgen',schnee:mitSchuh,ohne:a=>!mitSchuh(a)&&a.art!='drin',halb:a=>a.g=='halb',drin:a=>a.g=='drin',natur:a=>NATUR[a.id]&&!a.frei,tuer:a=>a.ort=='inn'};
+// passt: was an diesem Tag noch geht, nach denselben harten Regeln wie der Vorschlag
+const FILTER={alle:()=>1,passt:a=>a.haupt&&planbar(a,S.tag)&&geht(a,S.tag),klein:a=>a.g=='klein',gipfel:a=>a.g=='gipfel',drei:a=>a.d3,idee:a=>a.g=='idee',tag:a=>a.g=='tag',morgen:a=>a.g=='morgen',schnee:mitSchuh,ohne:a=>!mitSchuh(a)&&a.art!='drin',halb:a=>a.g=='halb',drin:a=>a.g=='drin',natur:a=>NATUR[a.id]&&!a.frei,tuer:a=>a.ort=='inn'};
 const wortM={}, wortV=a=>wortM[a.id]??=(()=>{ const k=glatt(a.kurz), art=[...Object.keys(FILTER).filter(f=>!['alle','ohne'].includes(f)&&FILTER[f](a)).map(f=>FI[f][0]),a.id=='eis'&&'Eisklettern',a.g=='gipfel'&&'Pässe',mitSchuh(a)&&'Schneeschuhtour',a.g=='gipfel'&&'Gipfel Bergtour',a.d3&&'Dreitausender',/^Ski/.test(a.wt||'')&&'Skitour',a.ger.includes('schlitten')&&'Schlitten',BAHN[a.id]&&'Bergbahn Gondel',a.nurAuto&&'Auto'];
   const rest=[ORT[a.ort],TAL[tal(a)],...Object.values(ORT).filter(o=>k.includes(glatt(o))),a.such,...art].filter(Boolean).join(' '); return {name:worte(a.name),eng:worte(a.name).join(''),rest:worte(rest),nameR:rohW(a.name),restR:rohW(rest)}; })();
 // Treffer im Namen zählen 2, sonst 1. Tippfehler gelten nur für Wörter, die sonst nirgends vorkommen
@@ -1851,6 +2029,7 @@ function tourListe(){ const d=S.tag, oben=obenIds(d), sucht=worte(S.q||'').lengt
   if(sucht){ const r=suche(S.q), imF=a=>FILTER[S.filter](a), hit=a=>r.has(a.id), x=sort0(a=>hit(a)&&imF(a)), alle=WEGE.filter(hit).length, n=x.length; if(so.k=='eig') x.sort((a,b)=>r.get(b.id)-r.get(a.id));
     const wort=S.q.trim().replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`), ganz=alle>n?`<button class="knopf" data-ueberall>${alle==1?'Die eine':`Alle ${alle}`} ohne Filter zeigen</button>`:'';
     return `<p class="leise fund" role="status">${n?`${n} ${n==1?'Tour':'Touren'} zu «${wort}»${S.filter=='alle'?'':` im Filter ${FI[S.filter][0]}`}`:alle?`Im Filter ${FI[S.filter][0]} passt nichts zu «${wort}».`:`Keine Tour passt zu «${wort}». Such nach einem Gipfel, einem Ort, einem Tal oder nach der Art, zum Beispiel Schneeschuhe.`}</p>${n?`<div class="touren" data-treffer>${x.map(a=>oben.includes(a.id)?karte(a).replace('</b>','</b><small class="obenh">Steht unter Heute</small>'):karte(a)).join('')}</div>`:''}${ganz}`; }
+  if(S.filter=='passt'){ const x=sort(FILTER.passt); return `<h2>Passt am ${WTL[wtag(d)]} noch</h2><p class="leise">${x.length?'Wetter, Lawinenlage und Zeit reichen dafür. Tippe eine an und plane sie ein.':'Für diesen Tag passt sonst keine Tour mehr.'}</p><div class="touren" data-passtliste>${x.map(a=>karte(a)).join('')}</div>`; }
   return S.filter=='natur'?`<div class="liste">${reihe('data-tiere','fern','Tiere erkennen, Bilder finden','Wer im Tal lebt und wie du nah genug kommst')}</div>`+li(a=>NATUR[a.id]&&!a.frei):S.filter=='tuer'?li(a=>a.ort=='inn'):S.filter=='schnee'&&so.k!='eig'?schuhRat()+li(mitSchuh):S.filter=='schnee'?schuhRat()+`<h2>Signalisierte Trails</h2>${li(a=>mitSchuh(a)&&offi(a)&&!a.frei&&a.id!='schneeschuh')}<h2>Offizielle Routen ohne Tafeln</h2>${offiRat}${li(a=>mitSchuh(a)&&offi(a)&&(a.frei||a.id=='schneeschuh'))}`+(WEGE.some(a=>mitSchuh(a)&&!offi(a))?`<h2>Nicht bestätigt</h2>${li(a=>mitSchuh(a)&&!offi(a))}`:''):S.filter=='ohne'?li(a=>!mitSchuh(a)&&a.art!='drin'):S.filter=='alle'?(x=>`<h2>${oben.length?'Weitere':'Alle'} Touren für ${WTL[wtag(d)]}</h2><p class="leise">${so.k=='eig'?'Oben steht, was zu Wetter, Schnee und Fahrplan passt.':`Nach ${SORT[so.k][0]} geordnet, nicht danach, was heute passt. Was keinen Wert hat, steht am Ende.${so.k=='stufe'?' Ski- und Schneeschuhstufen sind zwei Skalen, ihre Reihenfolge ist nur ungefähr.':''}`}</p><div class="touren" data-rang>${(S.ganz?x:x.slice(0,10)).map(a=>karte(a)).join('')}${S.ganz?'':`<button class="alle" data-ganz>Alle ${x.length} zeigen${I('rechts')}</button>`}</div>`)(sort(()=>1)):g(S.filter); }
 const notruf=()=>`${rega()}<a class="zeile not" href="tel:112">${I('tel')}<span><b>Notruf 112</b><small>Sag im Haus, wohin du gehst. Um 16:45 Uhr wird es dunkel</small></span></a>`;
 function raus(){ const d=S.tag, so=sortW(), n=obenIds(d).length;
@@ -1863,11 +2042,9 @@ function raus(){ const d=S.tag, so=sortW(), n=obenIds(d).length;
   <div class="sort"><label><span>Sortieren</span><select id="sort">${Object.entries(SORT).map(([k,v])=>`<option value="${k}"${k==so.k?' selected':''}>${v[0]}</option>`).join('')}</select></label>${so.k=='eig'?'':`<button data-dreh aria-label="${so.ab?'Absteigend':'Aufsteigend'} sortiert, Richtung umkehren">${I(so.ab?'ab':'auf')}</button>`}</div>
   <div id="tourl">${tourListe()}</div>
   <div class="liste nursuche">${notruf()}</div>
-  <h2>Vorbereiten</h2><div class="liste">${reihe('data-tiere','fern','Tiere und Fotos','Wer im Tal lebt, Motive, Kamera in der Kälte')}${reihe('data-geraet','schuh','Was brauchst du wofür?','Schneeschuhe mieten oder kaufen, Spikes, Lawinenset')}${reihe('data-lw=""','info','Lawinenwissen','Probleme, Stufen, Alarmzeichen, auch ohne Netz')}${reihe('data-verleih','laden','Ausrüstung holen','Läden, Zeiten und Preise')}${kann3d()?ladZeile():''}</div>
-  <h2>Sind die Wege offen?</h2><div class="liste">${rlink('https://www.spluegen.ch/bergbahnen/status/','Bericht Splügen','Jeden Morgen ab 8 Uhr: Winterwege, Trails, Schlittelbahnen')}${rlink('https://viamala.ch/informieren/aktuelles/wintersportberichte/avers.html','Bericht Avers')}${rlink('https://viamala.ch/informieren/aktuelles/wintersportberichte/schams.html','Bericht Schams')}</div>
+  <h2>Vorbereiten</h2><div class="liste">${reihe('data-tiere','fern','Tiere und Fotos','Wer im Tal lebt, Motive, Kamera in der Kälte')}${reihe('data-geraet','schuh','Ausrüstung','Was du für welche Tour brauchst, mieten oder kaufen, Läden und Preise')}${reihe('data-lw=""','info','Lawinenwissen','Probleme, Stufen, Alarmzeichen, auch ohne Netz')}${reihe('data-tab="live" data-ziel="wege"','info','Sind die Wege offen?','Die Berichte aus Avers, Schams und Splügen, unter Live')}${kann3d()?ladZeile():''}</div>
   <details><summary>Im Winter geschlossen</summary><ul class="punkte">${ZU.map(z=>`<li>${z}</li>`).join('')}</ul></details>${nachweis()}</div>`;
 }
-const verleih=()=>zeig(`<h1>Ausrüstung holen</h1>${VERLEIH.map(v=>`<section class="laden"><h3>${v[0]}</h3><p>${v[2]}</p>${tel(v[1],'Anrufen')}</section>`).join('')}`);
 
 /* Essen */
 const rang=(e,d)=>({offen:0,'':1,zu:2})[offen(e,d)[0]];
@@ -1879,7 +2056,7 @@ function essen(){ const d=S.tag,ab=abendT(d),E=[...ESSEN].sort((a,b)=>rang(a,d)-
   <h2>Picknick für Ruhetage</h2><p>Brot aus der Mini-Bäckerei der Alpenrose, Bündner Bergkäse, Geiss-Salsiz aus Ausserferrera und eine Kanne Tee.</p>
   <p class="klein leise">Zeiten von Gasthäusern und Graubünden Ferien, Stand 25.12.2026. Über die Festtage kann etwas abweichen, ein Anruf schadet nie.</p></div>`;
 }
-function essblatt(id){ const e=ESSEN.find(x=>x.id==id),d=S.tag,[c,t]=offen(e,d); zeig(`${esBild(e)}<h1>${e.name}</h1><p class="leise">${e.ort}</p><p class="${c}">${WTL[wtag(d)]}: ${t}</p>${e.zeit&&e.auf!='tag'?`<p>${e.zeit[0].toUpperCase()+e.zeit.slice(1)}</p>`:''}<h2>Was du dort isst</h2><p>${e.extra?.[d]||e.iss}</p><p class="leise">${e.gut} ${e.satz||''}</p>${e.tel?`<a class="knopf voll" href="tel:${TEL[e.tel]}">${I('tel')}Anrufen</a>`:''}<div class="liste">${kann3d()?reihe(`data-berg="essen:${e.id}"`,'karte','In 3D ansehen'):''}${rlink(route(e.p),'Route','','weg')}${rlink(e.url,'Website',e.q||'','info')}</div>`,1); S.blatt=null; }
+function essblatt(id){ const e=ESSEN.find(x=>x.id==id),d=S.tag,[c,t]=offen(e,d); zeig({art:'gast',id},`${esBild(e)}${wechselGast(id)}<h1>${e.name}</h1><p class="leise">${e.ort}</p><p class="${c}">${WTL[wtag(d)]}: ${t}</p>${e.zeit&&e.auf!='tag'?`<p>${e.zeit[0].toUpperCase()+e.zeit.slice(1)}</p>`:''}<h2>Was du dort isst</h2><p>${e.extra?.[d]||e.iss}</p><p class="leise">${e.gut} ${e.satz||''}</p>${e.tel?`<a class="knopf voll" href="tel:${TEL[e.tel]}">${I('tel')}Anrufen</a>`:''}<div class="liste">${rlink(route(e.p),'Route','','weg')}${rlink(e.url,'Website',e.q||'','info')}</div>`,1); }
 
 /* Ruhe */
 function ruhe(){ const d=S.tag,t=LS.get('buch',{}),m=LS.get('atemmin',5);
@@ -1905,7 +2082,7 @@ function live(){ const d=S.tag,n=jetzt(),ws=['inn','juf','and'].map(o=>tagw(o,d)
   return kopf('Live',`${W?`Wetter ${stand(W.stand)} aktualisiert.`:'Noch kein Wetter geladen.'}${fehler.w?' Gerade keine Verbindung, du siehst den letzten Stand.':''}`,`<button class="rundk" data-neu aria-label="Neu laden">${I('neu')}</button>`)+tage()+`<div class="rand">
   <div class="filter" role="group" aria-label="Ort">${ORTE_W.map(([k,v])=>`<button data-ww="${k}" aria-pressed="${k==o}">${v}</button>`).join('')}</div>
   <div class="zwei"><div><section class="feld wetter"><div class="jetzt" id="stdt"></div>${verlauf(o,d)}${W?.o?.[o]?`<input type="range" class="std" id="std" min="0" max="23" value="${d==n.tag?n.min/60|0:12}" aria-label="Stunde">`:''}<p class="klein leise">Gold: Sonnenschein. Blau: Schnee und Regen. Zieh am Regler, um die Stunde zu wählen.</p></section>
-  <h2 id="lawinen">Lawinen im Avers</h2>${L?`<div class="lawine">${skala(st)}<h3>Stufe ${st||'?'}${L.fein||''} von 5${st?', '+LW[st]:''}</h3><p>${st>=3?'Bleib auf den gespurten Wegen. Auch von flachem Gelände aus kannst du Lawinen am Hang auslösen.':'Signalisierte Winterwege sind der richtige Ort. Abseits davon brauchst du Wissen und Ausrüstung.'}</p><p class="leise">${lStand()} Zuletzt nachgesehen ${stand(L.stand)}.</p></div>${L.reg?`<table class="werte law"><tr><th scope="col">Gebiet</th><th scope="col">Stufe</th></tr>${[['av','Avers'],['sch','Schams'],['rh','Rheinwald und Innerferrera'],['dr','Dreibündenstein'],['sb','San Bernardino']].map(([k,n])=>`<tr><th scope="row"><button data-bul="${k}">${n}${I('rechts')}</button></th><td>${L.reg[k]||'?'}</td></tr>`).join('')}</table>`:''}${L.b?bulletin('av',''):''}`:`<p>${lStand()}</p>`}<div class="liste">${reihe('data-lw=""','info','Lawinenwissen','Probleme, Stufen, Alarmzeichen, Notfall')}${rlink('https://whiterisk.ch/de/conditions','Ganzes Bulletin beim SLF')}</div>
+  <h2 id="lawinen">Lawinen im Avers</h2>${L?`<div class="lawine">${skala(st)}<h3>Stufe ${st||'?'}${L.fein||''} von 5${st?', '+LW[st]:''}</h3><p>${st>=3?'Bleib auf den gespurten Wegen. Auch von flachem Gelände aus kannst du Lawinen am Hang auslösen.':'Signalisierte Winterwege sind der richtige Ort. Abseits davon brauchst du Wissen und Ausrüstung.'}</p><p class="leise">${lStand()} Zuletzt nachgesehen ${stand(L.stand)}.</p></div>${L.reg?`<table class="werte law"><tr><th scope="col">Gebiet</th><th scope="col">Stufe</th></tr>${[['av','Avers'],['sch','Schams'],['rh','Rheinwald und Innerferrera'],['dr','Dreibündenstein'],['sb','San Bernardino']].map(([k,n])=>`<tr><th scope="row">${k=='av'?`${n}<small>steht unten</small>`:`<button data-bul="${k}">${n}${I('rechts')}</button>`}</th><td>${L.reg[k]||'?'}</td></tr>`).join('')}</table>`:''}${L.b?bulletin('av',''):''}`:`<p>${lStand()}</p>`}<div class="liste">${reihe('data-lw=""','info','Lawinenwissen','Probleme, Stufen, Alarmzeichen, Notfall')}${rlink('https://whiterisk.ch/de/conditions','Ganzes Bulletin beim SLF')}</div>
   </div><div><h2>Nächste Postautos</h2><div class="segment" role="group" aria-label="Haltestelle">${['inn','jup','juf','and'].map(k=>`<button data-halt="${k}" aria-pressed="${k==S.halt}">${ORT[k]}</button>`).join('')}</div><div id="tafel">${taf[S.halt]||'<p class="leise">Lade Abfahrten.</p>'}</div>
   <p class="klein leise">Mit dem Via Mia Pass fährst du gratis. Der letzte normale Bus ab Andeer fährt um 19:15. Danach kommt nur der Rufbus PubliCar Thusis, um 21:47, 22:47 und 23:47. Ins Avers fährt er nicht. Melde dich spätestens eine Stunde vorher an.</p><div class="liste">${rtel('rufbus','Rufbus anmelden','0848 000 848, täglich 6 bis 24 Uhr')}${rlink('https://publicar.postauto.ch/products/publicarthusis/?locale=de','Rufbus online buchen','PubliCar Thusis','bus')}${rlink('https://www.sbb.ch/de','SBB-Fahrplan')}</div>
   <h2>Webcams</h2><div class="reihe" tabindex="0" aria-label="Webcams">${CAMS.map(cam).join('')}</div>
@@ -1913,44 +2090,40 @@ function live(){ const d=S.tag,n=jetzt(),ws=['inn','juf','and'].map(o=>tagw(o,d)
   ${z('Tiefst',w=>T(w.tmin))}${z('Höchst',w=>T(w.tmax))}${z('Gefühlt',w=>T(w.feel))}${z('Neuschnee',w=>w.snow24<.5?'keiner':R(w.snow24)+' cm')}${z('Regen',w=>w.rain<.5?'keiner':R(w.rain)+' mm')}${z('Böen',w=>R(w.gust)+' km/h')}${z('Wolken',w=>R(w.cloud)+' %')}
   <tr><th scope="row">Sonne über Grat</th>${['inn','jup','and'].map(o=>`<td>${uhr(fenster(o)[0])}<br>${uhr(fenster(o)[1])}</td>`).join('')}</tr></table>
   <p class="klein leise">«Gefühlt», Böen und Wolken gelten für 9 bis 16 Uhr. Die Sonnenzeiten sind aus dem Geländemodell von swisstopo berechnet, rund 15 Minuten genau, ohne Bäume und Häuser.</p>
-  <h2>Sind die Wege gespurt?</h2><div class="liste">${rlink('https://viamala.ch/informieren/aktuelles/wintersportberichte/avers.html','Bericht Avers','Winterwege, Schlittelbahn und Lifte')}${rlink('https://www.spluegen.ch/bergbahnen/status/','Bericht Splügen')}</div>
+  <h2 id="wege">Sind die Wege offen?</h2><div class="liste">${rlink('https://viamala.ch/informieren/aktuelles/wintersportberichte/avers.html','Bericht Avers','Winterwege, Schlittelbahn und Lifte')}${rlink('https://viamala.ch/informieren/aktuelles/wintersportberichte/schams.html','Bericht Schams')}${rlink('https://www.spluegen.ch/bergbahnen/status/','Bericht Splügen','Jeden Morgen ab 8 Uhr: Winterwege, Trails, Schlittelbahnen')}</div>
   <h2>So reist du</h2><div class="segment" role="group" aria-label="Verkehrsmittel"><button data-auto="0" aria-pressed="${!auto()}">Postauto</button><button data-auto="1" aria-pressed="${auto()}">Auto</button></div>
   <div class="liste">${reihe('data-cirqa','puls','Garmin Cirqa',ivKey()?'Verbunden, das Tagebuch füllt sich selbst':'Wege, Puls und Schlaf von selbst aufzeichnen')}${reihe('data-pass','info','Via Mia Pass','Was drinsteckt')}</div></div></div></div>`;
 }
 
 /* ---------- Blatt von unten ---------- */
 const ruhigB=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-function zeig(h,bild){ const b=$('#blatt'),neu=!b.open; b.className=bild?'bild':''; b.style.transform=''; b.innerHTML=`<div class="griff" aria-hidden="true"></div><button class="zuk" data-zu aria-label="Schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button><div class="in">${h}</div>`; if(neu){ b.showModal(); b.focus({preventScroll:true}); if(!ruhigB()){ b.classList.add('unten'); b.getBoundingClientRect(); requestAnimationFrame(()=>b.classList.remove('unten')) } } b.scrollTop=0; }
+function zeig(v,h,bild){ const b=$('#blatt'),da=auf(v),neu=!b.open,y=da&&!neu?b.scrollTop:oben().y||0; erwartet.delete('blatt'); nur('blatt'); b.className=bild?'bild':''; b.style.transform=''; b.innerHTML=`<div class="griff" aria-hidden="true"></div><button class="zuk" data-zu aria-label="Schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11"/></svg></button>${Ort.st.length>1?`<button class="zurz" data-zurueck>${I('links')}<span>${nameVon(Ort.st.at(-2))}</span></button>`:''}<div class="in">${h}</div>`; if(neu){ b.showModal(); b.focus({preventScroll:true}); if(!ruhigB()){ b.classList.add('unten'); b.getBoundingClientRect(); requestAnimationFrame(()=>b.classList.remove('unten')) } } b.scrollTop=y; }
 function zuBlatt(){ const b=$('#blatt'); if(!b.open) return; if(ruhigB()) return b.close(); b.style.transform=''; b.classList.add('unten'); setTimeout(()=>{ if(b.classList.contains('unten')){b.classList.remove('unten');b.close()} },240); }
 { const b=$('#blatt'); let y0=null,x0,t0,dy=0,zieh=false; // Blatt mit dem Finger nach unten ziehen
   b.addEventListener('touchstart',e=>{ const t=e.target; if(e.touches.length>1||t.closest('input,textarea,.reihe,.filter')){y0=null;return} y0=b.scrollTop<=0||t.closest('.griff')?e.touches[0].clientY:null; x0=e.touches[0].clientX; t0=Date.now(); dy=0; zieh=false },{passive:true});
   b.addEventListener('touchmove',e=>{ if(y0==null) return; dy=e.touches[0].clientY-y0; if(!zieh){ if(dy<-4||Math.abs(e.touches[0].clientX-x0)>Math.abs(dy)){y0=null;return} if(dy<8) return; zieh=true; b.classList.add('zieht') } e.preventDefault(); b.style.transform=`translateY(${Math.max(0,dy-8)}px)` },{passive:false});
-  const ende=()=>{ if(!zieh) return; zieh=false; y0=null; b.classList.remove('zieht'); dy>140||dy/(Date.now()-t0)>.6&&dy>30?zuBlatt():b.style.transform='' }; b.addEventListener('touchend',ende); b.addEventListener('touchcancel',()=>{dy=0;ende()}); }
+  const ende=()=>{ if(!zieh) return; zieh=false; y0=null; b.classList.remove('zieht'); dy>140||dy/(Date.now()-t0)>.6&&dy>30?zuAlles():b.style.transform='' }; b.addEventListener('touchend',ende); b.addEventListener('touchcancel',()=>{dy=0;ende()}); }
 
 function wegblatt(id){
   const a=weg(id),d=S.tag,f=a.sonne&&fenster(a.sonne),w=tagw(a.wx,d),planb=(a.haupt||PLAN[id])&&TAGE.indexOf(d)%6, drin=vorschlag(d)==id, kehr=PLAN[id]&&plan(id,d).grund, bi=kann3d()&&hat3d(id);
-  zeig(`${bi?poster(a):''}<h1>${a.name}</h1><p class="leise">${[...fakten(a),a.nr&&'Weg '+a.nr,a.wt&&a.frei&&'SAC '+a.wt].filter(Boolean).join(', ')}</p>${anf(a)}${marken(a)}${ampel(a,d)}${a.stelle?`<div class="hinweis gelb" data-stelle><b>Gemessen und ungeklärt</b><ul class="punkte">${a.stelle.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${a.vergl?vergleich(a):''}${problem(a,d)}${a.art=='drin'?'':`<div class="liste">${rega()}</div>`}${fruehRuf(id,d)}${(x=>x?`<p class="acht" data-acht>${x}</p>`:'')(achtung(a,d))}${a.strasse?`<p><b>Strasse:</b> ${a.strasse[0]} <a href="${a.strasse[1]}" target="_blank" rel="noopener">Quelle</a>. <a href="https://www.strassen.gr.ch/" target="_blank" rel="noopener">Strassenzustand jetzt</a></p>`:''}${a.status?`<p data-status><b>Stand:</b> ${a.status[0]} <a href="${a.status[1]}" target="_blank" rel="noopener">Bericht jetzt</a></p>`:''}${a.bahn?`<p data-bahn><b>Bahn:</b> ${a.bahn[0]} <a href="${a.bahn[1]}" target="_blank" rel="noopener">Zeiten</a>, <a href="${a.bahn[2]}" target="_blank" rel="noopener">Preise</a></p>`:''}<p>${a.text}</p>${!bi&&a.gpx?karte(TOUR[a.gpx]?.w||GPX[a.gpx]):''}
+  zeig({art:'tour',id},`${bi?poster(a,1):''}${wechselTour(id)}<h1>${a.name}</h1><p class="leise">${[...fakten(a),a.nr&&'Weg '+a.nr,a.wt&&a.frei&&'SAC '+a.wt].filter(Boolean).join(', ')}</p>${anf(a)}${marken(a)}${ampel(a,d)}${a.stelle?`<div class="hinweis gelb" data-stelle><b>Gemessen und ungeklärt</b><ul class="punkte">${a.stelle.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${a.vergl?vergleich(a):''}${problem(a,d)}${a.art=='drin'?'':`<div class="liste">${rega()}</div>`}${fruehRuf(id,d)}${(x=>x?`<p class="acht" data-acht>${x}</p>`:'')(achtung(a,d))}${a.strasse?`<p><b>Strasse:</b> ${a.strasse[0]} <a href="${a.strasse[1]}" target="_blank" rel="noopener">Quelle</a>. <a href="https://www.strassen.gr.ch/" target="_blank" rel="noopener">Strassenzustand jetzt</a></p>`:''}${a.status?`<p data-status><b>Stand:</b> ${a.status[0]} <a href="${a.status[1]}" target="_blank" rel="noopener">Bericht jetzt</a></p>`:''}${a.bahn?`<p data-bahn><b>Bahn:</b> ${a.bahn[0]} <a href="${a.bahn[1]}" target="_blank" rel="noopener">Zeiten</a>, <a href="${a.bahn[2]}" target="_blank" rel="noopener">Preise</a></p>`:''}<p>${a.text}</p>${!bi&&a.gpx?karte(TOUR[a.gpx]?.w||GPX[a.gpx]):''}
   ${planb?`<div class="fuss">${drin?`<p>${I('tag')}Eingeplant für ${WTL[wtag(d)]}</p>`:`<button class="knopf${offi(a)&&!(lstufe(a)>=4&&!lAlt()&&a.art!='drin')?" voll":""} breit" data-pin="${id}">Für ${WTL[wtag(d)]} einplanen</button>`}</div>`:''}
   <h2>Am ${WTL[wtag(d)]}</h2><p>${w?warum(a,d):'Noch keine Wetterdaten für diesen Tag.'}</p>${f?`<p>Über dem Grat steht die Sonne in ${ORT[a.sonne]} etwa von ${uhr(f[0])} bis ${uhr(f[1])} Uhr.</p>`:''}${PLAN[id]?`<div data-abl>${ablauf(id,d)}</div>${kehr?`<label class="eing"><span>${d==jetzt().tag?'Heute':'An diesem Tag'} noch etwas vor? Zurück in Innerferrera bis</span><input type="time" id="termin" value="${termin(d)}"></label>`:''}`+schlaf(id,d):''}${passTeil(a,d)}${TOUR[id]?profilW(id):''}${unterwegs(id)}${naturTeil(id)}${mitSchuh(a)?`<h2>${eigen()?'Schneeschuhe':'Schneeschuhe holen'}</h2><p>${leihText(a)}</p>${eigen()?'':leihTel(a)}<button class="knopf" data-geraet>Mieten oder kaufen?</button>`:''}${a.mit?`<h2>Mitnehmen</h2><ul class="punkte">${a.mit.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
   <h2>Gut zu wissen</h2><ul class="punkte" data-wissen>${wissen(a,d).map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="liste">${reihe(`data-ueb="${a.ruhe}"`,'atem','Übung: '+UEBUNG[a.ruhe][0],UEBUNG[a.ruhe][1]+' Minuten')}${a.tel?rtel(a.tel[1],a.tel[0]+' anrufen'):''}${a.link?rlink(a.link[1],a.link[0],'','info'):''}${TOUR[id]?reihe(`data-gpx="${id}"`,'weg','Spur als GPX','Für Garmin Connect und andere Karten'):''}</div>`,bi);
-  S.blatt=id; lagenAn(a); profilMal();
+  lagenAn(a); profilMal();
 }
-const pass=()=>{S.blatt=null;zeig(`<h1>Das steckt im Via Mia Pass</h1><p>Ab der ersten Nacht fährst du Bus und Bahn in der Region gratis, auch die Seilbahn von Rhäzüns nach Feldis. Der Zug von Thusis nach Bergün kostet extra.</p><h2>Einmal je Aufenthalt</h2><div class="passl">${Object.entries(PASS).map(([k,v])=>`<div><p><b>${v[0]}</b><br><small class="leise">${passWeg(k)?`Schon benutzt. ${v[1]}.`:'Gratis'}</small></p><button class="knopf" data-passk="${k}" aria-pressed="${passWeg(k)}">${passWeg(k)?'Doch nicht':'Benutzt'}</button></div>`).join('')}</div><p class="klein leise">Dazu kommen Schlittenmiete in Feldis und Sarn und mehrere kleine Museen. Zur Kirche und Ausstellung in Zillis gibt es 20 % Rabatt.</p><div class="liste">${rlink('https://app.viamiapass.com','Pass öffnen','app.viamiapass.com')}${rlink('https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html','Ganze Liste','viamala.ch')}</div>`)};
+const pass=()=>{zeig({art:'pass'},`<h1>Das steckt im Via Mia Pass</h1><p>Ab der ersten Nacht fährst du Bus und Bahn in der Region gratis, auch die Seilbahn von Rhäzüns nach Feldis. Der Zug von Thusis nach Bergün kostet extra.</p><h2>Einmal je Aufenthalt</h2><div class="passl">${Object.entries(PASS).map(([k,v])=>`<div><p><b>${v[0]}</b><br><small class="leise">${passWeg(k)?`Schon benutzt. ${v[1]}.`:'Gratis'}</small></p><button class="knopf" data-passk="${k}" aria-pressed="${passWeg(k)}">${passWeg(k)?'Doch nicht':'Benutzt'}</button></div>`).join('')}</div><p class="klein leise">Dazu kommen Schlittenmiete in Feldis und Sarn und mehrere kleine Museen. Zur Kirche und Ausstellung in Zillis gibt es 20 % Rabatt.</p><div class="liste">${rlink('https://app.viamiapass.com','Pass öffnen','app.viamiapass.com')}${rlink('https://viamala.ch/via-mia-pass/leistungen-viamala-inklusiv.html','Ganze Liste','viamala.ch')}</div>`)};
 const rueck=()=>`<h2>Rückreise</h2><table class="werte"><tr><th scope="col">Innerferrera</th><th scope="col">Chur</th><th scope="col">Zürich</th></tr>${RUECK.map(r=>`<tr>${r.map(z=>`<td>${z||'–'}</td>`).join('')}</tr>`).join('')}</table><p class="klein leise">Abfahrt in Innerferrera, Ankunft in Chur und Zürich.</p><div class="liste">${rlink('https://www.sbb.ch/de','SBB-Fahrplan')}</div>`;
 
-// Drei Alternativen zum heutigen Vorschlag, geordnet nach Wetter und Lage
-function andere(){ const d=S.tag,c=vorschlag(d),n=jetzt(),H=WEGE.filter(a=>a.haupt&&a.id!=c&&planbar(a,d)).filter(a=>{const p=plan(a.id,d),b=p.S.find(x=>x.z);return p.ok&&(d!=n.tag||a.ort=='inn'||b&&zuMin(b.z)>=n.min)}).map(a=>[a,punkte(a,d)]).sort((p,q)=>q[1]-p[1]).slice(0,3);
-  zeig(`<h1>Andere Tour für ${WTL[wtag(d)]}</h1><p class="leise">${H.length?'Diese passen am besten zum Wetter. Tippe eine an und plane sie dort ein.':'Für heute passt keine andere Tour mehr in den Tag.'}</p><div class="touren">${H.map(x=>karteW(x[0])).join('')}</div><button class="knopf" data-tab="raus">Weitere Touren ansehen</button>`); S.blatt=null; }
-
 /* ---------- Atmen ---------- */
-function atmen(min,u){ $('#blatt').open&&$('#blatt').close(); const c=ctx();c.resume(); const D=$('#atem');
+function atmen(min,u){ auf({art:'atem'}); nur('atem'); const c=ctx();c.resume(); const D=$('#atem');
   D.innerHTML=`<div class="buehne ganz"></div><div id="nebel"></div><div class="t" aria-live="off"><b id="aw">${u?u[0]:'Komm an'}</b><p id="at">${u?u[2]:'Schultern sinken lassen. Der Nebel gibt den Takt vor.'}</p></div><div class="u"><button class="knopf" data-ende>Beenden</button></div>`;
   D.showModal(); D.focus(); const gl=Szene.zeig(D.querySelector('.buehne'),'platta',{tag:'2026-12-29',min:996,wolke:.05,schnee:0,nebel:.12}); D.classList.toggle('ohne',!gl); glocke(); const start=Date.now()+(u?14000:5000),ende=start+min*6e4; navigator.wakeLock?.request('screen').then(w=>A?A.w=w:w.release()).catch(()=>{});
   let r=0; const st=ruhigB(), fluss=()=>{ if(!A) return; const n=Date.now(); if(gl&&n>=start&&n<ende){ const t=(n-start)%1e4,x=t<4000?t/4000:1-(t-4000)/6000; Szene.setz({nebel:.12+.80*(x*x*(3-2*x))}) } r=setTimeout(()=>requestAnimationFrame(fluss),st?120:33) };
   A={i:setInterval(()=>{const n=Date.now();if(n<start)return;if(n>=ende){glocke();$('#aw').textContent='Fertig';$('#at').textContent='Bleib noch einen Moment, bevor du aufstehst.';$('[data-ende]').textContent='Schliessen';clearInterval(A.i);return}
     const ein=(n-start)%1e4<4000;if(A.p!==ein){A.p=ein;$('#aw').textContent=ein?'Ein':'Aus';if(!u)$('#at').textContent='';const g=$('#nebel');g.style.transitionDuration=ein?'4s':'6s';g.style.transform=`translateY(${ein?20:78}%)`}},100)}; fluss(); }
-function atemEnde(){if(!A)return;clearInterval(A.i);A.w?.release?.();A=null;$('#atem').open&&$('#atem').close();buehneNach()}
+function atemEnde(){if(!A)return;clearInterval(A.i);A.w?.release?.();A=null;buehneNach()}
 
 /* ---------- Steuerung ---------- */
 const TAB={heute:['Heute','<path d="M2.500 19 9 8l4 6 3-4 5.500 9Z"/><circle cx="17.500" cy="5" r="2"/>',heute],raus:['Touren','<path d="M12 21.500v-18M12 5h6.500L21 7.500 18.500 10H12M12 12.500H6L3.500 15 6 17.500h6"/>',raus],essen:['Essen','<path d="M3.500 11.500h17a8.500 8.500 0 0 1-17 0ZM9 8c0-1.800 1.600-1.800 1.600-3.500M13.500 8c0-1.800 1.600-1.800 1.600-3.500"/>',essen],ruhe:['Ruhe','<path d="M3 9.500c3-3 6 3 9 0s6-1 9 0M3 14.500c3-3 6 3 9 0s6-1 9 0"/>',ruhe],live:['Live','<path d="M12 13.500v7.500M8.500 16.500a5 5 0 1 1 7 0M5.500 19a9 9 0 1 1 13 0"/><circle cx="12" cy="13" r="1"/>',live]};
@@ -1959,16 +2132,16 @@ const merk=()=>{ const e=document.activeElement; if(!e?.matches('main button,#ta
 function mal(oben){ const fok=merk(); if(!TAB[S.tab]) S.tab='heute'; const y=scrollY,f=$('.filter')?.scrollLeft,app=$('#app'),alt=app.dataset.tab; app.innerHTML=TAB[S.tab][2](); app.dataset.tab=S.tab; if(alt&&alt!=S.tab&&!ruhigB()){app.classList.remove('rein');app.getBoundingClientRect();app.classList.add('rein')}
   $('#tabs').innerHTML=Object.entries(TAB).map(([k,v])=>`<button data-tab="${k}" ${k==S.tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${v[1]}</svg>${v[0]}</button>`).join(''); scrollTo(0,oben?0:y); if(f&&$('.filter')) $('.filter').scrollLeft=f; const an=$('.filter [aria-pressed=true]'); if(an&&oben) an.parentNode.scrollLeft=an.offsetLeft-20; buehneNach(); if(S.tab=='live'){tafel();kurveText()} if(fok) $(fok)?.focus({preventScroll:true}); }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button,a'); if(e.target.id=='blatt') return zuBlatt(); if(!b) return; const x=b.dataset;
-  if(x.tab){if($('#blatt').open)$('#blatt').close();if(x.tab==S.tab) return scrollTo({top:0,behavior:ruhigB()?'auto':'smooth'});S.tab=x.tab;zeitWahl=null;history.replaceState(null,'','#'+x.tab);mal(1);if('lawine' in x)$('#lawinen')?.scrollIntoView()} else if(x.tag){if('hoch' in x)scrollTo(0,0);const t=$('#buch');t&&buch(t);S.tag=x.tag;zeitWahl=null;mal()} else if(x.weg){ if(x.am&&x.am!=S.tag){S.tag=x.am;mal()} wegblatt(x.weg) } else if(x.berg) berg(x.berg); else if('klein' in x){S.tab='raus';S.filter='klein';S.q='';history.replaceState(null,'','#raus');mal(1);$('div.filter').scrollIntoView()} else if('flachort' in x) flachOrt(); else if('speichern' in x) speichern(); else if('zu' in x) zuBlatt(); else if(x.fi){S.filter=x.fi;mal();if('hin' in x)$('div.filter').scrollIntoView();const f=$('.filter'),a=$('.filter [aria-pressed=true]');f.scrollLeft=a.offsetLeft-20}
-  else if(x.ess) essblatt(x.ess); else if(x.gang) gang(x.gang); else if('cirqa' in x) cirqa(); else if('ivan' in x) ivAn(); else if('ivaus' in x){localStorage.removeItem('br.iv');localStorage.removeItem('br.ivd');Object.keys(localStorage).filter(k=>k.startsWith('br.spur.')&&!eigene().some(y=>'br.spur.'+y.id==k)).forEach(k=>localStorage.removeItem(k));G=null;gFehler=0;cirqa('Die Verbindung ist getrennt, der Schlüssel gelöscht.');mal()} else if(x.kal) kalenderRaus(x.kal); else if('verleih' in x) verleih(); else if('lw' in x){ohneTour();lawWissen(x.lw)} else if(x.bul){ohneTour();bulBlatt(x.bul)} else if('tiere' in x) tiere(); else if('dunkel' in x) dunkel(); else if(x.natur){wegblatt(x.natur);const h=[...document.querySelectorAll('#blatt h2')].find(h=>h.textContent=='Mit Fernglas und Kamera');if(h)$('#blatt').scrollTop=h.offsetTop-28}
-  else if('pass' in x) pass(); else if(x.passk){LS.set('pass',{...LS.get('pass',{}),[x.passk]:!passWeg(x.passk)});S.blatt?wegblatt(S.blatt):pass()} else if(x.steht){const v=LS.get('steht',{}),l=v[S.tag]||[];LS.set('steht',{...v,[S.tag]:l.includes(x.steht)?l.filter(y=>y!=x.steht):[...l,x.steht]});wegblatt(S.blatt)} else if('geraet' in x) geraet(); else if(x.ueb) atmen(UEBUNG[x.ueb][1],UEBUNG[x.ueb]); else if(x.atemmin){LS.set('atemmin',+x.atemmin);mal()} else if(x.atem) atmen(+x.atem); else if('ende' in x) atemEnde();
+  const b=e.target.closest('button,a'); if(e.target.id=='blatt') return zuAlles(); if(!b) return; const x=b.dataset;
+  if(x.tab){const da=x.tab==S.tab;if(da&&!oben()&&!x.ziel) return scrollTo({top:0,behavior:ruhigB()?'auto':'smooth'});zuTab(x.tab);if(!da)mal(1);if(x.ziel)$('#'+x.ziel)?.scrollIntoView()} else if(x.tag){if('hoch' in x)scrollTo(0,0);const t=$('#buch');t&&buch(t);S.tag=x.tag;zeitWahl=null;mal()} else if(x.weg){ if(x.am&&x.am!=S.tag){S.tag=x.am;mal()} wegblatt(x.weg) } else if(x.berg) berg(x.berg); else if('klein' in x){zuTab('raus');S.filter='klein';S.q='';mal(1);$('div.filter').scrollIntoView()} else if('flachort' in x) flachOrt(); else if('speichern' in x) speichern(); else if('zu' in x) zuAlles(); else if('zurueck' in x) zurueck(); else if(x.fi){S.filter=x.fi;mal();if('hin' in x)$('div.filter').scrollIntoView();const f=$('.filter'),a=$('.filter [aria-pressed=true]');f.scrollLeft=a.offsetLeft-20}
+  else if(x.ess) essblatt(x.ess); else if(x.gang) gang(x.gang); else if('cirqa' in x) cirqa(); else if('ivan' in x) ivAn(); else if('ivaus' in x){localStorage.removeItem('br.iv');localStorage.removeItem('br.ivd');Object.keys(localStorage).filter(k=>k.startsWith('br.spur.')&&!eigene().some(y=>'br.spur.'+y.id==k)).forEach(k=>localStorage.removeItem(k));G=null;gFehler=0;cirqa('Die Verbindung ist getrennt, der Schlüssel gelöscht.');mal()} else if(x.kal) kalenderRaus(x.kal); else if('lw' in x) lawWissen(x.lw); else if(x.bul) bulBlatt(x.bul); else if('tiere' in x) tiere(); else if('dunkel' in x) dunkel(); else if(x.natur){wegblatt(x.natur);const h=[...document.querySelectorAll('#blatt h2')].find(h=>h.textContent=='Mit Fernglas und Kamera');if(h)$('#blatt').scrollTop=h.offsetTop-28}
+  else if('pass' in x) pass(); else if(x.passk){LS.set('pass',{...LS.get('pass',{}),[x.passk]:!passWeg(x.passk)});S.blatt?wegblatt(S.blatt):pass()} else if(x.steht){const v=LS.get('steht',{}),l=v[S.tag]||[];LS.set('steht',{...v,[S.tag]:l.includes(x.steht)?l.filter(y=>y!=x.steht):[...l,x.steht]});wegblatt(S.blatt)} else if('geraet' in x) geraet(); else if(x.ueb) atmen(UEBUNG[x.ueb][1],UEBUNG[x.ueb]); else if(x.atemmin){LS.set('atemmin',+x.atemmin);mal()} else if(x.atem) atmen(+x.atem); else if('ende' in x) zurueck();
   else if(x.klang){klang(x.klang);document.querySelectorAll('[data-klang]').forEach(q=>q.setAttribute('aria-pressed',K.art==q.dataset.klang))} else if(x.halt){S.halt=x.halt;mal()} else if(x.ww){S.ww=x.ww;mal()} else if(x.schuhe){LS.set('schuhe',x.schuhe=='1');geraet()} else if(x.auto){LS.set('auto',x.auto=='1');mal()}
   else if('neu' in x){b.classList.add('laedt');Promise.all([wetter(),lawine()]).then(()=>mal())}
   else if(x.gpx) gpx(x.gpx); else if(x.lage){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');lagen()}
   else if(x.frueh){setzFrueh(S.tag,x.frueh=='1');$('#blatt').open?wegblatt(S.blatt):mal()}
-  else if(x.pin){if(nurFrueh(x.pin,S.tag))setzFrueh(S.tag,'tour');else if(LS.get('fruehT',{})[S.tag]=='tour')setzFrueh(S.tag,false);setz(S.tag,x.pin);$('#blatt').close();S.tab='heute';mal(1)}
-  else if('anders' in x) andere(); else if('rangl' in x){S.tab='raus';S.filter='alle';S.q='';history.replaceState(null,'','#raus');mal(1);$('[data-rang]').previousElementSibling.previousElementSibling.scrollIntoView()} else if('leer' in x){S.q='';const i=$('#suche');i.value='';suchMal();i.focus({preventScroll:true})} else if('ueberall' in x){S.filter='alle';mal();$('.filter').scrollLeft=0} else if('ganz' in x){S.ganz=1;mal()} else if('dreh' in x){const s=sortW();LS.set('sort',{k:s.k,ab:!s.ab});mal();$('[data-dreh]')?.focus({preventScroll:true})} else if('spaeter' in x){LS.set('versatz',x.spaeter?{d:S.tag,id:$('#blatt').open&&S.blatt||vorschlag(S.tag),z:x.spaeter,so:x.so?1:0}:{});$('#blatt').open&&S.blatt?wegblatt(S.blatt):mal()}
+  else if(x.pin){if(nurFrueh(x.pin,S.tag))setzFrueh(S.tag,'tour');else if(LS.get('fruehT',{})[S.tag]=='tour')setzFrueh(S.tag,false);setz(S.tag,x.pin);zuTab('heute');mal(1)}
+  else if('passt' in x){zuTab('raus');S.filter='passt';S.q='';mal(1);$('#tourl').scrollIntoView()} else if('rangl' in x){zuTab('raus');S.filter='alle';S.q='';mal(1);$('[data-rang]').previousElementSibling.previousElementSibling.scrollIntoView()} else if('leer' in x){S.q='';const i=$('#suche');i.value='';suchMal();i.focus({preventScroll:true})} else if('ueberall' in x){S.filter='alle';mal();$('.filter').scrollLeft=0} else if('ganz' in x){S.ganz=1;mal()} else if('dreh' in x){const s=sortW();LS.set('sort',{k:s.k,ab:!s.ab});mal();$('[data-dreh]')?.focus({preventScroll:true})} else if('spaeter' in x){LS.set('versatz',x.spaeter?{d:S.tag,id:$('#blatt').open&&S.blatt||vorschlag(S.tag),z:x.spaeter,so:x.so?1:0}:{});$('#blatt').open&&S.blatt?wegblatt(S.blatt):mal()}
   else if('teilen' in x){const t=LS.get('buch',{}),s=TAGE.filter(d=>t[d]).map(d=>`${lang(d)}\n${FRAGE[d]}\n${t[d]}`).join('\n\n');navigator.share?navigator.share({text:s}).catch(()=>{}):navigator.clipboard?.writeText(s).then(()=>b.textContent='Kopiert')}
   else if('ort' in x){const m=$('#ortmsg');m.textContent='Suche deinen Standort.';navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{const [X,Y]=K2.z0(p.coords.latitude,p.coords.longitude,K2.z),u=X-K2.ox,v=Y-K2.oy,r=$('.karte').getBoundingClientRect();if(u<0||v<0||u>r.width||v>r.height){m.textContent='Du bist ausserhalb dieses Kartenausschnitts.'}else{$('#ich').setAttribute('cx',u);$('#ich').setAttribute('cy',v);m.textContent=`Blau bist du, auf etwa ${R(p.coords.accuracy)} m genau.`}},()=>m.textContent='Kein Standort. Erlaube den Zugriff in den Einstellungen.',{enableHighAccuracy:true,timeout:15000}):m.textContent='Dieses Gerät gibt keinen Standort her.'}
 });
@@ -1997,7 +2170,7 @@ document.addEventListener('visibilitychange',()=>{finger=0;!document.hidden&&fri
 document.addEventListener('change',e=>{ if(e.target.id!='termin'||!S.blatt) return; const a=weg(S.blatt),d=S.tag; LS.set('termin',{...LS.get('termin',{}),[d]:e.target.value});
   $('#blatt [data-abl]').innerHTML=ablauf(a.id,d); $('#blatt [data-wissen]').innerHTML=wissen(a,d).map(x=>`<li>${x}</li>`).join(''); const h=$('#blatt [data-acht]'); if(h) h.textContent=achtung(a,d); });
 document.addEventListener('change',e=>{ if(e.target.id=='sort'){ LS.set('sort',{k:e.target.value}); mal(); $('#sort')?.focus({preventScroll:true}) } });
-mal(1); frisch(); setTimeout(()=>nachladen().catch(()=>{}),12000);
+mal(1); navStart(); frisch(); setTimeout(()=>nachladen().catch(()=>{}),12000);
 addEventListener('resize',()=>buehneNach());
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>

@@ -40,7 +40,7 @@ async def main():
             assert await pg.locator('#app a[href^="tel:"]').count() >= 1, 'Rufbus fehlt'
             # Telefonnummern: jede aus TEL ist noch antippbar. edel (Gasthaus Edelweiss, erst ab Januar offen) hatte nie einen Knopf
             H = await pg.evaluate("""(()=>{const s=new Set(),n=()=>document.querySelectorAll('a[href^="tel:"]').forEach(a=>s.add(a.getAttribute('href').slice(4)));
-              for(const t of ['heute','raus','essen','live']){S.tab=t;mal();n()} for(const a of WEGE){wegblatt(a.id);n()} for(const e of ESSEN){essblatt(e.id);n()} verleih();n();geraet();n();dunkel();n();for(const d of TAGE){S.tag=d;for(const k in {heute:1,ruhe:1}){S.tab=k;mal();n()}dunkel();n()}
+              for(const t of ['heute','raus','essen','live']){S.tab=t;mal();n()} for(const a of WEGE){wegblatt(a.id);n()} for(const e of ESSEN){essblatt(e.id);n()} geraet();n();dunkel();n();for(const d of TAGE){S.tag=d;for(const k in {heute:1,ruhe:1}){S.tab=k;mal();n()}dunkel();n()}
               return {fehlt:Object.entries(TEL).filter(([k,v])=>k!='edel'&&!s.has(v)).map(x=>x[0]),haus:ESSEN.filter(e=>e.tel).length,n:s.size}})()"""); print('Anrufe:', H); assert not H['fehlt'], H
         await pg.close(); print('Fehler:', er); assert not er; await b.close(); print('gut')
 asyncio.run(main())
