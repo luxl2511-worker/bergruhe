@@ -1,6 +1,9 @@
+// Punkte entlang der Touren mit Lage, Bild und Text.
+
+
 // Orte mit Koordinaten aus OpenStreetMap (© Mitwirkende, ODbL), Alpenrose und Bad aus der Adresssuche von swisstopo.
 // f = Foto aus daten/fotos.json, c = Webcam aus CAMS. p kann auch 'hoch' (höchster Punkt der Spur) sein.
-const ORTE = {
+export const ORTE = {
  inn:{n:'Innerferrera',p:[46.52107,9.44307],f:'inn',t:'Hier wohnst du. Die Alpenrose steht mitten im Dorf, das Postauto hält vor dem Haus.'},
  bruecke:{n:'Hängebrücke',p:[46.51525,9.45033],t:'70 Meter lang, über den Ragn da Ferrera. Bleib in der Mitte stehen und hör dem Wasser zu.'},
  puert:{n:'Pürt',p:[46.46511,9.52575],f:'puert',t:'Dunkle Walserhäuser an der Strasse. Hier hält das Postauto.'},
@@ -53,7 +56,7 @@ const ORTE = {
  kino:{n:'Kino Rätia',p:[46.69559,9.43902],t:'Obere Stallstrasse 14 in Thusis.'}
 };
 // Reihenfolge entlang der Tour
-const HALTE = {
+export const HALTE = {
  obergada:['puert','obergada'], avers:['puert','juppa','juf','jufalp'], rhein:['sufers','sufnersee','burg','spluegen','medels','nufenen','hinter'],
  libi:['mathon','licht','libi','dros','tipi'], tanatzfrueh:['tan','bodma','gondel','spluegen'], schams:['andeer','clugin','donat','zillis','bad'], panell:['gondel','panell'],
  flue:['juf','flue'], dreib:['mutta','dreib'], pradasch:['prada','dreib'], sanb:['sbdorf','sbpass'], rappa:['mathon','rappa','lohn'], faller:['juf','faller'], suretta:['spluegen','surettasee'], bles:['croet','ramsa','merla','bles'], cap:['cresta','lezi'], macsur:['croet','macsur'], bergalga:['juppa','cawetta','vberg','nuewa'], juf:['puert','juppa','juf'],

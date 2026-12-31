@@ -1,9 +1,12 @@
+// Alle Texte und Angaben zu Touren, Gasthäusern, Übungen und Tagen.
+
+
 // Inhalte. Quellen und Stand: daten/FAKTEN.md
-const TAGE = ['2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
-const ORT = { and:'Andeer', aus:'Ausserferrera', inn:'Innerferrera', cro:'Cröt', cre:'Cresta', pue:'Pürt', jup:'Juppa', juf:'Juf', spl:'Splügen', mat:'Mathon', suf:'Sufers', hin:'Hinterrhein', sbe:'San Bernardino', fed:'Feldis, Sesselbahn', loh:'Lohn', fur:'San Bernardino, Du Lagh', era:'Lenzerheide, Rothornbahn', spo:'Lenzerheide, Val Sporz', spu:'Brambrüesch, Bergstation', rog:'Parsonz', ten:'Tenna', dum:'Wergenstein', gla:'Tschappina, Glaspass', mel:'Lantsch', sar:'Sarn, Lescha', bgn:'Bergün', nuf:'Nufenen', dal:'Präz, Dalin', tem:'Tenna, Mitte', thu:'Thusis', zil:'Zillis', gug:'Alp Güglia am Julier', prd:'Churwalden, Bergbahnen' };
-const PKT = { and:[46.6035,9.4262,985], inn:[46.5211,9.4429,1475], juf:[46.4535,9.5482,2020], tan:[46.5307,9.3150,2150], mat:[46.6479,9.4000,2008], rhw:[46.5520,9.3190,1460], drb:[46.7966,9.4950,2120], sbe:[46.4958,9.1711,2066], sbd:[46.4500,9.1980,1700], lzh:[46.7350,9.5600,1700], sav:[46.6100,9.5800,1650], saf:[46.7100,9.3400,1950], dar:[46.6245,9.7800,2400], gug:[46.4830,9.7520,2700] };
-const TEL = { prad:'+41813562180', balzer:'+41813562558', sarn:'+41816512881', darlux:'+41814071152', mark:'+41814071165', pesko:'+41813851010', brambus:'+41812501946', capri:'+41816307172', beverin:'+41816511323', safien:'+41816306016', alp:'+41816671213', dettli:'+41816671166', bad:'+41816611878', post:'+41816611126', cap:'+41816508822', walser:'+41816671128', bergalga:'+41816671168', edel:'+41816611827', fravi:'+41816600101', bahn:'+41816509010', guide:'+41791023365', info:'+41816509030', splsport:'+41816641919', tipi:'+41794595059', munt:'+41765480126', jufedel:'+41816671134', suretta:'+41816509550', boden:'+41816509090', avers:'+41816508800', feldis:'+41816551000', fullski:'+41768341669', lumbreida:'+41918321567', mutta:'+41816301558', speluca:'+41815521100', banzer:'+41816512038', rufbus:'+41848000848' };
-const WEGE = [
+export const TAGE = ['2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02'];
+export const ORT = { and:'Andeer', aus:'Ausserferrera', inn:'Innerferrera', cro:'Cröt', cre:'Cresta', pue:'Pürt', jup:'Juppa', juf:'Juf', spl:'Splügen', mat:'Mathon', suf:'Sufers', hin:'Hinterrhein', sbe:'San Bernardino', fed:'Feldis, Sesselbahn', loh:'Lohn', fur:'San Bernardino, Du Lagh', era:'Lenzerheide, Rothornbahn', spo:'Lenzerheide, Val Sporz', spu:'Brambrüesch, Bergstation', rog:'Parsonz', ten:'Tenna', dum:'Wergenstein', gla:'Tschappina, Glaspass', mel:'Lantsch', sar:'Sarn, Lescha', bgn:'Bergün', nuf:'Nufenen', dal:'Präz, Dalin', tem:'Tenna, Mitte', thu:'Thusis', zil:'Zillis', gug:'Alp Güglia am Julier', prd:'Churwalden, Bergbahnen' };
+export const PKT = { and:[46.6035,9.4262,985], inn:[46.5211,9.4429,1475], juf:[46.4535,9.5482,2020], tan:[46.5307,9.3150,2150], mat:[46.6479,9.4000,2008], rhw:[46.5520,9.3190,1460], drb:[46.7966,9.4950,2120], sbe:[46.4958,9.1711,2066], sbd:[46.4500,9.1980,1700], lzh:[46.7350,9.5600,1700], sav:[46.6100,9.5800,1650], saf:[46.7100,9.3400,1950], dar:[46.6245,9.7800,2400], gug:[46.4830,9.7520,2700] };
+export const TEL = { prad:'+41813562180', balzer:'+41813562558', sarn:'+41816512881', darlux:'+41814071152', mark:'+41814071165', pesko:'+41813851010', brambus:'+41812501946', capri:'+41816307172', beverin:'+41816511323', safien:'+41816306016', alp:'+41816671213', dettli:'+41816671166', bad:'+41816611878', post:'+41816611126', cap:'+41816508822', walser:'+41816671128', bergalga:'+41816671168', edel:'+41816611827', fravi:'+41816600101', bahn:'+41816509010', guide:'+41791023365', info:'+41816509030', splsport:'+41816641919', tipi:'+41794595059', munt:'+41765480126', jufedel:'+41816671134', suretta:'+41816509550', boden:'+41816509090', avers:'+41816508800', feldis:'+41816551000', fullski:'+41768341669', lumbreida:'+41918321567', mutta:'+41816301558', speluca:'+41815521100', banzer:'+41816512038', rufbus:'+41848000848' };
+export const WEGE = [
  { id:'avers', ger:['spikes'], g:'tag', grp:'juf', gast:1, lang:1, haupt:1, name:'Grosser Avers-Tag', nr:'375', art:'offen', wx:'juf', ort:'pue', gpx:'avers', zeit:'4 h 40', km:13.2, hm:560, spaet:{zeit:'3 h 50',km:11.1,hm:440},
    kurz:'Von Pürt zu Fuss durchs ganze Hochtal bis Juf und weiter zur Jufer Alp auf 2250 m.',
    text:'Du gehst am Averser Rhein entlang das ganze Hochtal hinauf. Startest du früh, kommt vorher Obergada mit dem Sonnenaufgang dazu. Hinter Juf führt der Weg noch drei Kilometer in den Talschluss. Dort ist kein Haus mehr.',
@@ -503,7 +506,7 @@ const WEGE = [
    wissen:['Mit dem Postauto heimwärts zählt der letzte Kurs ab Thusis um 18:35. Danach fährt nur der Rufbus, den du vorher anmelden musst.'], ruhe:'schauen' }
 ];
 // Offiziell: von SAC, SchweizMobil, Tourismus oder swisstopo als Winter-, Schneeschuh- oder Skiroute geführt. Wer hier fehlt, gilt als nicht bestätigt. [wer, Adresse falls die Tour keinen link hat]
-const WWK='https://map.geo.admin.ch/?layers=ch.astra.winterwanderwege', OFF = {
+export const WWK='https://map.geo.admin.ch/?layers=ch.astra.winterwanderwege', OFF = {
  avers:['Winterwege bei SchweizMobil'], rhein:['Winterwege bei SchweizMobil'], libi:['Winterweg bei SchweizMobil'], bergalga:['Winterweg bei SchweizMobil'], juf:['Winterweg bei SchweizMobil'], puertjuppa:['Winterweg bei SchweizMobil','https://schweizmobil.ch/de/winterwandern/route-375'],
  obergada:['Winterweg im Bundesverzeichnis',WWK], schams:['Winterwege im Bundesverzeichnis',WWK], tanatzfrueh:['Winterwege im Bundesverzeichnis',WWK], tanatz:['Winterweg im Bundesverzeichnis',WWK],
  panell:['Schneeschuhtrail bei SchweizMobil'], dreib:['Signalisierter Schneeschuhtrail','https://www.graubuenden.ch/de/touren/rundtour-feldis-dreibuendenstein-gr-5'], pradasch:['Signalisierter Schneeschuhtrail'], sanb:['Signalisierter Schneeschuhtrail'], furestin:['Signalisierter Schneeschuhtrail'], eravedra:['Signalisierter Schneeschuhtrail'], sporz:['Signalisierter Schneeschuhtrail'], spundis:['Signalisierter Schneeschuhtrail','https://www.graubuenden.ch/de/touren/534-spundis-trail-gr-7'], roggi:['Signalisierter Schneeschuhtrail'], tenna:['Signalisierter Schneeschuhtrail'], meltger:['Signalisierter Schneeschuhtrail'],
@@ -515,7 +518,7 @@ const WWK='https://map.geo.admin.ch/?layers=ch.astra.winterwanderwege', OFF = {
  feldisrund:['Winterweg bei SchweizMobil'], sarnrund:['Winterweg bei Graubünden Ferien'], glaserrund:['Winterweg bei Graubünden Ferien'], tguma:['Skitour des SAC, Stufe L'], guggernuell:['Skitour des SAC, Stufe WS'], darlux:['Signalisierter Schneeschuhtrail'],
  schlitten:['Schlittelweg bei Graubünden Ferien','https://www.graubuenden.ch/de/touren/schlittelweg-avers-croet'], rodel:['Schlittelbahn bei Graubünden Ferien','https://www.graubuenden.ch/de/touren/schlittelbahn-spluegen'], eis:['Kurs mit Bergführer'], schneeschuh:['Tour mit Bergführer'] };
 // Via Mia Pass: was je Aufenthalt einmal gratis ist. Quelle viamala.ch, daten/bahnen.md. [Name, Preis ohne Pass, Touren]
-const PASS = {
+export const PASS = {
  tan:['Gondel Tanatzhöhi, hin und zurück','Die einfache Fahrt kostet CHF 17',['tanatz','tanatzfrueh','guggernuell']],
  mutta:['Sesselbahn Feldis, hin und zurück','Hin und zurück kostet sie CHF 19',['feldisrund','dreib','fulhorn']],
  sarn:['Sesselbahn Sarn, hin und zurück','Hin und zurück kostet sie CHF 19',['sarnrund','tguma','grattguma']],
@@ -524,7 +527,7 @@ const PASS = {
  schl:['Schlittenmiete bei Splügen Sport','Den Preis sagt dir Splügen Sport',['rodel']],
  kino:['Ein Film im Kino Rätia in Thusis','Den Preis sagt dir das Kino',['kino']],
  museum:['Museum Rheinwald in Splügen','Den Preis siehst du vor Ort',[]] };
-const ESSEN = [
+export const ESSEN = [
  { id:'alp', p:[46.52107,9.44307], bild:'https://alpenroseferrera.ch/s3/b/wsw.website.8929/public/images/pages/20240209-190914-edit.jpeg', q:'alpenroseferrera.ch', name:'Gasthaus Alpenrose', ort:'Innerferrera, im Haus', tel:'alp', auf:{0:[9,17],3:[9,18],4:[9,18],5:[9,21],6:[9,21]}, extra:{'2026-12-31':'Silvestermenü ab 19 Uhr'},
    iss:'Steinbock-Cannelloni (26.50), Hirschburger mit Hirsch aus Innerferrera (30), Rindsragout mit Steinpilzen (35.50). Vegetarisch: Randenrisotto (25.50).', gut:'Fleisch und Käse kommen aus dem Tal, das Brot ruht 48 Stunden.', satz:'Warme Küche 11.30 bis 19.30 Uhr, abends mit Reservation.', url:'https://alpenroseferrera.ch' },
  { id:'avers', p:[46.45008,9.55343], bild:'https://static.wixstatic.com/media/846862_297e89ecc68a4754bb32450aef941880~mv2.jpg/v1/fill/w_800,h_534,al_c,q_80/avers.jpg', q:'hotel-avers.com', name:'Hotel Avers', ort:'Juppa, Avers', tel:'avers', auf:'tag', zeit:'durchgehend warme Küche', iss:'Durchgehend warme Küche, Sonnenterrasse.', gut:'Beste Adresse nach dem Bergalga oder Juf, auch am Montag und Dienstag.', url:'https://www.hotel-avers.com' },
@@ -541,14 +544,14 @@ const ESSEN = [
  { id:'tanr', p:[46.53016,9.31455], f:'tambo', name:'Bergrestaurant Tanatzhöhi', ort:'Bergstation über Splügen, 2140 m', tel:'bahn', auf:'?', zeit:'solange die Gondel fährt', iss:'Terrasse mit Blick zum Pizzo Tambo.', gut:'Liegt gleich neben der Bergstation.', url:'https://www.spluegen.ch/gastronomie/' }
 ];
 // Öffnungszeiten aus OpenStreetMap, 25.12.2026. f = am Neujahrstag, sonst dann zu
-const LADEN = [
+export const LADEN = [
  { name:'Volg Andeer', wo:'neben dem Bushalt', auf:{1:'6 bis 20',2:'6 bis 20',3:'6 bis 20',4:'6 bis 20',5:'6 bis 20',6:'6 bis 18'}, t:'Der grösste Laden im Tal, unter der Woche bis 20 Uhr. Im Dorf steht auch ein Bancomat.', p:[46.60193,9.42672] },
  { name:'Volg Cresta', wo:'Avers', auf:{1:'8 bis 12, 14 bis 17.45',2:'8 bis 12, 14 bis 17.45',3:'8 bis 12, 14 bis 17.45',4:'8 bis 12',5:'8 bis 12, 14 bis 17.45',6:'8 bis 12, 14 bis 17'}, t:'Der einzige Volg oben im Avers. Gut für das Picknick am Berg.', p:[46.47266,9.51286] },
  { name:'Jufer Lädeli', wo:'Juf', auf:{0:'10 bis 12, 13.30 bis 17',1:'9.45 bis 12, 13.30 bis 17',2:'9.45 bis 12, 13.30 bis 17',3:'9.45 bis 12, 13.30 bis 17',4:'9.45 bis 12, 13.30 bis 17',5:'9.45 bis 12, 13.30 bis 17',6:'14 bis 17'}, f:'10 bis 12, 13.30 bis 17', t:'Auch an Sonn- und Feiertagen offen, das ist hier selten.', p:[46.44543,9.58015] },
  { name:'Sennerei Andeer', wo:'Andeer', auf:{1:'8 bis 12, 14 bis 18',2:'8 bis 12',3:'8 bis 12, 14 bis 18',4:'8 bis 12, 14 bis 18',5:'8 bis 12, 14 bis 18',6:'8 bis 12, 14 bis 16'}, t:'Bergkäse direkt vom Käser.', p:[46.60307,9.42613] },
  { name:'Sennerei Splügen', wo:'Splügen', auf:{0:'10 bis 12, 14.30 bis 18',1:'8 bis 12, 14 bis 18',2:'8 bis 12, 14 bis 18',3:'8 bis 12, 14 bis 18',4:'8 bis 12, 14 bis 18',5:'8 bis 12, 14 bis 18',6:'8 bis 12, 13.30 bis 18'}, t:'Käse, auch am Sonntag. Bancomat im Dorf.', p:[46.55236,9.32354] }
 ];
-const ABEND = {
+export const ABEND = {
  '2026-12-27':['Heute schliesst die Alpenrose um 17 Uhr','Die warme Küche läuft ab 11.30 Uhr.'],
  '2026-12-28':['Ruhetag in der Alpenrose','Iss unterwegs früh warm und nimm Brot und Bergkäse mit aufs Zimmer.'],
  '2026-12-29':['Ruhetag in der Alpenrose','Iss unterwegs früh warm. Für den Abend reichen Brot, Käse und Geiss-Salsiz.'],
@@ -557,7 +560,7 @@ const ABEND = {
  '2027-01-01':['Alpenrose bis 21 Uhr','Warme Küche bis 19.30 Uhr.'],
  '2027-01-02':['Brot für daheim','Nimm vor der Abreise ein Brot aus der Mini-Bäckerei mit.']
 };
-const UEBUNG = {
+export const UEBUNG = {
  ankommen:['Ankommen',5,'Stell die Tasche ab und geh noch einmal hinaus. Bleib stehen, bis du drei Geräusche unterscheiden kannst. Mehr ist heute nicht zu tun.','Vor dem Haus'],
  stille:['Schnee hören',10,'Geh, bis du keine Strasse mehr hörst. Bleib stehen und schliess die Augen. Schnee schluckt fast jeden Ton. Hör auf das Leiseste, das noch da ist.','Im Bergalga, hinter der Skihütte'],
  gehen:['Hundert Schritte',10,'Zähl hundert Schritte, einen pro Atemzug. Spür Ferse, Sohle, Zehen. Hör das Knirschen: je kälter, desto höher der Ton. Wenn du dich verzählst, fang bei eins an.','Auf jedem gespurten Weg'],
@@ -569,15 +572,15 @@ const UEBUNG = {
  jahr:['Das Jahr ablegen',10,'Schreib drei Dinge auf, die du hierlässt, und eins, das mitkommt. Das Blatt mit den dreien zerreisst du.','Vor dem Silvestermenü'],
  leer:['Nichts',10,'Setz dich ans Fenster. Zehn Minuten ohne Aufgabe. Wenn du aufstehen willst, bleib noch eine Minute.','In deinem Zimmer']
 };
-const ABENDUEBUNG = { '2026-12-27':'ankommen','2026-12-28':'sterne','2026-12-29':'leer','2026-12-30':'sterne','2026-12-31':'jahr','2027-01-01':'leer','2027-01-02':'wasser' };
-const FRAGE = { '2026-12-27':'Was hast du heute hinter dir gelassen?','2026-12-28':'Welches Geräusch ist dir geblieben?','2026-12-29':'Was war heute langsamer als sonst?','2026-12-30':'Wo hast du am längsten hingeschaut?','2026-12-31':'Was bleibt in diesem Jahr, was kommt mit?','2027-01-01':'Womit soll das Jahr weitergehen?','2027-01-02':'Was nimmst du aus dem Tal mit nach Hause?' };
+export const ABENDUEBUNG = { '2026-12-27':'ankommen','2026-12-28':'sterne','2026-12-29':'leer','2026-12-30':'sterne','2026-12-31':'jahr','2027-01-01':'leer','2027-01-02':'wasser' };
+export const FRAGE = { '2026-12-27':'Was hast du heute hinter dir gelassen?','2026-12-28':'Welches Geräusch ist dir geblieben?','2026-12-29':'Was war heute langsamer als sonst?','2026-12-30':'Wo hast du am längsten hingeschaut?','2026-12-31':'Was bleibt in diesem Jahr, was kommt mit?','2027-01-01':'Womit soll das Jahr weitergehen?','2027-01-02':'Was nimmst du aus dem Tal mit nach Hause?' };
 // Rückreise am 2.1.: [ab Innerferrera, an Chur, an Zürich]
-const RUECK = [['08:22','09:52','11:22'],['10:18','11:52','13:22'],['13:18','15:02','']];
-const ZU = ['Viamala-Schlucht: bis Ende März','Rofflaschlucht mit Gasthaus: bis Ende März','Bergbau-Museum Innerferrera: bis Ende März','Ausstellung in Zillis: bis Ende März (die Kirche ist offen)','Gasthaus Alpenrose in Juf: bis 31. Dezember'];
-const CAMS = [['Juf, Dorf','https://webcam.jufferien.ch/current_links.jpg'],['Juf, zweite Kamera','https://webcam.jufferien.ch/current_rechts.jpg'],['Juppa, Blick ins Bergalga','https://www.avers.ch/webcam/skilift-avers-links.jpg'],['Juppa, zweite Kamera','https://www.avers.ch/webcam/skilift-avers-rechts.jpg']];
+export const RUECK = [['08:22','09:52','11:22'],['10:18','11:52','13:22'],['13:18','15:02','']];
+export const ZU = ['Viamala-Schlucht: bis Ende März','Rofflaschlucht mit Gasthaus: bis Ende März','Bergbau-Museum Innerferrera: bis Ende März','Ausstellung in Zillis: bis Ende März (die Kirche ist offen)','Gasthaus Alpenrose in Juf: bis 31. Dezember'];
+export const CAMS = [['Juf, Dorf','https://webcam.jufferien.ch/current_links.jpg'],['Juf, zweite Kamera','https://webcam.jufferien.ch/current_rechts.jpg'],['Juppa, Blick ins Bergalga','https://www.avers.ch/webcam/skilift-avers-links.jpg'],['Juppa, zweite Kamera','https://www.avers.ch/webcam/skilift-avers-rechts.jpg']];
 
 // Tagesablauf: bus = [von, nach, frühestens ab], sonst [Uhrzeit oder "+Minuten nach Ankunft", Text]
-const PLAN = {
+export const PLAN = {
  // ziel = [Verbindung, frühestens ab] aus daten/ziele.json. Variante "So": Feiertage und Ausschlafen.
  obergada:[{bus:['inn','pue','07:00']},['+5','Mit Stirnlampe nach Obergada, eine halbe Stunde'],['08:15','Oben warten, Tee trinken, zusehen wie es blau wird'],['08:55','Die Sonne streift über den Grat'],['09:20','Zurück nach Pürt'],{bus:['pue','inn','09:50']}],
  obergadaSo:[{bus:['inn','pue','09:00']},['+5','Die Runde über Obergada, die Sonne ist schon da'],{bus:['pue','inn','10:50']}],
@@ -692,7 +695,7 @@ const PLAN = {
 };
 
 // Sonne auf 5 Minuten genau berechnet für den 29.12. (tools/sonne.py)
-const LICHT = [
+export const LICHT = [
  { weg:'obergada', name:'Obergada über Pürt', zeit:'08:55', auf:1, wx:'juf', von:8, wk:'Bus 07:20 ab Innerferrera, dann eine halbe Stunde hinauf.', so:'Mit dem Bus zu spät, der erste ist um 09:33 in Pürt. Mit dem Auto geht es.' },
  { weg:'tanatzfrueh', name:'Tanatzhöhi, 2140 m', zeit:'09:05', auf:1, wx:'tan', von:8, wk:'Bus 07:03, erste Gondel 08:30.', so:'Der erste Bus ist um 09:06 in Splügen, dann ist die Sonne schon oben. Mit dem Auto geht es.' },
  { weg:'libi', name:'Libi-Weg über Mathon', zeit:'09:00', auf:1, wx:'mat', von:8, wk:'Bus 07:03. Du gehst um 08:15 los und läufst der Sonne entgegen.', so:'Der erste Bus ist um 10:12 in Mathon. Mit dem Auto bist du um 08:40 am See, wenn du in Mathon um 06:45 losgehst.' },
@@ -700,7 +703,7 @@ const LICHT = [
  { weg:'tanatz', name:'Tanatzhöhi am Abend', zeit:'15:45', wx:'tan', von:14, wk:'Letzte Sonne auf der Panoramarunde. Die letzte Gondel ins Tal fährt um 16 Uhr, sei früh genug dort.', so:'Letzte Sonne auf der Panoramarunde. Die letzte Gondel ins Tal fährt um 16 Uhr, sei früh genug dort.' },
  { weg:'libi', name:'Libi-See am Abend', zeit:'15:50', wx:'mat', von:14, wk:'Danach gut eine Stunde mit Stirnlampe hinunter. Bus 17:40 ab Mathon.', so:'Danach gut eine Stunde mit Stirnlampe hinunter. Bus 17:40 ab Mathon.' }
 ];
-const VERLEIH = [
+export const VERLEIH = [
  ['Splügen Sport','splsport','An der Talstation in Splügen. Montag bis Freitag 8.30 bis 18 Uhr, Samstag und Sonntag bis 17 Uhr. Schneeschuhe CHF 21 am Tag, 40 für zwei, 77 für fünf Tage. Lawinenset CHF 30 am Tag. Auch Schlitten. Für den Neujahrstag vorher fragen.'],
  ['Mutta Sport, Feldis','mutta','An der Talstation der Sesselbahn, für den Dreibündenstein. Schneeschuhe CHF 15 und Stöcke CHF 5 am Tag. Ruf vorher an: Eine Tourismusseite führt den Laden noch als geschlossen.'],
  ['Intersport Balzer, Churwalden','balzer','Im Portal Churwalden, für den Dreibündenstein ab Pradaschier. Schneeschuhe CHF 15 und Stöcke CHF 5 am Tag. Die Zeiten für diesen Winter sagt dir das Telefon.'],
@@ -713,19 +716,19 @@ const VERLEIH = [
  ['Bergsportschule Grischa','guide','Guide, Eisklettern, LVS, Schaufel und Sonde.']
 ];
 // Ausrüstung je Tour: Feld ger in WEGE. [Marke, Aussehen]
-const GER = { schuhe:['Schneeschuhe nötig','voll'], spikes:['Spikes reichen',''], lvs:['Lawinenset üblich',''], schlitten:['Schlitten',''], eis:['Steigeisen und Pickel','voll'], frag:['Spikes, nach Neuschnee vorher fragen',''], nichts:['Keine Ausrüstung',''] };
+export const GER = { schuhe:['Schneeschuhe nötig','voll'], spikes:['Spikes reichen',''], lvs:['Lawinenset üblich',''], schlitten:['Schlitten',''], eis:['Steigeisen und Pickel','voll'], frag:['Spikes, nach Neuschnee vorher fragen',''], nichts:['Keine Ausrüstung',''] };
 /* Rückweg ab dem Umkehrpunkt in Minuten, nur für Pläne mit dem Auto, deren Schritte keine eigene Dauer haben. Herkunft jeder Zahl: daten/umkehr.md
    bis = so früh an der Bergstation, 20 bis 30 Minuten vor der letzten Bahn. bus = Bus zurück zum Auto. heim = Umweg vor der Heimfahrt */
-const UMKEHR = {
+export const UMKEHR = {
  grosshorn:{min:120}, chlin:{min:125}, houggrat:{min:100}, grimsla:{min:105}, huereli:{min:110}, hoejabuel:{min:80}, boedagrat:{min:145}, wengahorn:{min:105}, faller:{min:130}, flue:{min:130},
  suretta:{min:120}, panell:{min:120}, fluagrind:{min:60}, sanb:{min:140}, suossa:{min:110}, furestin:{min:60}, libi:{min:125}, rappa:{min:120,heim:45}, rappagrat:{min:100},
  dreib:{min:125,bis:'15:40'}, fulhorn:{min:105,bis:'15:40'}, guggernuell:{min:135,bis:'15:40'}, tguma:{min:70,bis:'15:30'}, grattguma:{min:105,bis:'15:30'}, darlux:{min:70,bis:'15:45'},
  sporz:{min:70}, spundis:{min:50}, meltger:{min:85}, roggi:{min:85}, tenna:{min:80}, dumagns:{min:75}, glaser:{min:75}, bles:{min:180}, kirchlein:{min:90}, avers:{min:60,bus:['juf','pue']}
 };
 // Feste Termine am Abend, die die App kennt. Eigene trägt man im Tourblatt ein (br.termin)
-const TERMIN = {'2026-12-31':'19:00'};
+export const TERMIN = {'2026-12-31':'19:00'};
 // Woher die Schneeschuhe für eine Tour kommen: Feld leih in WEGE. [Text, Kurzform, Telefon]
-const LEIHE = {
+export const LEIHE = {
  mark:['Schneeschuhe mietest du vor Ort bei Mark Sport in Bergün. Den Preis sagt dir das Telefon.','vor Ort in Bergün','mark'],
  chw:['Schneeschuhe mietest du vor Ort bei Intersport Balzer im Portal Churwalden: CHF 15, mit Stöcken CHF 20.','vor Ort, CHF 20 mit Stöcken','balzer'],
  mutta:['Schneeschuhe mietest du vor Ort bei Mutta Sport an der Sesselbahn: CHF 15, mit Stöcken CHF 20.','vor Ort, CHF 20 mit Stöcken','mutta'],
@@ -739,7 +742,7 @@ const LEIHE = {
  guide:['Frag die Bergsportschule, ob sie Schneeschuhe und Lawinenset mitbringt.','Bergsportschule fragen','guide']
 };
 // Wege auf den Piz Piot im Vergleich, gemessen am Höhenmodell, Zahlen und Quellen in daten/offiziell.md 3f. Meter: hin und zurück gelaufen
-const PIOT = {
+export const PIOT = {
   rat:'Am wenigsten steiles Gelände hat der Weg des SAC übers Piotjoch, hin und zurück. Die Überschreitung hat mehr davon, weil die Steilhänge am Juferjoch dazukommen.',
   reihen:[['piot','Piotjoch, hin und zurück (SAC)','480 m','47°','46 %'],['piotue','Überschreitung','670 m','47°','50 %'],['','Juferjoch, hin und zurück (<a href="https://www.graubuenden.ch/de/touren/skitour-juf-avers-den-piz-piot-ostgipfel-ws" target="_blank" rel="noopener">Viamala</a>)','900 m','42°','41 %'],['','Piotjoch und direkt durch die Flanke (<a href="https://www.outdooractive.com/de/route/wintertouren/viamala/piz-piot-3053-m.ue.m.-/24504597/" target="_blank" rel="noopener">Outdooractive</a>)','1200 m','54°','49 %']],
   dazu:['<b>Knapp:</b> Verschiebt man die Linien um 20 bis 40 m, ändert sich die Reihenfolge. Unter Steilhängen liegt das Juferjoch etwas weniger. Sicher ist: Die Überschreitung führt durch beide steilen Gelände, der Weg hin und zurück nur durch eines.','<b>Umkehrpunkt:</b> der flache Rücken auf 2840 m, kurz nach dem Piotjoch. Bis dort sind auf dem Weg des SAC 40 m steiler als 30 Grad, danach kommt der steilste Hang. Im Juni 2013 kehrte eine <a href="https://www.gipfelbuch.ch/gipfelbuch/detail/id/60795/Skitour_Snowboardtour/Piz_Piot" target="_blank" rel="noopener">Gruppe mit Schneeschuhen</a> auf 2859 m um. Es lag viel nasser Schnee, die Flanke war ihr zu heikel.','<b>Nur Gelände:</b> Die Zahlen sagen nichts über den Tag. Ganz ohne Lawinengelände geht keiner dieser Wege. Ab Lawinenstufe 3 schlägt die App keinen vor.','Eigene Messung am Höhenmodell. Die Karte des Lawinengeländes vom SLF findest du bei <a href="https://whiterisk.ch/info/de/help/kartenmaterial/lawinengelaendekarten/" target="_blank" rel="noopener">White Risk</a>.'] };

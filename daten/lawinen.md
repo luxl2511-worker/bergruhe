@@ -1,6 +1,6 @@
 # Lawinenwissen: Quellen und Vergleich, Stand 28.12.2026
 
-Die App fasst in eigenen Worten zusammen (`LWISSEN`, `LSTUFEN` in src/lawine.js). Das Bulletin selbst kommt nur vom SLF und steht unverändert als Zitat. Bilder sind keine übernommen, die Expositionsrose ist selbst gezeichnet.
+Die App fasst in eigenen Worten zusammen (`LWISSEN`, `LSTUFEN` in src/lawinenwissen.js). Das Bulletin selbst kommt nur vom SLF und steht unverändert als Zitat. Bilder sind keine übernommen, die Expositionsrose ist selbst gezeichnet.
 
 ## Gelesen
 

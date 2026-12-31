@@ -113,7 +113,7 @@
 - Merkmale der Vögel: Schweizerische Vogelwarte (https://www.vogelwarte.ch/de/voegel-der-schweiz/wasseramsel und weitere Arten). Schneesperling im Winter kaum unter 1500 m. Steinadler bis 2,2 m, Bartgeier über 2,6 m.
 - Steinbock: Brunft im Dezember und Januar (https://nationalpark.ch/wp-content/uploads/2023/10/Focus_Steinbock.pdf). Kolonie um den Piz Beverin, rund 350 Tiere (https://www.graubuenden.ch/de/sehenswuerdigkeiten/paerke/naturpark-beverin/natur).
 - Störung im Winter: https://www.sg.ch/news/sgch_allgemein/2026/01/wildtiere-brauchen-im-winter-ruhe.html
-- Abende aus dem Kalender von viamala.ch, Adressen in src/natur.js: Altjahrmarkt Splügen 27.12., 16 bis 20.30 (eine Agenda auf my2home-rheinwald.ch nennt 17 Uhr). Festungsmuseum Crestawald ab 28.12., 17 Uhr, ab 5 Personen. Kino Speluca 30.12., Kalender zeigt 16:00, die Beschreibung nennt keine Zeit. Konzert Kirche Andeer 31.12., 17 bis 18.
+- Abende aus dem Kalender von viamala.ch, Adressen in src/abenddaten.js: Altjahrmarkt Splügen 27.12., 16 bis 20.30 (eine Agenda auf my2home-rheinwald.ch nennt 17 Uhr). Festungsmuseum Crestawald ab 28.12., 17 Uhr, ab 5 Personen. Kino Speluca 30.12., Kalender zeigt 16:00, die Beschreibung nennt keine Zeit. Konzert Kirche Andeer 31.12., 17 bis 18.
 - Weggelassen: Bergbilder im "Gasthof Alpenrose" hängen in Juf, nicht in Innerferrera. Neujahrsapéro in Splügen ist vom Verein der Zweitwohnenden.
 - Mineralbad täglich 8 bis 21, am 31.12. bis 18 Uhr (https://mineralbad-andeer.ch/kontakt/).
 - Busse zu den Abenden: transport.opendata.ch, abgefragt am 26.12.
@@ -137,7 +137,7 @@
 - Offline-Paket: Gebiet, gemessene Grösse und Nutzungsregeln in daten/netz.md. Höchstens 1200 Anfragen je Minute an geo.admin.ch, die App bleibt darunter.
 
 ## Später Start (27.12.2026)
-- Annahme: Abfahrt oder Bus frühestens 08:45, 45 Minuten nach Beginn des Frühstücks. In der App AB in src/app.js.
+- Annahme: Abfahrt oder Bus frühestens 08:45, 45 Minuten nach Beginn des Frühstücks. In der App AB in src/fahrt.js.
 - Erste Busse danach laut daten/ziele.json: werktags 09:15 Richtung Avers, 10:18 Richtung Andeer (Splügen an 11:06, Mathon 11:22, Feldis 12:33).
 - Mit dem Bus nur mit frühem Start: Dreibündenstein, San Bernardino, Rheinwald der Länge nach, Rappakopf, Surettaseen, Fallerfurgga, Uf da Flüe, an Feiertagen auch der Libi-See. Nach dem Frühstück reicht das Tageslicht oder der letzte Bus nicht. Mit dem Auto entfällt diese Grenze.
 
@@ -164,7 +164,7 @@
 - Regel der App: offiziell ist, was SAC, SchweizMobil, Graubünden/Viamala Tourismus oder swisstopo als Winter-, Schneeschuh- oder Skiroute führen (OFF in src/inhalt.js). Keine Sperre bis Stufe 3, ab Stufe 4 rot. Alles andere ist "nicht bestätigt" und wird nie von selbst vorgeschlagen.
 - Skitouren: Verlauf aus ch.swisstopo-karto.skitouren, Hang aus swissALTI3D auf 10 m, je Tour in daten/skitouren.json (tools/skitour.py). Adressen beim SAC stehen dort als url.
 - Grosshorn ab Pürt: SAC L, 3 h, 900 Hm. 1,5 % der Spur über 30 Grad, steilste Stelle 42 Grad auf 20 m am Bach (1885 m), Hang NO, 6 % unter hohen Steilhängen, keine Wildruhezone. Offen laut Auskunft vor Ort, 27.12.
-- Auskunft verfällt in der App ab Stufe 4 oder bei 20 cm Neuschnee laut Modell seit 27.12., 20 Uhr (eigene Grenze, ortOk in src/app.js).
+- Auskunft verfällt in der App ab Stufe 4 oder bei 20 cm Neuschnee laut Modell seit 27.12., 20 Uhr (eigene Grenze, ortOk in src/lage.js).
 - Weggelassen: Zwölfihorn (Jagdbanngebiet Beverin, Schneesport nur auf markierten Routen), Präzer Höhi ab Dalin (Bus erst 11:53, reicht nicht vor der Dämmerung).
 - Zeiten mit Schneeschuhen sind eigene Rechnung: rund 300 Höhenmeter je Stunde hinauf, 500 hinunter.
 - Kernzone: Text coreZoneText des SLF-Bulletins, je Region.

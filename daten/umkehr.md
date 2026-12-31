@@ -1,6 +1,6 @@
 # Umkehrzeit mit dem Auto, Stand 29.12.2026
 
-Umkehrzeit = Grenze minus Rückweg, auf 5 Minuten abgerundet. Code: `planAuto()` und `spaetestens()` in `src/app.js`. Test: `tools/test_umkehr.py`.
+Umkehrzeit = Grenze minus Rückweg, auf 5 Minuten abgerundet. Code: `planAuto()` und `spaetestens()` in `src/plan.js`. Test: `tests/test_umkehr.py`.
 
 - Tageslicht: zurück um 15:45, das sind 30 Minuten Reserve vor 16:15 (eigene Annahme).
 - Letzte Bahn: Ankunft an der Bergstation 20 bis 30 Minuten vor der letzten Fahrt, ohne zweite Reserve. Zeiten in `daten/bahnen.md`. Bei Feldis, Sarn und Darlux ist die letzte Talfahrt dort nicht bestätigt.
