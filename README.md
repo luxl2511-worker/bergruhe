@@ -106,6 +106,7 @@ Eine Web-App für ruhige Wintertage im Val Ferrera und Avers (Graubünden): Tage
 Eine Reihe: `tests/alle.sh <chromium> wege karte ...` gegen einen Server auf 127.0.0.1:8301. 3D-Tests einzeln laufen lassen (`N=1`).
 
 - `test_wege.py` öffnet von jedem Tab alle Wege und prüft, dass Zurück an den Ausgangspunkt führt.
+- `test_schnell.py` schliesst ein Blatt und tippt sofort weiter. Der letzte Tipp muss gelten.
 - `test_karte.py` prüft die Controls der Karte bei 390 und 1440 Breite.
 - `test_update.py` geht mit gespeicherten Daten von einer alten Version auf die neue, auch ohne Netz.
 - `vergleich.py` schreibt Pläne und Umkehrzeiten aller Touren an allen Tagen in eine Datei. Zwei Stände, zwei Dateien, `cmp`.
